@@ -2092,6 +2092,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
 </style>
 <link rel="stylesheet" href="jarvis/jarvis.css?v=16">
 <link rel="stylesheet" href="jarvis/mk7hud.css?v=1">
+<link rel="stylesheet" href="jarvis/bento.css?v=1">
 </head>
 <body>
     <div id="login-screen">
@@ -2167,29 +2168,29 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             <button type="button" class="dr-jarvis" id="dr-jarvis"><span class="dr-orb"></span><span><b>Talk to Jarvis</b><small>“I’m not going to the DCN lab” · “what’s left today”</small></span></button>
             <div class="drawer-links">
                 <div class="dr-group">Track</div>
-                <button class="nav-btn" data-tab="home" data-ic="🏠" style="--i:0" onclick="switchTab('home')">Home</button>
-                <button class="nav-btn" data-tab="tick" data-ic="✅" style="--i:1" onclick="switchTab('tick')">Daily Grid</button>
-                <button class="nav-btn" data-tab="timetable" data-ic="🗓️" style="--i:2" onclick="switchTab('timetable')">Time Table<span class="dr-bdg" id="dr-bdg-tt" hidden></span></button>
-                <button class="nav-btn" data-tab="exceptions" data-ic="🌴" style="--i:3" onclick="switchTab('exceptions')">Exceptions</button>
+                <button class="nav-btn" data-tab="home" style="--i:0" onclick="switchTab('home')">Home</button>
+                <button class="nav-btn" data-tab="tick" style="--i:1" onclick="switchTab('tick')">Daily Grid</button>
+                <button class="nav-btn" data-tab="timetable" style="--i:2" onclick="switchTab('timetable')">Time Table<span class="dr-bdg" id="dr-bdg-tt" hidden></span></button>
+                <button class="nav-btn" data-tab="exceptions" style="--i:3" onclick="switchTab('exceptions')">Exceptions</button>
                 <div class="dr-group">Body</div>
-                <button class="nav-btn" data-tab="gym" data-ic="🏋️" style="--i:4" onclick="switchTab('gym')">Gym</button>
-                <button class="nav-btn" data-tab="holo" data-ic="🧬" style="--i:4" onclick="switchTab('holo')">Holo Room</button>
-                <button class="nav-btn" data-tab="wardrobe" data-ic="👔" style="--i:5" onclick="switchTab('wardrobe')">Wardrobe</button>
-                <button class="nav-btn" data-tab="laundry" data-ic="🧺" style="--i:6" onclick="switchTab('laundry')">Laundry<span class="wd-badge" id="wd-badge" style="display:none">0</span></button>
+                <button class="nav-btn" data-tab="gym" style="--i:4" onclick="switchTab('gym')">Gym</button>
+                <button class="nav-btn" data-tab="holo" style="--i:4" onclick="switchTab('holo')">Holo Room</button>
+                <button class="nav-btn" data-tab="wardrobe" style="--i:5" onclick="switchTab('wardrobe')">Wardrobe</button>
+                <button class="nav-btn" data-tab="laundry" style="--i:6" onclick="switchTab('laundry')">Laundry<span class="wd-badge" id="wd-badge" style="display:none">0</span></button>
                 <div class="dr-group">Focus</div>
-                <button class="nav-btn" data-tab="soul" data-ic="⏳" style="--i:7" onclick="switchTab('soul')">Soul Timer</button>
-                <button class="nav-btn" data-tab="punishment" id="nav-punish-btn" data-ic="⚠️" style="--i:8" onclick="switchTab('punishment')">Punishment<span class="dr-bdg" id="dr-bdg-pun" hidden></span></button>
+                <button class="nav-btn" data-tab="soul" style="--i:7" onclick="switchTab('soul')">Soul Timer</button>
+                <button class="nav-btn" data-tab="punishment" id="nav-punish-btn" style="--i:8" onclick="switchTab('punishment')">Punishment<span class="dr-bdg" id="dr-bdg-pun" hidden></span></button>
                 <div class="dr-group">Review</div>
-                <button class="nav-btn" data-tab="report" data-ic="📊" style="--i:9" onclick="switchTab('report')">Reports</button>
-                <button class="nav-btn" data-tab="insights" data-ic="📈" style="--i:10" onclick="switchTab('insights')">Insights</button>
-                <button class="nav-btn" data-tab="hard-truth" data-ic="🔥" style="--i:11" onclick="switchTab('hard-truth')">Hard Truth</button>
-                <button class="nav-btn" data-tab="achievements" data-ic="🏆" style="--i:12" onclick="switchTab('achievements')">Achievements</button>
-                <button class="nav-btn" data-tab="aar" data-ic="📝" style="--i:13" onclick="switchTab('aar')">Weekly AAR</button>
-                <button class="nav-btn" data-tab="dates" data-ic="📅" style="--i:14" onclick="switchTab('dates')">Important Dates<span class="dr-bdg" id="dr-bdg-dates" hidden></span></button>
+                <button class="nav-btn" data-tab="report" style="--i:9" onclick="switchTab('report')">Reports</button>
+                <button class="nav-btn" data-tab="insights" style="--i:10" onclick="switchTab('insights')">Insights</button>
+                <button class="nav-btn" data-tab="hard-truth" style="--i:11" onclick="switchTab('hard-truth')">Hard Truth</button>
+                <button class="nav-btn" data-tab="achievements" style="--i:12" onclick="switchTab('achievements')">Achievements</button>
+                <button class="nav-btn" data-tab="aar" style="--i:13" onclick="switchTab('aar')">Weekly AAR</button>
+                <button class="nav-btn" data-tab="dates" style="--i:14" onclick="switchTab('dates')">Important Dates<span class="dr-bdg" id="dr-bdg-dates" hidden></span></button>
                 <div class="dr-group">Settings</div>
-                <button class="nav-btn" data-tab="settings" data-ic="⚙️" style="--i:15" onclick="switchTab('settings')">Settings</button>
+                <button class="nav-btn" data-tab="settings" style="--i:15" onclick="switchTab('settings')">Settings</button>
             </div>
-            <button type="button" class="dr-hist" id="dr-hist"><span aria-hidden="true">🗂️</span><span><b>Jarvis history</b><small>Past conversations with Jarvis</small></span></button>
+            <button type="button" class="dr-hist" id="dr-hist"><span><b>Jarvis history</b><small>Past conversations with Jarvis</small></span></button>
             <div class="drawer-tools" id="drawer-tools"></div>
         </aside>
 
@@ -2404,9 +2405,12 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                     <div class="bunk-bank-card">
                         <h3>🎓 Bunk bank (75% guard)</h3>
                         <div id="bunk-bank-rows" style="max-height:170px; overflow-y:auto; padding-right:5px;"></div>
+                        <div id="bunk-bank-foot"></div>
                     </div>
                 </div>
 
+                <div id="tt-plans"></div>
+                <div id="tt-att-assist"></div>
                 <div id="tt-gymstyle"></div>
                 <div class="month-selector" style="margin-top:20px;">
                     <button onclick="changeDateScope(-1, 'week')">&larr; Prev week</button>
@@ -2426,6 +2430,8 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                     </p>
                     <div class="gym-stats-bar" id="gym-stats-bar"></div>
                 </div>
+
+                <div id="gym-fuel-card"></div>
 
                 <div class="gym-top-grid">
                     <div class="stark-hud">
@@ -2514,7 +2520,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             <!-- 4. PUNISHMENT -->
             <div id="tab-punishment" class="section">
                 <div class="punish-card">
-                    <h3>⚖️ The punishment protocol</h3>
+                    <h3 style="margin-bottom:14px;">⚖️ Punishment chamber</h3>
                     <div id="punishment-list-container"></div>
                     <button class="btn-exception danger" style="margin-top:18px;" onclick="clearServedPunishments()">Clear served penalties</button>
                 </div>
@@ -2698,6 +2704,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             <div id="gym-modal-body"></div>
             <div class="gym-modal-foot" style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
                 <button class="btn-exception muted" onclick="closeGymLogModal()">Close</button>
+                <button class="btn-exception" onclick="decGymFinish()">✓ Finish &amp; mark done</button>
             </div>
         </div>
     </div>
@@ -2740,7 +2747,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
         function setAppPin(p) { try { localStorage.setItem('app_pin', p); } catch (e) { return false; } CORRECT_PIN = p; return true; }
         const DEFAULT_START_ISO = "2026-08-20";   // first day counted in streaks and reports
         const STREAK_MIN_PCT = 70;                // a day counts toward the streak at this % of habits done
-        const SCROLL_MONTHLY_BUDGET = 5;          // Level 1-3 slip-days allowed per month before Hard Truth calls it out
+        const SCROLL_MONTHLY_BUDGET = 0;          // zero scrolling: no slip-days are allowed, Hard Truth flags the first one
 
         const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -2853,14 +2860,150 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             { id: "study", name: "📚 90 Min Self Study", freq: "daily" },
             { id: "project_work", name: "💻 30+ Min Project Work (Mon & Sun)", freq: "mon_sun_only" },
             { id: "gym", name: "🏋️ Gym (Chest / Bicep / Shoulder)", freq: "daily" },
-            { id: "media_scroll", name: "📵 Scrolling Control (Level 0–3)", freq: "daily", type: "scroll_numeric" },
+            { id: "media_scroll", name: "📵 Zero Scrolling (stay at 0)", freq: "daily", type: "scroll_numeric" },
             { id: "no_phone_morning", name: "☀️ No Phone First 30 Min", freq: "daily" },
             { id: "no_phone_night", name: "📱 No Phone Last 30 Min", freq: "daily" },
-            { id: "water", name: "💧 3L Water Target", freq: "daily" },
+            { id: "water", name: "💧 Water (3L)", freq: "daily", type: "water" },
             { id: "skin_care", name: "🧴 Skin Care", freq: "daily" },
             { id: "reading", name: "📖 Reading Daily", freq: "daily" },
-            { id: "fruit", name: "🍎 Eat a Fruit Daily", freq: "daily" }
+            { id: "fruit", name: "🍎 Eat a Fruit Daily", freq: "daily" },
+            /* Added Dec 2026. New habits are only ever added at the END of this list: grid data is stored by position. */
+            { id: "duolingo", name: "🦉 Duolingo (Spanish)", freq: "daily" },
+            { id: "creatine", name: "💊 Creatine", freq: "daily" },
+            { id: "wallsit", name: "🧱 2-Min Wall Sit", freq: "daily" },
+            { id: "jog", name: "🏃 Jog (2× per week)", freq: "weekly2", type: "weekly", target: 2 }
         ];
+
+        /* =====================================================
+           DEC 2026 SPEED LAYER
+           LSV goes up on every storage write. Anything cached with memo() is thrown away the moment anything is saved
+           (and at least once a minute), so a cached score can never be stale, but a screen that asks for the same
+           thing 100 times only works it out once.
+        ===================================================== */
+        var LSV = 0;
+        const _memo = new Map(); let _memoV = -1, _memoT = -1;
+        function memo(key, fn) {
+            const t = (Date.now() / 60000) | 0;
+            if (_memoV !== LSV || _memoT !== t) { _memo.clear(); _memoV = LSV; _memoT = t; }
+            if (_memo.has(key)) return _memo.get(key);
+            const v = fn(); _memo.set(key, v); return v;
+        }
+        // every key in storage, re-listed only after something was saved
+        const _lk = { v: -1, a: [] };
+        function lsKeys() {
+            if (_lk.v !== LSV) { const a = []; for (let i = 0; i < localStorage.length; i++) a.push(localStorage.key(i)); _lk.a = a; _lk.v = LSV; }
+            return _lk.a;
+        }
+
+        /* =====================================================
+           DEC 2026 TIMETABLE PLANS
+           A plan replaces the CLASSES (never gym / study / routine blocks) for the dates it covers:
+             scope "day"   = one date only
+             scope "range" = from -> to
+             scope "from"  = from a date onwards, until a newer plan takes over
+           The most specific plan wins (day > range > from); among equals the later start, then the newest.
+        ===================================================== */
+        let _plRaw = null, _plList = [];
+        function ttPlans() {
+            const r = localStorage.getItem('tt_plans') || '[]';
+            if (r !== _plRaw) { _plRaw = r; try { const v = JSON.parse(r); _plList = Array.isArray(v) ? v : []; } catch (e) { _plList = []; } }
+            return _plList;
+        }
+        const TT_PLAN_RANK = { day: 3, range: 2, from: 1 };
+        const ttPlanCovers = (p, iso) => iso >= p.from && (p.scope === 'from' || iso <= (p.scope === 'day' ? p.from : p.to));
+        function ttPlanAt(iso) {
+            let best = null;
+            ttPlans().forEach(p => {
+                if (!ttPlanCovers(p, iso)) return;
+                if (!best) { best = p; return; }
+                const a = TT_PLAN_RANK[p.scope], b = TT_PLAN_RANK[best.scope];
+                if (a > b || (a === b && (p.from > best.from || (p.from === best.from && (p.created || 0) > (best.created || 0))))) best = p;
+            });
+            return best;
+        }
+        // the classes a plan gives to one date (null = no plan covers it, so the normal timetable stands)
+        function ttPlanClasses(iso, dow) {
+            const p = ttPlanAt(iso); if (!p) return null;
+            return ((p.days || {})[dow] || []).filter(c => !c.off).map(c => ({ id: c.id, time: c.time, title: (/teams|online/i.test(c.room || '') ? '💻 ' : '') + subName(c.sub), room: c.room || '', type: 'class', subCode: c.sub, plan: p.id }));
+        }
+
+        /* =====================================================
+           DEC 2026 CORE: helpers the habit grid, score, home console and insights all share.
+           - Water is stored in millilitres (an old "true" tick still counts as the full 3L).
+           - Jogging is a weekly-target habit: any 2 days in a Mon-Sun week count, no penalty on the other days.
+           - A day whose classes are ALL cancelled / on holiday has no "classes" habit to score.
+        ===================================================== */
+        const WATER_GOAL_ML = 3000, WATER_STEP_ML = 500;
+        const waterMl = v => v === 'true' ? WATER_GOAL_ML : Math.max(0, parseInt(v, 10) || 0);
+        const waterFmt = ml => `${+(ml / 1000).toFixed(2)}L`;
+        function waterCycle(key, d) {
+            popKey = key;
+            const ml = waterMl(localStorage.getItem(key));
+            localStorage.setItem(key, String(ml >= WATER_GOAL_ML ? 0 : Math.min(WATER_GOAL_ML, ml + WATER_STEP_ML)));
+            syncDate(d);
+            renderExecutionGrid();
+        }
+
+        const weekDaysOf = dt => {
+            const m = startOfDay(dt); m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
+            return Array.from({ length: 7 }, (_, i) => { const x = new Date(m); x.setDate(m.getDate() + i); return x; });
+        };
+        // a jog logged from the Gym tab ("gym_jog_<date>") counts too, so it is never entered twice
+        const weeklyTicked = (h, dt) => localStorage.getItem(habitKeyFor(dt, h.id)) === 'true' || (h.id === 'jog' && !!localStorage.getItem('gym_jog_' + isoDate(dt)));
+        const weeklyCount = (h, dt) => weekDaysOf(dt).filter(d => weeklyTicked(h, d)).length;
+        // What one day adds to the score for a "2 times a week" habit:
+        //  - a tick inside the first 2 of the week earns 1 / 1 straight away
+        //  - extra ticks are a free bonus (0 / 0)
+        //  - only on the Sunday does a missing session cost you, and only for what is still missing
+        const weeklyCredit = (h, dt) => memo('wc|' + h.id + '|' + isoDate(dt), () => weeklyCreditRaw(h, dt));
+        function weeklyCreditRaw(h, dt) {
+            const tgt = h.target || 2, iso = isoDate(dt);
+            let rank = 0, total = 0;
+            weekDaysOf(dt).forEach(d => { if (weeklyTicked(h, d)) { total++; if (isoDate(d) <= iso) rank++; } });
+            if (weeklyTicked(h, dt)) return rank <= tgt ? { done: 1, possible: 1 } : { done: 0, possible: 0 };
+            if (dt.getDay() === 0 && total < tgt) return { done: 0, possible: tgt - total };
+            return { done: 0, possible: 0 };
+        }
+
+        // true when the day has classes and every one of them is cancelled / moved / on holiday
+        const classesNoClassDay = iso => memo('cn|' + iso, () => classesNoClassDayRaw(iso));
+        function classesNoClassDayRaw(iso) {
+            const evs = eventsFor(parseISO(iso), readJSON('custom_tt_events', {})).filter(e => e.type === 'class');
+            return evs.length > 0 && evs.every(e => getTTState(iso, e.id) === 'excepted');
+        }
+
+        /* =====================================================
+           DEC 2026 SUBJECTS + SEMESTER
+           tt_subjects : editable list {code, name, color}. A subject's code never changes (old attendance is stored under it).
+           tt_sem      : the current semester {name, start, baseline}. Attendance counts only classes marked on/after "start",
+                         on top of the numbers you entered for that day. No semester = your original portal snapshot.
+           tt_archive  : every finished semester (timetable, subjects, final attendance). Marks themselves are never deleted.
+           tt_idmap    : class id -> subject, so a class removed from a timetable still counts for the days it was marked.
+        ===================================================== */
+        const SUBJECT_COLORS = ['#4FD8FF', '#FF7A59', '#A78BFA', '#34D399', '#FBBF24', '#F472B6', '#60A5FA', '#F87171', '#2DD4BF', '#C084FC'];
+        let _sbRaw = null, _sbList = [];
+        function ttSubjects() {
+            const r = localStorage.getItem('tt_subjects');
+            if (r !== _sbRaw || !_sbList.length) {
+                _sbRaw = r; let v = null; try { v = JSON.parse(r || 'null'); } catch (e) { }
+                _sbList = Array.isArray(v) && v.length ? v : SUBJECTS.map((s, i) => ({ code: s.code, name: s.name, color: SUBJECT_COLORS[i % SUBJECT_COLORS.length] }));
+            }
+            return _sbList;
+        }
+        const subColor = code => { const s = ttSubjects().find(x => x.code === code); return (s && s.color) || '#8899AA'; };
+        const subName = code => { const s = ttSubjects().find(x => x.code === code); return s ? s.name : code; };
+        // the title of a class card, following a renamed subject
+        function ttTitle(ev, t) {
+            if (!ev || !ev.subCode) return t;
+            const d = SUBJECTS.find(s => s.code === ev.subCode), c = ttSubjects().find(s => s.code === ev.subCode);
+            return d && c && c.name !== d.name && t.indexOf(d.name) > -1 ? t.split(d.name).join(c.name) : t;
+        }
+        let _smRaw = null, _smVal = null;
+        function ttSem() {
+            const r = localStorage.getItem('tt_sem');
+            if (r !== _smRaw) { _smRaw = r; try { _smVal = r ? JSON.parse(r) : null; } catch (e) { _smVal = null; } }
+            return _smVal;
+        }
 
         const TT_BLUEPRINT = {
             "Monday": [
@@ -3081,8 +3224,8 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             'perf_level', 'perf_auto', 'perf_ts', 'perf_lite_own', 'perf_debug', 'fg_dwell', 'fg_cam', 'fg_size', 'fg_sens', 'fg_layout', 'fg_seen']);
         // Hook Storage.prototype (assigning localStorage.setItem directly is not reliable across browsers).
         const _protoSet = Storage.prototype.setItem, _protoRemove = Storage.prototype.removeItem;
-        const _rawSet = (k, v) => _protoSet.call(localStorage, k, v);
-        const _rawRemove = k => _protoRemove.call(localStorage, k);
+        const _rawSet = (k, v) => { LSV++; return _protoSet.call(localStorage, k, v); };
+        const _rawRemove = k => { LSV++; return _protoRemove.call(localStorage, k); };
         try { ['setItem', 'removeItem'].forEach(k => { const v = localStorage.getItem(k); if (v && /^function/.test(v)) _rawRemove(k); }); } catch (e) { }   // junk left by the old direct-assignment hook
         var _gymPC = null, _gymLogsC = null;   // gym plan + logs caches (var: used before the gym section is defined)
         function gymCachesTouch(key) {
@@ -3130,13 +3273,13 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             if (this !== localStorage) return _protoSet.call(this, key, value);
             const v = String(value), cur = localStorage.getItem(key);
             _protoSet.call(this, key, v);
-            if (cur !== v) syncOnLocalWrite(key, v);
+            if (cur !== v) { LSV++; syncOnLocalWrite(key, v); }
         };
         Storage.prototype.removeItem = function (key) {
             if (this !== localStorage) return _protoRemove.call(this, key);
             const had = localStorage.getItem(key) !== null;
             _protoRemove.call(this, key);
-            if (had) syncOnLocalWrite(key, null);
+            if (had) { LSV++; syncOnLocalWrite(key, null); }
         };
 
         const SYNC_MERGE_KEYS = new Set(['punishment_list', 'aar_logs', 'timer_log', 'custom_tt_events', 'timer_sessions']);
@@ -3472,6 +3615,8 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                 const b = e.target.closest("[data-act]");
                 if (!b) return;
                 if (b.dataset.act === "del") deleteCustomEvent(b.dataset.date, b.dataset.ev);
+                else if (b.dataset.act === "cancel") ttCancel(b.dataset.date, b.dataset.ev);
+                else if (b.dataset.act === "moved") ttMove(b.dataset.date, b.dataset.ev);
                 else ttMark(b.dataset.act, b.dataset.date, b.dataset.ev);
             });
 
@@ -3492,6 +3637,8 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                 const act = b.dataset.act;
                 if (act === "togglepicker") { gymPickerOpen = !gymPickerOpen; gymRenderModalBody(); return; }
                 if (act === "addex") { gymAddExtra(b.dataset.name); return; }
+                if (act === "fillall") { decGymFillAll(); return; }
+                if (act === "stepsize") { decGymStepSize(parseFloat(b.dataset.v)); return; }
                 const blk = b.closest(".gym-ex-block");
                 if (!blk) return;
                 const exName = blk.dataset.ex;
@@ -3500,6 +3647,9 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                 else if (act === "skipex") gymSkipEx(exName);
                 else if (act === "unskip") gymUnskipEx(exName);
                 else if (act === "rmextra") gymRemoveExtra(exName);
+                else if (act === "step") decGymStepSet(exName, parseInt(b.dataset.idx), b.dataset.f, parseInt(b.dataset.d));
+                else if (act === "same") decGymSame(exName);
+                else if (act === "tryup") decGymTryUp(exName, parseFloat(b.dataset.w));
             });
             $("gym-modal-body").addEventListener("input", (e) => {
                 if (e.target.id === "gym-picker-search") { gymPickerQuery = e.target.value; gymFilterPicker(); return; }
@@ -3897,9 +4047,12 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                         return;
                     }
                 }
+                if (h.type === "weekly") { const c = weeklyCredit(h, dt); done += c.done; possible += c.possible; return; }
+                if (h.id === "classes" && classesNoClassDay(isoDate(dt))) return;   // every class cancelled / holiday: nothing to score
                 possible++;
                 const v = localStorage.getItem(`habit_${y}_${m}_${i}_${d}`);
                 if (h.type === "tristate") { if (v === "YES" || v === "MET") done++; }
+                else if (h.type === "water") { if (waterMl(v) >= WATER_GOAL_ML) done++; }
                 else if (h.type === "scroll_numeric") {
                     // Only a clean 0 counts as done. Any slip (1-3) actively subtracts
                     // from the day's score instead of just failing to add to it, so a
@@ -3917,6 +4070,8 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             const iso = isoDate(dt);
             let bp = TT_BLUEPRINT[DAY_NAMES[dt.getDay()]] || [];
             if (TT_CLASS_OVERRIDES[iso]) bp = bp.filter(e => e.type !== "class").concat(TT_CLASS_OVERRIDES[iso]);
+            const pc = ttPlanClasses(iso, dt.getDay());                       // a timetable you made in the planner wins over the built-in one
+            if (pc) bp = bp.filter(e => e.type !== "class").concat(pc);
             return bp.concat(custom[iso] || []);
         }
         // Gym blocks in the timetable are the same thing as the Gym tab: one status, shared by both.
@@ -4519,13 +4674,22 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                             const pop = key === popKey ? 'pop' : '';
                             if (gs.kind === "done") { checked++; possible++; }
                             else if (gs.kind !== "exception") possible++;
-                            const cls = gs.kind === "done" ? "att-yes" : gs.kind === "exception" ? "att-met" : "att-no";
+                            const cls = gs.kind === "done" ? "att-yes" : gs.kind === "exception" ? "att-exc" : "att-no";
                             const sym = gs.kind === "done" ? "✓" : gs.kind === "exception" ? "⚖️" : gs.kind === "missed" ? "✗" : "—";
                             body += `<td class="${tc}"><span class="class-attendance-btn ${cls} ${pop}" title="${esc(gs.plan.short)}" onclick="gymCycleCell('${isoDate(dt)}','${key}',${d})">${sym}</span></td>`;
                             continue;
                         }
                     }
                     if (isExempt(h, dt.getDay())) { body += `<td class="cell-exempt ${tc}">REST</td>`; continue; }
+                    if (h.id === "classes" && classesNoClassDay(isoDate(dt))) { body += `<td class="cell-noclass ${tc}" title="Every class that day was cancelled or on holiday">NO CLASS</td>`; continue; }
+                    if (h.type === "weekly") {
+                        const c = weeklyCredit(h, dt); checked += c.done; possible += c.possible;
+                        const pop = key === popKey ? 'pop' : '', on = weeklyTicked(h, dt), fromGym = h.id === 'jog' && localStorage.getItem('gym_jog_' + isoDate(dt));
+                        body += fromGym
+                            ? `<td class="${tc}"><span class="class-attendance-btn att-yes ${pop}" title="Logged in the Gym tab">🏃</span></td>`
+                            : `<td class="${tc}"><input type="checkbox" class="cell-check ${pop}" ${on ? "checked" : ""} onchange="onHabitCheck('${key}', this.checked, ${d})" aria-label="${esc(h.name)}, day ${d}" /></td>`;
+                        continue;
+                    }
                     possible++;
                     const pop = key === popKey ? 'pop' : '';
 
@@ -4534,6 +4698,10 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                         if (v === "YES" || v === "MET") checked++;
                         const cls = v === "YES" ? "att-yes" : v === "MET" ? "att-met" : "att-no";
                         body += `<td class="${tc}"><span class="class-attendance-btn ${cls} ${pop}" onclick="cycleH('${key}','tri',${d})">${v === "YES" ? "✓" : v === "MET" ? "75%" : "—"}</span></td>`;
+                    } else if (h.type === "water") {
+                        const ml = waterMl(localStorage.getItem(key)), full = ml >= WATER_GOAL_ML;
+                        if (full) checked++;
+                        body += `<td class="${tc}"><span class="water-cell ${full ? 'ok' : ml ? 'part' : ''} ${pop}" title="Tap to add 500 ml" onclick="waterCycle('${key}',${d})">${ml ? waterFmt(ml) : '—'}</span></td>`;
                     } else if (h.type === "scroll_numeric") {
                         const v = parseInt(localStorage.getItem(key) || "0");
                         if (v === 0 && dt <= todayStart) checked++;
@@ -4659,7 +4827,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
 
         /* ---------- Rescheduled / extra class ---------- */
         function openReschModal() {
-            $("rs-sub").innerHTML = SUBJECTS.map(s => `<option value="${s.code}">${esc(s.name)}</option>`).join("");
+            $("rs-sub").innerHTML = ttSubjects().map(s => `<option value="${s.code}">${esc(s.name)}</option>`).join("");
             $("rs-date").value = isoDate(activeDate);
             $("rs-orig-date").value = ""; $("rs-room").value = "";
             reschRefreshOrig();
@@ -4679,7 +4847,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
         function saveResched() {
             const sub = $("rs-sub").value, dt = $("rs-date").value;
             if (!dt) { toast("Pick the new date first.", "danger"); return; }
-            const meta = SUBJECTS.find(s => s.code === sub);
+            const meta = ttSubjects().find(s => s.code === sub);
             const start = $("rs-start").value || "10:00", end = $("rs-end").value || "10:55";
             const room = $("rs-room").value.trim();
             const ev = { id: `resch_${Date.now()}`, time: `${start}-${end}`, title: `${sub === "Frontend" ? "Frontend Development" : sub === "OS" ? "Operating Systems" : sub === "IoT" ? "Embedded System & IoT" : sub === "LC" ? "Leading Conversations" : sub} · Rescheduled`, type: "class", subCode: sub, custom: true, resched: true };
@@ -4688,7 +4856,9 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             const od = $("rs-orig-date").value, oid = $("rs-orig").value;
             if (od && oid) {
                 const k = `tt_state_${od}_${oid}`;
-                if ((localStorage.getItem(k) || "pending") === "pending") localStorage.setItem(k, "excepted");   // cancelled class is not counted
+                const st0 = localStorage.getItem(k) || "pending";
+                if (st0 === "pending") localStorage.setItem(k, "excepted");   // the original slot is not counted
+                if (st0 === "pending" || st0 === "excepted") localStorage.setItem(`tt_why_${od}_${oid}`, "moved");
                 ev.movedFrom = { date: od, id: oid };
                 note = " The cancelled one is excused.";
             }
@@ -4707,7 +4877,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             const gone = list[dt].find(e => e.id === id);
             if (gone && gone.movedFrom) {                       // un-cancel the class this one replaced
                 const k = `tt_state_${gone.movedFrom.date}_${gone.movedFrom.id}`;
-                if (localStorage.getItem(k) === "excepted") localStorage.removeItem(k);
+                if (localStorage.getItem(k) === "excepted") { localStorage.removeItem(k); localStorage.removeItem(`tt_why_${gone.movedFrom.date}_${gone.movedFrom.id}`); }
             }
             list[dt] = list[dt].filter(e => e.id !== id);
             if (!list[dt].length) delete list[dt];
@@ -4718,6 +4888,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
 
         function renderTimetableSection() {
             renderBunkBank();
+            try { renderAttAssist(); } catch (e) { console.warn(e); }
             $("tt-today-lbl").innerText = `Focus day: ${DAY_NAMES[activeDate.getDay()]}`;
             const sow = startOfDay(activeDate);
             sow.setDate(sow.getDate() - ((sow.getDay() + 6) % 7));   // Monday
@@ -4744,11 +4915,13 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                     let evTitle = ev.title, evSub = ev.room || "";
                     if (ev.type === "gym") { const gp = gplans[iso]; if (gp && gp.type === "workout") { evTitle = `🏋️ Gym — ${gp.short}`; evSub = gp.also; } }
                     html += `<div class="schedule-event-card ${stCls}">
-                        <div class="event-time">${esc(ev.time)}</div><div class="event-title">${esc(evTitle)}</div>${evSub ? `<div class="event-meta">${esc(evSub)}</div>` : ''}
+                        <div class="event-time">${esc(ev.time)}</div><div class="event-title">${ev.subCode ? `<i class="dec-dot" style="background:${subColor(ev.subCode)}"></i>` : ''}${esc(ev.subCode ? ttTitle(ev, evTitle) : evTitle)}</div>${evSub ? `<div class="event-meta">${esc(evSub)}</div>` : ''}${typeof ttWhyChip === 'function' ? ttWhyChip(iso, ev) : ''}
                         <div class="event-actions">
                             <button class="event-action-btn btn-green" title="Done" data-act="completed" data-date="${iso}" data-ev="${ev.id}">✓</button>
                             <button class="event-action-btn btn-red" title="Missed" data-act="missed" data-date="${iso}" data-ev="${ev.id}">✗</button>
-                            <button class="event-action-btn btn-grey" title="Excused" data-act="excepted" data-date="${iso}" data-ev="${ev.id}">⚖️</button>
+                            ${ev.type === 'class'
+                                ? `<button class="event-action-btn btn-grey" title="Class cancelled / not held (not counted)" data-act="cancel" data-date="${iso}" data-ev="${ev.id}">🚫</button><button class="event-action-btn btn-grey" title="Class moved to another day" data-act="moved" data-date="${iso}" data-ev="${ev.id}">🔁</button>`
+                                : `<button class="event-action-btn btn-grey" title="Excused (not counted)" data-act="excepted" data-date="${iso}" data-ev="${ev.id}">⚖️</button>`}
                             ${ev.custom ? `<button class="event-action-btn btn-red" title="Delete block" data-act="del" data-date="${iso}" data-ev="${ev.id}">🗑</button>` : ''}
                         </div>
                     </div>`;
@@ -4771,6 +4944,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             const isGym = GYM_TT_IDS.has(ev.id);
             const old = isGym ? getTTState(dtStr, ev.id) : (localStorage.getItem(key) || "pending");
             const next = old === state ? "pending" : state;
+            if (next !== "excepted") localStorage.removeItem(`tt_why_${dtStr}_${ev.id}`);   // the cancelled / moved label only lives with the excused state
             if (isGym) {
                 const g = next === "completed" ? "done" : next === "missed" ? "missed" : next === "excepted" ? "exception" : "";
                 if (g) { localStorage.setItem(`gym_status_${dtStr}`, g); gymFreeze(dtStr); } else { localStorage.removeItem(`gym_status_${dtStr}`); gymMaybeUnfreeze(dtStr); }
@@ -4779,6 +4953,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
 
             // attendance counters are now derived from the saved timetable states (see bunkData), so nothing to update here
             linkTTToHabit(ev, parseISO(dtStr), next, old);
+            if (ev.type === "class") { try { classesHabitSync(dtStr); } catch (e) { } }
             if (next === "missed" && (ev.type === "gym" || ev.type === "class") && !excNoPun(dtStr)) {
                 const made = assignPunishment(`Missed schedule: ${ev.title}`, "Unexcused absence. Sentence: 50 Burpees or Extra Study Block.", `pun_miss_${key}`);
                 if (made) toast("Missed block logged. Penalty assigned.", "danger");
@@ -4798,7 +4973,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                 const msg = safe
                     ? `<span style="color:var(--ok);">Safe skips: ${allowed}</span>`
                     : `<span style="color:var(--danger);">Deficit: attend the next ${need} in a row</span>`;
-                html += `<div class="bunk-row"><div class="bunk-header"><span>${esc(sub)}</span><span>${s.attended}/${s.total} (${pct.toFixed(1)}%)</span></div>
+                html += `<div class="bunk-row"><div class="bunk-header"><span><i class="dec-dot" style="background:${subColor(sub)}"></i>${esc(sub)}</span><span>${s.attended}/${s.total} (${pct.toFixed(1)}%)</span></div>
                     <div class="bunk-track"><div class="bunk-fill" style="width:${Math.min(100, pct)}%; background:${safe ? 'var(--ok)' : 'var(--danger)'};"></div></div>
                     <div class="bunk-msg">${msg}</div></div>`;
             }
@@ -5048,7 +5223,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             $("gym-stats-bar").innerHTML = `
                 <div class="gym-stat-pill">✓ ${done} done</div>
                 <div class="gym-stat-pill ${missed ? 'warn' : ''}">✗ ${missed} missed</div>
-                <div class="gym-stat-pill">⚖️ ${excepted} exception</div>
+                <div class="gym-stat-pill exc">⚖️ ${excepted} exception</div>
                 <div class="gym-stat-pill ${scheduled >= 6 && done < 5 ? 'warn' : ''}">${scheduled} scheduled this week</div>${typeof v3JogPill === "function" ? v3JogPill(isoDate(sow), isoDate(eow)) : ""}`;
             const todayCol = $("gym-grid-cols").querySelector(".is-today");
             if (todayCol) todayCol.scrollIntoView({ behavior: "instant", inline: "start", block: "nearest" });
@@ -5100,10 +5275,10 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             return `<div class="gym-ex-block" data-ex="${esc(ex.name)}">
                 <h4>${esc(ex.name)}${ex.extra ? ' <span class="gym-ex-tag gym-ex-tag-extra">EXTRA</span>' : ''}</h4>
                 <div class="gym-ex-emphasis">${esc(ex.group)}${modeHint}</div>
-                ${noteHTML}
+                ${noteHTML}${typeof decGymExtras === 'function' ? decGymExtras(iso, ex, sets, mode) : ''}
                 <div class="gym-set-rows">${rows}</div>
                 <div class="gym-ex-actions">
-                    <button class="btn-exception" style="padding:5px 12px; font-size:12px;" data-act="addset">+ Add set</button>
+                    <button class="btn-exception" style="padding:5px 12px; font-size:12px;" data-act="addset" title="Adds a set copied from the one above">+ Set</button>
                     <button class="gym-ex-x" data-act="${ex.extra ? 'rmextra' : 'skipex'}" title="${ex.extra ? 'Remove this extra exercise' : 'Mark as not done today'}">✗ ${ex.extra ? 'Remove' : "Couldn't do it"}</button>
                 </div>
             </div>`;
@@ -5229,7 +5404,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
         function gymHudRefreshColors() {
             GYM_HUD = { pri: gymCssVar("--primary"), pri2: gymCssVar("--primary-2"), gold: gymCssVar("--warn"), red: gymCssVar("--danger"),
                 green: gymCssVar("--ok"), orange: gymCssVar("--orange"), text: gymCssVar("--text"), muted: gymCssVar("--muted"),
-                panel: gymCssVar("--panel"), track: gymCssVar("--track") };
+                panel: gymCssVar("--panel"), track: gymCssVar("--track"), exc: "#B26BFF" };
         }
         gymHudRefreshColors();
         function gymHudSetTab(t) { gymHudTab = t; renderGymHUD(); }
@@ -5246,8 +5421,8 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
         function gymCollectLogs() { return _gymLogsC || (_gymLogsC = gymCollectLogsRaw()); }
         function gymCollectLogsRaw() {
             const out = [];
-            for (let i = 0; i < localStorage.length; i++) {
-                const k = localStorage.key(i), p = gymParseSetKey(k);
+            for (const k of lsKeys()) {
+                const p = gymParseSetKey(k);
                 if (!p) continue;
                 const sets = readJSON(k, []).filter(x => typeof x.weight === "number" || typeof x.reps === "number" || typeof x.time === "number");
                 if (!sets.length) continue;
@@ -5466,7 +5641,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                     if (plan.type === "rest") { label = "Rest day"; fill = gymRGBA(GYM_HUD.pri, .03); stroke = gymRGBA(GYM_HUD.pri, .09); }
                     else if (st === "done") { fill = GYM_HUD.green; stroke = GYM_HUD.green; label = "Done"; }
                     else if (st === "missed") { fill = GYM_HUD.red; stroke = GYM_HUD.red; label = "Missed"; }
-                    else if (st === "exception") { fill = GYM_HUD.gold; stroke = GYM_HUD.gold; label = "Exception"; }
+                    else if (st === "exception") { fill = GYM_HUD.exc; stroke = GYM_HUD.exc; label = "Exception"; }
                     else if (logged.has(iso)) { fill = gymRGBA(GYM_HUD.pri, .55); stroke = GYM_HUD.pri; label = "Logged, not marked"; }
                     else if (iso > today) { fill = "none"; stroke = gymRGBA(GYM_HUD.pri, .45); label = "Scheduled"; }
                     else if (iso === today) { fill = "none"; stroke = GYM_HUD.gold; label = "Today — pending"; }
@@ -5484,7 +5659,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                     <div class="gym-counter"><b>${monthDone}</b><span>DONE THIS MONTH</span></div></div>
                 <div class="hud-panel-title">CONSISTENCY MAP · LAST 12 WEEKS</div>
                 <svg viewBox="0 0 ${W} ${H}" class="gym-svg" style="max-width:${W * 1.5}px">${g}</svg>
-                <div class="gym-legend"><i style="background:${GYM_HUD.green}"></i> done <i style="background:${GYM_HUD.red}"></i> missed <i style="background:${GYM_HUD.gold}"></i> exception <i style="background:${gymRGBA(GYM_HUD.pri, .55)}"></i> logged <i class="hollow"></i> scheduled</div>
+                <div class="gym-legend"><i style="background:${GYM_HUD.green}"></i> done <i style="background:${GYM_HUD.red}"></i> missed <i style="background:${GYM_HUD.exc}"></i> exception <i style="background:${gymRGBA(GYM_HUD.pri, .55)}"></i> logged <i class="hollow"></i> scheduled</div>
                 <div class="gym-foot">Streak counts consecutive marked-done gym days. An exception pauses it; a miss or an unmarked past day breaks it.</div>`;
         }
 
@@ -5547,8 +5722,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
                 if (st === "done") done++; else if (st === "missed") missed++; else if (st === "exception") exception++;
             });
             let totalReps = 0, totalSets = 0;
-            for (let i = 0; i < localStorage.length; i++) {
-                const k = localStorage.key(i);
+            for (const k of lsKeys()) {
                 if (!k.startsWith("gym_sets_")) continue;
                 readJSON(k, []).forEach(s => {
                     if (typeof s.weight === "number" || typeof s.reps === "number" || typeof s.time === "number") {
@@ -5951,7 +6125,7 @@ html.fx-lite #drawer .nav-btn, html.fx-mid #drawer .nav-btn { animation: none !i
             if (s.activePenalties > 0) txt += `> DAVID GOGGINS SAYS: "You have ${s.activePenalties} ACTIVE PUNISHMENT${s.activePenalties > 1 ? 'S' : ''}. Stop making excuses. You don't get better by hiding from your failures. Do the work."\n\n`;
             if (s.lowAttend) txt += `> SHRI KRISHNA SAYS: "The restless mind is driving you to avoid your duties. Control your mind through practice. Get back to your classes."\n\n`;
             if (s.scrollSlipDays > 0) {
-                txt += `> URGE CONTROL: ${pickUrgeQuote()}\n> You slipped ${s.scrollSlipDays} day${s.scrollSlipDays === 1 ? '' : 's'} this month (worst: Level ${s.scrollWorstLevel})${s.scrollOverBudget ? ` — that is OVER your ${SCROLL_MONTHLY_BUDGET}-day monthly limit. No excuses.` : `, budget is ${SCROLL_MONTHLY_BUDGET}/month.`}\n\n`;
+                txt += `> URGE CONTROL: ${pickUrgeQuote()}\n> You slipped ${s.scrollSlipDays} day${s.scrollSlipDays === 1 ? '' : 's'} this month (worst: Level ${s.scrollWorstLevel})${SCROLL_MONTHLY_BUDGET === 0 ? ` — the target is ZERO. Every slip counts. No excuses.` : s.scrollOverBudget ? ` — that is OVER your ${SCROLL_MONTHLY_BUDGET}-day monthly limit. No excuses.` : `, budget is ${SCROLL_MONTHLY_BUDGET}/month.`}\n\n`;
             } else if (s.hasData) {
                 txt += `> URGE CONTROL: Zero slips this month. That is real discipline — keep the mind on a leash.\n\n`;
             }
@@ -6439,18 +6613,20 @@ function lockApp() { try { sessionStorage.removeItem('pin_ok'); sessionStorage.r
 /* ---------- Bunk bank: derived from timetable marks, so two devices can never overwrite each other's counters ---------- */
 function bunkSubMap() {
     const m = {};
+    Object.entries(readJSON('tt_idmap', {})).forEach(([id, c]) => { m[id] = c; });          // classes removed from a timetable still count for the days they were marked
     Object.values(TT_BLUEPRINT).forEach(a => a.forEach(e => { if (e.subCode) m[e.id] = e.subCode; }));
     Object.values(TT_CLASS_OVERRIDES).forEach(a => a.forEach(e => { if (e.subCode) m[e.id] = e.subCode; }));
+    ttPlans().forEach(p => Object.values(p.days || {}).forEach(a => a.forEach(c => { if (c.sub) m[c.id] = c.sub; })));
     const c = readJSON('custom_tt_events', {});            // rescheduled / extra classes
     Object.keys(c).forEach(d => (c[d] || []).forEach(e => { if (e.subCode) m[e.id] = e.subCode; }));
     return m;
 }
 function bunkTallies() {
-    const sm = bunkSubMap(), out = {};
-    for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i), m = /^tt_state_(\d{4}-\d{2}-\d{2})_(.+)$/.exec(k || '');
+    const sm = bunkSubMap(), out = {}, sem = ttSem();
+    for (const k of lsKeys()) {
+        const m = /^tt_state_(\d{4}-\d{2}-\d{2})_(.+)$/.exec(k || '');
         if (!m || !sm[m[2]]) continue;
-        if (m[1] <= BUNK_SNAPSHOT.iso) continue;           // already inside the portal snapshot
+        if (sem ? m[1] < sem.start : m[1] <= BUNK_SNAPSHOT.iso) continue;      // before this semester / already inside the portal snapshot
         const o = out[sm[m[2]]] || (out[sm[m[2]]] = { attended: 0, total: 0 }), v = localStorage.getItem(k);
         if (v === 'completed') { o.attended++; o.total++; } else if (v === 'missed') o.total++;
     }
@@ -6463,11 +6639,11 @@ function bunkMigrate() {
     writeJSON('bunk_base_v2', base);
 }
 function bunkData() {
-    // portal snapshot (15 Nov 2026) + every class marked after it, including rescheduled / extra ones
-    const t = bunkTallies(), out = {};
-    Object.keys(BUNK_SNAPSHOT.counts).forEach(s => {
-        const b = BUNK_SNAPSHOT.counts[s], x = t[s] || { attended: 0, total: 0 };
-        out[s] = { attended: b.attended + x.attended, total: b.total + x.total };
+    // starting numbers (your portal snapshot, or the ones you entered for a new semester) + every class marked after them
+    const t = bunkTallies(), out = {}, sem = ttSem(), base = sem ? (sem.baseline || {}) : BUNK_SNAPSHOT.counts;
+    ttSubjects().forEach(s => {
+        const b = base[s.code] || { attended: 0, total: 0 }, x = t[s.code] || { attended: 0, total: 0 };
+        out[s.code] = { attended: b.attended + x.attended, total: b.total + x.total };
     });
     return out;
 }
@@ -6616,6 +6792,7 @@ function homeBriefing(days) {
     if (pend) lines.push(`<b>${pend}</b> unserved punishment${pend > 1 ? 's' : ''} on record.`);
     const lb = localStorage.getItem('last_backup_iso');
     if (days.length >= 3 && (!lb || (today - parseISO(lb)) / 86400000 >= 7)) lines.push(`Backup is ${lb ? 'over a week old' : 'not made yet'} — <button onclick="exportData()">download one now</button>.`);
+    try { if (typeof decBriefingLines === 'function') decBriefingLines().forEach(l => lines.push(l)); } catch (e) { }
     return lines.map(l => `<div>${l}</div>`).join('');
 }
 function renderHomeHud() {
@@ -6631,6 +6808,7 @@ function renderHomeHud() {
     let rows = '', done = 0, total = 0;
     HABITS.forEach((h, i) => {
         if (isExempt(h, dow)) return;
+        if (h.id === 'classes' && classesNoClassDay(isoDate(dt))) { rows += `<div class="th-row rest"><span class="th-dot"></span><span class="th-name">${esc(h.name)}</span><span class="th-st">NO CLASS</span></div>`; return; }
         if (excHabitSkipped(dt, h)) { rows += `<div class="th-row rest"><span class="th-dot"></span><span class="th-name">${esc(h.name)}</span><span class="th-st">AWAY</span></div>`; return; }
         const key = habitKeyFor(dt, h.id), v = localStorage.getItem(key);
         let cls = '', st = 'OPEN', click = `todayAct('${h.id}')`, name = esc(h.name);
@@ -6641,10 +6819,17 @@ function renderHomeHud() {
             const t = gs && gs.plan && gs.plan.title ? gs.plan.title.replace(/^\S+\s/, '') + ' ' + gs.plan.variant : '';
             name = esc('🏋️ Gym' + (t ? ' · ' + t : ''));
             total++;
-            if (k === 'done') { cls = 'on'; st = 'DONE'; done++; } else if (k === 'missed') { cls = 'bad'; st = 'MISSED'; } else if (k === 'exception') { cls = 'warn'; st = 'EXCUSED'; done++; }
+            if (k === 'done') { cls = 'on'; st = 'DONE'; done++; } else if (k === 'missed') { cls = 'bad'; st = 'MISSED'; } else if (k === 'exception') { cls = 'exc'; st = 'EXCUSED'; done++; }
         } else if (h.type === 'tristate') {
             total++; const c = v || 'NO';
             if (c === 'YES' || c === 'MET') { cls = 'on'; st = c; done++; } else st = 'NO';
+        } else if (h.type === 'weekly') {
+            const c = weeklyCredit(h, dt), on = weeklyTicked(h, dt), wk = weeklyCount(h, dt), tg = h.target || 2;
+            total += c.possible; done += c.done; name = esc(h.name) + ' · ' + wk + '/' + tg;
+            if (on) { cls = 'on'; st = wk > tg ? 'BONUS' : 'DONE'; } else if (wk >= tg) { cls = 'on'; st = 'WEEK OK'; }
+        } else if (h.type === 'water') {
+            total++; const ml = waterMl(v); name = esc(h.name) + ' · ' + waterFmt(ml);
+            if (ml >= WATER_GOAL_ML) { cls = 'on'; st = 'DONE'; done++; } else if (ml) st = Math.round(ml / WATER_GOAL_ML * 100) + '%';
         } else if (h.type === 'scroll_numeric') {
             total++; const n = parseInt(v || '0');
             if (n === 0) { cls = 'on'; st = 'CLEAN'; done++; } else { cls = 'bad'; st = 'LEVEL ' + n; }
@@ -6659,6 +6844,7 @@ function renderHomeHud() {
         <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
         <div class="stark-hud-head"><span class="stark-hud-status"><i></i> TODAY CONSOLE · <b>${done}/${total}</b> LOCKED</span></div>
         <div class="hud-brief">${homeBriefing(days)}</div>
+        ${typeof decWaterCardHTML === 'function' ? decWaterCardHTML() : ''}
         <div class="th-grid">${rows}</div>
         <div class="gym-foot" style="margin-top:10px;">Tap a row to cycle it. Gym, classes and scrolling control cycle through their own states. Study, fruit, night routine and project work also tick their timetable block.</div>
     </div>`;
@@ -6683,6 +6869,9 @@ function todayAct(hid) {
     } else if (h.type === 'tristate') {
         const c = localStorage.getItem(key) || 'NO';
         localStorage.setItem(key, c === 'YES' ? 'MET' : c === 'MET' ? 'NO' : 'YES');
+    } else if (h.type === 'water') {
+        const ml = waterMl(localStorage.getItem(key));
+        localStorage.setItem(key, String(ml >= WATER_GOAL_ML ? 0 : Math.min(WATER_GOAL_ML, ml + WATER_STEP_ML)));
     } else if (h.type === 'scroll_numeric') {
         const n = ((parseInt(localStorage.getItem(key) || '0')) + 1) % 4;
         localStorage.setItem(key, n);
@@ -6709,6 +6898,8 @@ function insHabitVal(dt, hi) {      // null = not applicable that day, 1 = done,
     const h = HABITS[hi];
     if (isExempt(h, dt.getDay())) return null;
     if (excHabitSkipped(dt, h)) return null;
+    if (h.id === 'classes' && classesNoClassDay(isoDate(dt))) return null;
+    if (h.type === 'weekly') { const c = weeklyCredit(h, dt); return c.possible ? (c.done ? 1 : 0) : null; }
     const key = `habit_${dt.getFullYear()}_${dt.getMonth()}_${hi}_${dt.getDate()}`;
     if (h.id === 'gym') {
         const gs = gymHabitState(dt, key);
@@ -6717,6 +6908,7 @@ function insHabitVal(dt, hi) {      // null = not applicable that day, 1 = done,
     const v = localStorage.getItem(key);
     if (h.type === 'tristate') return (v === 'YES' || v === 'MET') ? 1 : 0;
     if (h.type === 'scroll_numeric') return parseInt(v || '0') === 0 ? 1 : 0;
+    if (h.type === 'water') return waterMl(v) >= WATER_GOAL_ML ? 1 : 0;
     return v === 'true' ? 1 : 0;
 }
 function insBuild() {
@@ -10258,6 +10450,7 @@ html.fx-lite .section.m7w-enter, html.fx-lite .section.m7w-enter * { animation: 
 <script src="jarvis/suggest.js?v=2" defer></script>
 <script src="jarvis/finger.js?v=2" defer></script>
 <script src="jarvis/mk7hud.js?v=1" defer></script>
+<script src="jarvis/bento.js?v=1" defer></script>
 
 <script id="login3-script">
 /* LOGIN v3 driver: compass tape, reactor ticks, live clock, boot log, HUD canvas, sound, WELCOME BACK SIR sequence.
@@ -10848,6 +11041,1524 @@ html.fx-lite :is(.section.fx3-go *,#fx3-beam,.fx3-rip),html.fx-mid .fx3-rip{anim
     setInterval(check, 30000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
     window.addEventListener('focus', function () { check(); });
+})();
+</script>
+
+<style id="dec26-style">
+/* =========================================================================
+   DEC 2026 UPGRADE: styles. Uses the app's own theme variables (--primary, --panel, --ok, --danger ...)
+   so it follows Mark VII and Stay Hard automatically.
+========================================================================= */
+:root { --exc: #B26BFF; --exc-rgb: 178, 107, 255; --water: #3B9DFF; }
+
+/* ---------- Exception colour: violet + diagonal stripes ----------
+   Grey now only ever means "off / not done". Anything excused, cancelled, on holiday or away is violet and striped. */
+.schedule-event-card.status-excepted { border-left-color: var(--exc); opacity: 1; background: repeating-linear-gradient(135deg, rgba(var(--exc-rgb), .14) 0 7px, transparent 7px 14px), var(--panel-2); }
+.btn-grey, .btn-exc { border-color: rgba(var(--exc-rgb), .55); color: var(--exc); }
+.btn-grey:hover, .btn-exc:hover { background: var(--exc); color: #fff; border-color: var(--exc); }
+.att-exc { background: rgba(var(--exc-rgb), .18); color: var(--exc); border-color: var(--exc); }
+.cell-away, .cell-noclass { background: repeating-linear-gradient(135deg, rgba(var(--exc-rgb), .17) 0 5px, transparent 5px 10px), color-mix(in srgb, var(--panel) 94%, transparent); color: var(--exc); font-size: 9px; font-style: italic; letter-spacing: .04em; opacity: 1; text-align: center; }
+th.col-away { background: rgba(var(--exc-rgb), .2) !important; color: var(--exc) !important; }
+.exc-banner { border-color: rgba(var(--exc-rgb), .55); background: repeating-linear-gradient(135deg, rgba(var(--exc-rgb), .09) 0 8px, transparent 8px 16px), color-mix(in srgb, var(--panel) 94%, transparent); }
+.exc-banner b { color: var(--exc); }
+.exc-banner:hover { border-color: var(--exc); }
+.gym-stat-pill.exc { background: rgba(var(--exc-rgb), .16); color: var(--exc); }
+.th-row.exc { border-color: rgba(var(--exc-rgb), .7); background: rgba(var(--exc-rgb), .08); }
+.th-row.exc .th-dot { background: var(--exc); border-color: var(--exc); }
+.th-row.exc .th-st { color: var(--exc); }
+.dec-why { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; border-radius: 99px; padding: 2px 8px; margin-top: 4px; background: rgba(var(--exc-rgb), .18); color: var(--exc); border: 1px solid rgba(var(--exc-rgb), .45); }
+.dec-why.moved { background: rgba(59, 157, 255, .16); color: var(--water); border-color: rgba(59, 157, 255, .45); }
+.dec-why.holiday { background: rgba(var(--exc-rgb), .1); }
+
+/* ---------- Water: grid cell + Home card ---------- */
+.water-cell { display: inline-block; min-width: 36px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border-strong); font-size: 10px; font-weight: 700; cursor: pointer; user-select: none; color: var(--muted); background: var(--panel-2); text-align: center; }
+.water-cell.part { border-color: var(--water); color: var(--water); background: rgba(59, 157, 255, .14); }
+.water-cell.ok { border-color: var(--ok); color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, transparent); }
+.dec-water { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid rgba(59, 157, 255, .4); border-radius: 12px; background: rgba(59, 157, 255, .06); }
+.dec-water.ok { border-color: color-mix(in srgb, var(--ok) 60%, transparent); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+.dec-water.late { border-color: color-mix(in srgb, var(--warn) 70%, transparent); }
+.dec-water-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.dec-water-top span { color: var(--muted); font-size: 12px; }
+.dec-water-bar { position: relative; height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--water) 18%, transparent); margin: 9px 0 10px; }
+.dec-water-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, #2b7fe0, var(--water)); transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+.dec-water.ok .dec-water-bar i { background: var(--ok); }
+.dec-water-bar u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); opacity: .55; text-decoration: none; }
+.dec-water-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.dec-water-btns button { border: 1px solid rgba(59, 157, 255, .55); background: transparent; color: var(--water); border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 36px; transition: transform .12s, background .12s; }
+.dec-water-btns button:hover { background: rgba(59, 157, 255, .16); }
+.dec-water-btns button:active { transform: scale(.94); }
+.dec-water-btns .undo, .dec-water-btns .bell { border-color: var(--border-strong); color: var(--muted); }
+.dec-water-btns .bell { margin-left: auto; }
+
+/* ---------- Attendance fixer ---------- */
+#tt-att-assist { margin: 18px 0 4px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+.dec-att-head { margin-bottom: 12px; }
+.dec-att-head b { display: block; font-size: 16px; }
+.dec-att-head span { font-size: 12.5px; color: var(--muted); line-height: 1.45; display: block; margin-top: 2px; max-width: 70ch; }
+.dec-att-day { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); }
+.dec-att-dl b { font-size: 13.5px; display: block; }
+.dec-att-dl small { color: var(--muted); font-size: 11.5px; }
+.dec-att-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 0; }
+.dec-b { border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; min-height: 36px; transition: transform .12s, background .12s, color .12s; }
+.dec-b:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.dec-b:active:not(:disabled) { transform: scale(.95); }
+.dec-b:disabled { opacity: .4; cursor: default; }
+.dec-b.ok { border-color: color-mix(in srgb, var(--ok) 65%, transparent); color: var(--ok); }
+.dec-b.ok:hover:not(:disabled) { background: var(--ok); color: #06140c; border-color: var(--ok); }
+.dec-b.exc { border-color: rgba(var(--exc-rgb), .6); color: var(--exc); }
+.dec-b.exc:hover:not(:disabled) { background: var(--exc); color: #fff; border-color: var(--exc); }
+.dec-vac { margin-top: 10px; padding: 12px; border-radius: 10px; border: 1px dashed rgba(var(--exc-rgb), .55); }
+.dec-vac-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.dec-vac-row label { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--muted); }
+.dec-vac-row label.grow { flex: 1; min-width: 140px; }
+.dec-vac-row input { padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); font-size: 13px; }
+.dec-vac p { font-size: 12px; color: var(--muted); margin: 8px 0 10px; line-height: 1.45; }
+.dec-pend { margin-top: 12px; padding: 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent); background: color-mix(in srgb, var(--warn) 7%, transparent); }
+.dec-pend-h { margin-bottom: 8px; }
+.dec-pend-h b { display: block; font-size: 14px; }
+.dec-pend-h span { font-size: 12px; color: var(--muted); }
+.dec-prow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); }
+.dec-prow:first-of-type { margin-top: 10px; }
+.dec-prow-l { min-width: 0; }
+.dec-prow-l b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dec-prow-l small { color: var(--muted); font-size: 11px; }
+.dec-prow-b { display: flex; gap: 4px; flex: none; }
+.dec-prow-b .event-action-btn { min-width: 36px; min-height: 36px; }
+.dec-more { display: block; margin-top: 8px; color: var(--muted); font-size: 11.5px; }
+.dec-clear { margin-top: 12px; font-size: 12.5px; color: var(--ok); }
+.bunk-bank-card #bunk-bank-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; }
+.bunk-bank-card #bunk-bank-foot .dec-why { margin-top: 0; }
+.bunk-bank-card #bunk-bank-foot small { flex-basis: 100%; color: var(--muted); font-size: 10.5px; }
+
+/* ---------- Punishment chamber ---------- */
+.pc-head { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel-2); margin-bottom: 14px; }
+.pc-head.hot { border-color: color-mix(in srgb, var(--danger) 60%, transparent); background: linear-gradient(100deg, color-mix(in srgb, var(--danger) 13%, var(--panel)), var(--panel-2) 70%); }
+.pc-ring { --p: 0; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; flex: none; background: conic-gradient(var(--ok) calc(var(--p) * 1%), color-mix(in srgb, var(--danger) 30%, var(--track)) 0); }
+.pc-ring > div { width: 76px; height: 76px; border-radius: 50%; background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.pc-ring b { font-family: var(--font-display); font-size: 30px; letter-spacing: .02em; }
+.pc-head.hot .pc-ring b { color: var(--danger); }
+.pc-ring small { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.pc-stats { display: flex; gap: 22px; flex-wrap: wrap; flex: 1; }
+.pc-stats div { display: flex; flex-direction: column; min-width: 70px; }
+.pc-stats b { font-family: var(--font-display); font-size: 24px; line-height: 1.1; }
+.pc-stats small { font-size: 11.5px; color: var(--muted); max-width: 130px; line-height: 1.3; }
+.pc-alert { margin-bottom: 14px; padding: 10px 14px; border-radius: 10px; font-size: 13px; border: 1px solid var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); animation: pcPulse 2.4s ease-in-out infinite; }
+.pc-alert b { color: var(--danger); }
+@keyframes pcPulse { 50% { background: color-mix(in srgb, var(--danger) 20%, transparent); } }
+.pc-filter { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.pc-chip { border: 1px solid var(--border-strong); background: transparent; color: var(--muted); border-radius: 99px; padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; min-height: 36px; }
+.pc-chip i { font-style: normal; opacity: .75; margin-left: 4px; }
+.pc-chip.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.pc-list { display: flex; flex-direction: column; gap: 10px; }
+.pc-card { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 22px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel-2); overflow: hidden; }
+.pc-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 9px; background: var(--warn); }
+.pc-card.sev-2::before { background: var(--orange, #FF8A3D); }
+.pc-card.sev-3::before { background: repeating-linear-gradient(135deg, var(--danger) 0 6px, #111 6px 12px); }
+.pc-card.done { opacity: .62; }
+.pc-card.done::before { background: var(--ok); }
+.pc-card.flash { animation: pcFlash .9s ease-out; }
+@keyframes pcFlash { from { background: color-mix(in srgb, var(--ok) 35%, var(--panel-2)); transform: scale(1.015); } }
+.pc-ic { font-size: 24px; flex: none; width: 34px; text-align: center; }
+.pc-main { flex: 1; min-width: 0; }
+.pc-reason { font-weight: 700; font-size: 14px; line-height: 1.3; }
+.pc-sent { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.pc-card:not(.done) .pc-sent { color: var(--text); opacity: .85; }
+.pc-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 7px; font-size: 11.5px; color: var(--muted); }
+.pc-tag { border: 1px solid var(--border-strong); border-radius: 99px; padding: 1px 8px; font-weight: 700; font-size: 10.5px; color: var(--text); }
+.pc-tag.late { border-color: var(--danger); color: var(--danger); }
+.pc-serve { flex: none; border: 1.5px solid var(--ok); background: transparent; color: var(--ok); border-radius: 10px; padding: 0 16px; min-height: 46px; min-width: 78px; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: background .15s, color .15s, transform .12s; }
+.pc-serve:hover { background: var(--ok); color: #06140c; }
+.pc-serve:active { transform: scale(.94); }
+.pc-done { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--ok) 22%, transparent); color: var(--ok); font-weight: 800; }
+.pc-empty { text-align: center; padding: 34px 12px; border: 1px dashed var(--border-strong); border-radius: 12px; }
+.pc-empty b { display: block; font-size: 16px; margin-bottom: 4px; }
+.pc-empty span { color: var(--muted); font-size: 13px; }
+
+/* ---------- Gym: fuel, Prime stock, wall sit ---------- */
+#gym-fuel-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+#gym-fuel-card .dash-card { margin: 0; }
+.dec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dec-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); border-radius: 99px; padding: 7px 13px 7px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; min-height: 38px; transition: transform .12s, border-color .12s, background .12s; }
+.dec-chip span { font-size: 16px; }
+.dec-chip:hover { border-color: var(--primary); }
+.dec-chip:active { transform: scale(.95); }
+.dec-chip.on { background: color-mix(in srgb, var(--primary) 22%, transparent); border-color: var(--primary); }
+.dec-chip.none.on { background: color-mix(in srgb, var(--danger) 18%, transparent); border-color: var(--danger); }
+.dec-tip { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); font-size: 13px; line-height: 1.5; border-left: 3px solid var(--primary); }
+.dec-tip.warn { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, var(--panel-2)); }
+.dec-stock { margin-top: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); }
+.dec-stock.low { border-color: color-mix(in srgb, var(--warn) 70%, transparent); background: color-mix(in srgb, var(--warn) 8%, transparent); }
+.dec-stock-t { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; }
+.dec-stock-t b { font-family: var(--font-display); font-size: 26px; }
+.dec-stock.low .dec-stock-t b { color: var(--warn); }
+.dec-stock-bar { height: 7px; border-radius: 99px; background: var(--track); margin: 6px 0 8px; overflow: hidden; }
+.dec-stock-bar i { display: block; height: 100%; background: var(--primary); border-radius: 99px; transition: width .4s; }
+.dec-stock.low .dec-stock-bar i { background: var(--warn); }
+.dec-stock-f { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dec-stock-f small { color: var(--muted); font-size: 11.5px; flex: 1; min-width: 150px; }
+.dec-stock-f button { border: 1px solid var(--border-strong); background: transparent; color: var(--text); border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; min-height: 34px; }
+.dec-late { margin-top: 12px; font-size: 13px; }
+.dec-late summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.dec-late ol { margin: 6px 0 0 18px; color: var(--muted); line-height: 1.6; }
+.dec-insight { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 12.5px; }
+.dec-insight b { flex-basis: 100%; font-size: 12px; color: var(--muted); font-weight: 600; }
+.dec-insight small { flex-basis: 100%; color: var(--muted); font-size: 10.5px; }
+.dec-ws { text-align: center; }
+.dec-ws .dash-card-title { text-align: left; }
+.dec-ws-time { font-family: var(--font-display); font-size: 52px; line-height: 1.1; letter-spacing: .03em; margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
+.dec-ws.run .dec-ws-time { color: var(--primary); }
+.dec-ws.done .dec-ws-time { color: var(--ok); }
+.dec-ws-bar { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.dec-ws-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-2, var(--primary))); transition: width .3s linear; }
+.dec-ws-btns { display: flex; gap: 8px; justify-content: center; margin: 12px 0 8px; flex-wrap: wrap; }
+.dec-ws-btns button { border: 1px solid var(--border-strong); background: transparent; color: var(--text); border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 42px; }
+.dec-ws-btns .go { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.dec-ws-btns button:active { transform: scale(.95); }
+.dec-ws-s { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+@media (max-width: 860px) { #gym-fuel-card { grid-template-columns: 1fr; } }
+
+/* ---------- Gym log modal: summary, toolbar, last time, steppers ---------- */
+.dec-sum { position: sticky; top: -1px; z-index: 3; background: var(--panel); padding: 2px 0 10px; }
+.dec-sum-bar { height: 6px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.dec-sum-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--ok)); border-radius: 99px; transition: width .35s; }
+.dec-sum-t { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 7px; font-size: 12px; color: var(--muted); }
+.dec-sum-t b { color: var(--text); font-size: 13px; }
+.dec-gtools { margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2); }
+.dec-gt-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.dec-gt-l { font-size: 11.5px; color: var(--muted); width: 74px; flex: none; }
+.dec-gtools .dec-chip { padding: 5px 10px 5px 8px; min-height: 34px; font-size: 12px; }
+.dec-seg { display: inline-flex; align-items: center; gap: 4px; }
+.dec-seg button { border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); border-radius: 8px; min-width: 42px; min-height: 34px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.dec-seg button.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.dec-seg span { font-size: 11px; color: var(--muted); margin-left: 4px; }
+.dec-fill { margin-left: auto; border: 1px solid var(--primary); background: transparent; color: var(--primary); border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 36px; }
+.dec-fill:hover { background: var(--primary); color: var(--primary-ink); }
+.dec-pace { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+.dec-last { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+.dec-last b { color: var(--text); font-weight: 600; }
+.dec-last button, .dec-nudge button { border: 1px solid var(--primary); background: transparent; color: var(--primary); border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 32px; }
+.dec-last button:hover, .dec-nudge button:hover { background: var(--primary); color: var(--primary-ink); }
+.dec-nudge { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; padding: 8px 10px; border-radius: 8px; font-size: 12px; line-height: 1.45; background: color-mix(in srgb, var(--ok) 9%, transparent); border: 1px dashed color-mix(in srgb, var(--ok) 55%, transparent); }
+.gym-set-row.dec-row { gap: 6px; }
+.gym-set-row .dec-sn { width: 22px; height: 22px; border-radius: 50%; background: var(--panel-2); color: var(--muted); font-size: 11px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.gym-set-row .dec-x { width: auto; font-size: 11.5px; color: var(--muted); flex: none; }
+.dec-step { display: flex; align-items: stretch; flex: 1; min-width: 0; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: var(--panel); }
+.dec-step input { flex: 1; min-width: 0; width: 100% !important; border: 0 !important; border-radius: 0 !important; text-align: center; background: transparent !important; padding: 6px 2px !important; -moz-appearance: textfield; }
+.dec-step input::-webkit-outer-spin-button, .dec-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.dec-step button { width: 30px; flex: none; border: 0; background: var(--panel-2); color: var(--primary); font-size: 17px; font-weight: 700; cursor: pointer; }
+.dec-step button:active { background: var(--primary); color: var(--primary-ink); }
+@media (max-width: 760px) {
+    .dec-step button { width: 34px; font-size: 19px; }
+    .dec-gt-l { width: 100%; }
+    .dec-fill { margin-left: 0; width: 100%; }
+    .gym-set-row.dec-row input { font-size: 16px; min-height: 42px; }
+    .pc-head { gap: 14px; }
+    .pc-stats { gap: 16px; }
+    .pc-serve { min-width: 66px; padding: 0 12px; }
+    #tt-att-assist { padding: 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .pc-alert, .pc-card.flash { animation: none; } }
+
+/* ---------- Timetable planner ---------- */
+#tt-plans { margin: 18px 0 0; padding: 14px 18px; border: 1px solid rgba(var(--exc-rgb), .35); border-radius: 14px; background: var(--panel); }
+.dec-pl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dec-pl-head b { font-size: 16px; display: block; }
+.dec-pl-head span { font-size: 12.5px; color: var(--muted); line-height: 1.45; display: block; margin-top: 2px; max-width: 60ch; }
+.dec-pl-head span b { display: inline; font-size: inherit; color: var(--text); }
+.dec-pl-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.dec-pl { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); border-left: 4px solid var(--exc); }
+.dec-pl.ended { opacity: .6; }
+.dec-pl-m b { font-size: 13.5px; margin-right: 8px; }
+.dec-pl-m small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.dec-pl-b { display: flex; gap: 6px; }
+.dec-tag { font-size: 10.5px; font-weight: 700; border-radius: 99px; padding: 2px 8px; border: 1px solid var(--border-strong); color: var(--muted); }
+.dec-tag.on { border-color: var(--ok); color: var(--ok); }
+.dec-tag.soon { border-color: var(--water); color: var(--water); }
+.dec-chipset { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dec-cls { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; text-align: left; padding: 7px 12px 7px 10px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); cursor: pointer; min-height: 44px; }
+.dec-cls i { grid-row: span 2; width: 26px; height: 15px; border-radius: 99px; background: var(--track); position: relative; transition: background .15s; }
+.dec-cls i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--muted); transition: transform .15s, background .15s; }
+.dec-cls b { font-size: 12.5px; line-height: 1.1; }
+.dec-cls small { font-size: 10.5px; color: var(--muted); }
+.dec-cls.on { border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
+.dec-cls.on i { background: color-mix(in srgb, var(--ok) 40%, var(--track)); }
+.dec-cls.on i::after { transform: translateX(11px); background: var(--ok); }
+.dec-cls.off { border-color: rgba(var(--exc-rgb), .55); background: repeating-linear-gradient(135deg, rgba(var(--exc-rgb), .1) 0 6px, transparent 6px 12px), var(--panel); }
+.dec-cls.off small { color: var(--exc); }
+.dec-plan-card { max-width: 640px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+.dec-plan-card h3 { font-size: 22px; margin-bottom: 12px; }
+.dec-fl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); margin-bottom: 12px; flex: 1; min-width: 140px; }
+.dec-fl input, .dec-plan-card select, .dec-prow2 input[type=text], .dec-times input { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); font-size: 13.5px; min-width: 0; }
+.dec-scope { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.dec-scope button { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); cursor: pointer; min-height: 56px; }
+.dec-scope button b { display: block; font-size: 13px; }
+.dec-scope button small { color: var(--muted); font-size: 11px; }
+.dec-scope button.on { border-color: var(--exc); background: rgba(var(--exc-rgb), .12); }
+.dec-dates { display: flex; gap: 12px; flex-wrap: wrap; }
+.dec-hint { font-size: 12px; color: var(--muted); margin: -4px 0 12px; }
+.dec-pl-tabs { display: flex; gap: 4px; margin: 4px 0 10px; overflow-x: auto; padding-bottom: 2px; }
+.dec-pl-tabs button { flex: 1; min-width: 52px; position: relative; padding: 9px 4px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 40px; }
+.dec-pl-tabs button.on { background: var(--exc); color: #fff; border-color: var(--exc); }
+.dec-pl-tabs i { font-style: normal; font-size: 10px; margin-left: 4px; opacity: .85; }
+.dec-pl-day { margin-bottom: 8px; }
+.dec-pl-day b { font-size: 14px; }
+.dec-pl-day small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.dec-rows { display: flex; flex-direction: column; gap: 8px; }
+.dec-prow2 { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto 84px 36px; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border); }
+.dec-prow2.off { background: repeating-linear-gradient(135deg, rgba(var(--exc-rgb), .09) 0 6px, transparent 6px 12px), var(--panel-2); border-color: rgba(var(--exc-rgb), .45); }
+.dec-prow2.off select, .dec-prow2.off .dec-times { opacity: .55; }
+.dec-hap { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; min-height: 40px; }
+.dec-hap input { width: 18px; height: 18px; accent-color: var(--ok); }
+.dec-times { display: flex; align-items: center; gap: 4px; }
+.dec-times span { font-size: 11px; color: var(--muted); }
+.dec-times input { width: 92px; padding: 7px 6px; }
+.dec-prow2 .dec-x { border: 0; background: transparent; color: var(--danger); font-size: 17px; cursor: pointer; min-height: 40px; }
+.dec-pl-empty { padding: 18px 12px; text-align: center; color: var(--muted); font-size: 13px; border: 1px dashed var(--border-strong); border-radius: 10px; }
+.dec-pl-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.dec-pl-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; position: sticky; bottom: -1px; background: var(--panel); padding: 10px 0 2px; }
+@media (max-width: 640px) {
+    .dec-scope { grid-template-columns: 1fr; }
+    .dec-prow2 { grid-template-columns: 1fr auto; }
+    .dec-hap { grid-column: 1; }
+    .dec-prow2 .dec-x { grid-column: 2; grid-row: 1; }
+    .dec-prow2 select, .dec-times, .dec-room { grid-column: 1 / -1; }
+    .dec-times input { flex: 1; width: auto; }
+    .dec-fl input, .dec-plan-card select, .dec-prow2 input[type=text], .dec-times input { font-size: 16px; min-height: 42px; }
+    #tt-plans { padding: 14px 12px; }
+}
+
+/* ---------- Dashboard layout: left sidebar, no top tab bar, no menu emoji ---------- */
+#mk7-tabs, html.mk7-on[data-theme="mark7"] #mk7-tabs { display: none !important; }
+#drawer .drawer-links .nav-btn::before { display: none !important; }
+#drawer .drawer-links .nav-btn { padding-left: 14px; min-height: 44px; }
+#drawer .drawer-links .nav-btn.active { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+#drawer .dr-hist, #drawer #dr-hist { gap: 0; }
+@media (min-width: 1024px) {
+    :root { --sb-w: 268px; }
+    #app-content { padding-left: var(--sb-w); }
+    #drawer { transform: none !important; visibility: visible !important; width: var(--sb-w); box-shadow: none; z-index: 120; transition: none; }
+    #drawer .drawer-links .nav-btn { animation: none !important; }
+    #drawer-overlay { display: none !important; }
+    .drawer-close, #menu-btn, nav .hamburger { display: none !important; }
+    nav .nav-left .brand-wrap { display: none; }
+    nav { justify-content: flex-end; }
+    body.drawer-open { overflow: auto !important; }
+}
+
+/* ---------- Floating draggable Jarvis circle ---------- */
+.jv-orb { touch-action: none; cursor: grab; }
+.jv-orb:active { cursor: grabbing; }
+#jv-dock.dec-fab-r { flex-direction: row-reverse; }
+#jv-dock.dec-fab-r::before { left: auto; right: 0; }
+#jv-dock.dec-dragging #jv-wake, #jv-dock.dec-dragging #jv-fchip { display: none; }
+#jv-dock.dec-dragging .jv-orb { cursor: grabbing; box-shadow: 0 0 0 1px rgba(56, 189, 248, .8), 0 0 26px rgba(56, 189, 248, .55), 0 10px 26px rgba(0, 0, 0, .6); transform: scale(1.06); }
+#jv-dock { transition: top .22s cubic-bezier(.2, .8, .2, 1), left .22s cubic-bezier(.2, .8, .2, 1), right .22s cubic-bezier(.2, .8, .2, 1); }
+#jv-dock.dec-dragging { transition: none; }
+
+/* ---------- Subjects, semester, archive, recalculation ---------- */
+.dec-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); }
+.dec-pl-act { display: flex; flex-wrap: wrap; gap: 6px; }
+.dec-narrow { max-width: 520px; }
+.dec-sb { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.dec-sb-row { display: grid; grid-template-columns: 40px 92px minmax(0, 1fr) auto 36px; gap: 8px; align-items: center; }
+.dec-sb:not(.withnum) .dec-sb-row { grid-template-columns: 40px 92px minmax(0, 1fr) 36px; }
+.dec-sb-row input[type=color] { width: 40px; height: 40px; padding: 2px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--panel); cursor: pointer; }
+.dec-sb-row input[type=text] { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); font-size: 13.5px; min-width: 0; }
+.dec-sb-row input[readonly] { opacity: .6; cursor: not-allowed; }
+.dec-sb-row .dec-x { border: 0; background: transparent; color: var(--danger); font-size: 17px; cursor: pointer; min-height: 40px; }
+.dec-sb-n { display: flex; align-items: center; gap: 4px; }
+.dec-sb-n input { width: 54px; padding: 8px 6px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); font-size: 13px; text-align: center; }
+.dec-sb-n span { color: var(--muted); }
+.dec-scope.two { grid-template-columns: 1fr 1fr; }
+.dec-chk { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: 13px; line-height: 1.4; cursor: pointer; }
+.dec-chk input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--primary); flex: none; }
+.dec-apply { margin: 2px 0 12px; padding: 10px 12px; border-radius: 10px; border: 1px dashed rgba(var(--exc-rgb), .6); background: rgba(var(--exc-rgb), .07); }
+.dec-apply .dec-fl { margin-bottom: 6px; }
+.dec-apply p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.dec-apply p b { color: var(--danger); }
+.dec-sel { display: flex; align-items: center; min-width: 0; }
+.dec-sel select { flex: 1; min-width: 0; }
+.dec-scope button:disabled, .dec-fl input:disabled { opacity: .55; cursor: not-allowed; }
+.dec-arch { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+.dec-arch summary { cursor: pointer; font-weight: 600; font-size: 13.5px; padding: 4px 0; }
+.dec-arch summary i { font-style: normal; font-size: 11px; color: var(--muted); margin-left: 6px; }
+.dec-arch-c { margin: 10px 0; padding: 12px; border-radius: 10px; background: var(--panel-2); }
+.dec-arch-c > b { font-size: 14px; display: block; }
+.dec-arch-c > small { color: var(--muted); font-size: 11.5px; }
+.dec-arch-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 16px; margin-top: 10px; }
+.dec-arch-r { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.dec-arch-r span { flex: 1; min-width: 0; }
+.dec-arch-r em { font-style: normal; font-weight: 700; color: var(--ok); min-width: 48px; text-align: right; }
+.dec-arch-r em.low { color: var(--danger); }
+.dec-arch-w { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+.dec-arch-w b { color: var(--text); margin-right: 4px; }
+.dec-recalc { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+.dec-recalc b.ok { color: var(--ok); }
+.dec-recalc b.bad { color: var(--danger); }
+.dec-recalc .dec-b { min-height: 32px; padding: 5px 10px; }
+@media (max-width: 640px) {
+    .dec-sb-row { grid-template-columns: 40px minmax(0, 1fr) 36px; }
+    .dec-sb-row input.code { grid-column: 2; }
+    .dec-sb-row input.name { grid-column: 1 / -1; grid-row: 2; }
+    .dec-sb-row .dec-x { grid-column: 3; grid-row: 1; }
+    .dec-sb.withnum .dec-sb-row .dec-sb-n { grid-column: 1 / -1; grid-row: 3; }
+    .dec-sb:not(.withnum) .dec-sb-row { grid-template-columns: 40px minmax(0, 1fr) 36px; }
+    .dec-scope.two { grid-template-columns: 1fr; }
+}
+</style>
+<script id="dec26-script">
+/* =========================================================================
+   DEC 2026 UPGRADE MODULE
+   Loaded after the main app script, so it can reuse everything the app already has
+   (toast, readJSON, eventsFor, getTTState, gym helpers ...).  It adds:
+     1. Attendance fixer      - cancelled / moved / holiday classes, unmarked classes, vacation ranges
+     2. Punishment chamber    - new look for the Punishment tab
+     3. Gym fuel + stock      - full / light / milk / Prime pouch / nothing, Prime stock counter
+     4. Wall sit timer        - 2:00 countdown that ticks the habit by itself
+     5. Faster gym logging    - copy last set, "same as last time", steppers, gentle optional progress hint
+     6. Water + reminders     - quick add card on Home, pace line, nudges for creatine / Duolingo / wall sit / water
+   Nothing here changes how your old data is stored.
+========================================================================= */
+(function () {
+    'use strict';
+
+    /* ---- small shared helpers ---- */
+    try { ['dec_fired', 'dec_nudges', 'tt_recalc', 'dec_fab'].forEach(k => SYNC_LOCAL_ONLY.add(k)); } catch (e) { }
+    const hasData = s => typeof s.weight === 'number' || typeof s.reps === 'number' || typeof s.time === 'number';
+    const fmtDay = iso => { const d = parseISO(iso); return `${DAY_NAMES[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTH_NAMES[d.getMonth()].slice(0, 3)}`; };
+    const ago = ts => {
+        const days = Math.floor((Date.now() - ts) / 86400000);
+        return days <= 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago';
+    };
+    function refreshHome() { try { if (typeof todayRefresh === 'function' && document.getElementById('tab-home').classList.contains('active')) todayRefresh(); } catch (e) { } }
+
+    /* =====================================================================
+       1. ATTENDANCE FIXER
+    ===================================================================== */
+    let attVacOpen = false, attPend = [];
+
+    // classes after the portal snapshot whose time has passed and that nobody has marked yet
+    function ttPendingPastRaw() {
+        const now = new Date(), custom = readJSON('custom_tt_events', {}), out = [];
+        const sem = ttSem(), d = parseISO(sem ? sem.start : BUNK_SNAPSHOT.iso); if (!sem) d.setDate(d.getDate() + 1);
+        const today = startOfDay(now);
+        for (; d <= today; d.setDate(d.getDate() + 1)) {
+            const iso = isoDate(d), day = new Date(d);
+            eventsFor(day, custom).forEach(ev => {
+                if (ev.type !== 'class' || !ev.subCode) return;
+                if (getTTState(iso, ev.id) === 'pending' && eventEnd(day, ev) < now) out.push({ iso, id: ev.id, ev });
+            });
+        }
+        return out.sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : a.ev.time.localeCompare(b.ev.time));
+    }
+
+    // why a class is "excepted": cancelled / moved (stored), holiday (from an exception range), else excused
+    window.ttPendingPast = () => memo('pend', ttPendingPastRaw);
+    window.ttWhy = function (iso, id) {
+        const w = localStorage.getItem(`tt_why_${iso}_${id}`);
+        if (w) return w;
+        const x = excInfo(iso);
+        return x && x.tt && !localStorage.getItem(`tt_state_${iso}_${id}`) ? 'holiday' : 'excused';
+    };
+    const WHY_LABEL = { cancelled: 'Cancelled', moved: 'Moved', holiday: 'Holiday', excused: 'Excused' };
+    window.ttWhyChip = function (iso, ev) {
+        if (getTTState(iso, ev.id) !== 'excepted') return '';
+        const w = ttWhy(iso, ev.id);
+        return `<span class="dec-why ${w}">${WHY_LABEL[w] || 'Excused'}</span>`;
+    };
+
+    // a class is "all attended -> classes habit YES" automatically; undone again if you later mark one missed
+    window.classesHabitSync = function (iso) {
+        try {
+            const dt = parseISO(iso);
+            const evs = eventsFor(dt, readJSON('custom_tt_events', {})).filter(e => e.type === 'class');
+            if (!evs.length) return;
+            const held = evs.map(e => getTTState(iso, e.id)).filter(s => s !== 'excepted');
+            const allOk = held.length > 0 && held.every(s => s === 'completed');
+            const key = habitKeyFor(dt, 'classes'), auto = 'tt_auto_' + iso, cur = localStorage.getItem(key) || 'NO';
+            if (allOk && cur === 'NO') { localStorage.setItem(key, 'YES'); localStorage.setItem(auto, '1'); }
+            else if (!allOk && cur === 'YES' && localStorage.getItem(auto)) { localStorage.setItem(key, 'NO'); localStorage.removeItem(auto); }
+        } catch (e) { }
+    };
+
+    // run an action without letting the week view jump to the old date
+    function keepFocus(fn) { const keep = new Date(activeDate); fn(); activeDate = keep; saveActiveDate(); renderTimetableSection(); }
+
+    window.ttCancel = function (iso, id) {
+        const k = `tt_state_${iso}_${id}`, w = `tt_why_${iso}_${id}`;
+        if (localStorage.getItem(k) === 'excepted') localStorage.removeItem(w); else localStorage.setItem(w, 'cancelled');
+        ttMark('excepted', iso, id);
+        classesHabitSync(iso);
+    };
+    window.ttMove = function (iso, id) {
+        const ev = eventsFor(parseISO(iso), readJSON('custom_tt_events', {})).find(e => e.id === id);
+        if (!ev || !ev.subCode) return;
+        openReschModal();
+        $('rs-sub').value = ev.subCode; $('rs-orig-date').value = iso; reschRefreshOrig(); $('rs-orig').value = id;
+        const nd = parseISO(iso); nd.setDate(nd.getDate() + 1); $('rs-date').value = isoDate(nd);
+        const t = ev.time.split('-'); $('rs-start').value = t[0]; $('rs-end').value = t[1];
+        if (ev.room) $('rs-room').value = ev.room;
+    };
+    // quick buttons in the fixer rows
+    window.ttQuick = function (state, iso, id) {
+        if (state === 'move') { ttMove(iso, id); return; }
+        keepFocus(() => {
+            if (state === 'cancel') { localStorage.setItem(`tt_why_${iso}_${id}`, 'cancelled'); ttMark('excepted', iso, id); }
+            else ttMark(state, iso, id);
+        });
+        classesHabitSync(iso);
+    };
+    window.ttBulkPending = function (state) {
+        if (!attPend.length) return;
+        if (!confirm(`Mark all ${attPend.length} unmarked classes as ${state === 'completed' ? 'ATTENDED' : 'CANCELLED'}? Only do this if it is true for every one of them.`)) return;
+        const dates = new Set();
+        attPend.forEach(p => {
+            localStorage.setItem(`tt_state_${p.iso}_${p.id}`, state === 'cancel' ? 'excepted' : state);
+            if (state === 'cancel') localStorage.setItem(`tt_why_${p.iso}_${p.id}`, 'cancelled');
+            dates.add(p.iso);
+        });
+        dates.forEach(classesHabitSync);
+        toast(`${attPend.length} classes marked ${state === 'completed' ? 'attended' : 'cancelled'}.`, 'info');
+        renderTimetableSection();
+    };
+    // one tap for the day in focus
+    window.ttDayAll = function (kind) {
+        const iso = isoDate(activeDate), custom = readJSON('custom_tt_events', {});
+        const evs = eventsFor(activeDate, custom).filter(e => e.type === 'class' && getTTState(iso, e.id) === 'pending');
+        if (!evs.length) { toast('Nothing pending for this day.', 'info'); return; }
+        evs.forEach(e => {
+            if (kind === 'cancel') { localStorage.setItem(`tt_state_${iso}_${e.id}`, 'excepted'); localStorage.setItem(`tt_why_${iso}_${e.id}`, 'cancelled'); }
+            else localStorage.setItem(`tt_state_${iso}_${e.id}`, 'completed');
+        });
+        classesHabitSync(iso);
+        toast(kind === 'cancel' ? `${evs.length} class${evs.length > 1 ? 'es' : ''} marked cancelled. Not counted.` : `${evs.length} class${evs.length > 1 ? 'es' : ''} marked attended.`, 'info');
+        renderTimetableSection();
+    };
+    window.ttVacOpen = function () { attVacOpen = !attVacOpen; renderAttAssist(); };
+    window.ttVacSave = function () {
+        const from = $('att-vac-from').value, to = $('att-vac-to').value, label = ($('att-vac-label').value || '').trim() || 'Holiday';
+        if (!from || !to || from > to) { toast('Pick a valid from → to range.', 'danger'); return; }
+        const e = { id: 'exc_' + Date.now(), label, reason: 'Added from the timetable', skip: { streak: false, gym: false, habits: true, tt: true, reports: false }, habitIds: ['classes'], when: { type: 'range', from, to, date: '', dows: [] }, mode: 'skip', minList: [] };
+        writeJSON(EXC_KEY, excAll().concat([e]));
+        attVacOpen = false;
+        toast(`${label} saved. Classes and penalties are paused from ${excFmt(from)} to ${excFmt(to)}.`, 'info');
+        renderTimetableSection();
+    };
+
+    function attMonthCounts() {
+        const ym = isoDate(activeDate).slice(0, 7);
+        return memo('why|' + ym, () => {
+            const c = { cancelled: 0, moved: 0 };
+            lsKeys().forEach(k => { const m = /^tt_why_(\d{4}-\d{2})-\d{2}_/.exec(k || ''); if (m && m[1] === ym) { const v = localStorage.getItem(k); if (c[v] !== undefined) c[v]++; } });
+            return c;
+        });
+    }
+
+    window.renderAttAssist = function () {
+        const box = $('tt-att-assist'); if (!box) return;
+        // footer of the bunk bank: overall % and what was left out this month
+        const foot = $('bunk-bank-foot');
+        if (foot) {
+            let a = 0, t = 0; Object.values(bunkData()).forEach(s => { a += s.attended; t += s.total; });
+            const mc = attMonthCounts();
+            foot.innerHTML = `<span><b>${t ? (a / t * 100).toFixed(1) : '100'}%</b> overall</span><span class="dec-why cancelled">${mc.cancelled} cancelled</span><span class="dec-why moved">${mc.moved} moved</span><small>Left out of the %, this month</small>`;
+        }
+        attPend = window.ttPendingPast();
+        const custom = readJSON('custom_tt_events', {}), fIso = isoDate(activeDate);
+        const fClasses = eventsFor(activeDate, custom).filter(e => e.type === 'class');
+        const fPending = fClasses.filter(e => getTTState(fIso, e.id) === 'pending').length;
+
+        let html = `<div class="dec-att-head"><div><b>Attendance fixer</b><span>Cancelled, moved or holiday classes are left out of your %. Mark them here instead of leaving them blank.</span></div></div>`;
+        if (fClasses.length) {
+            html += `<div class="dec-att-day"><div class="dec-att-dl"><b>${fmtDay(fIso)}</b><small>${fClasses.length} class${fClasses.length > 1 ? 'es' : ''}${fPending ? ` · ${fPending} unmarked` : ' · all marked'}</small></div>
+                <div class="dec-att-btns">
+                    <button class="dec-b ok" onclick="ttDayAll('completed')" ${fPending ? '' : 'disabled'}>✓ Attended all</button>
+                    <button class="dec-b exc" onclick="ttDayAll('cancel')" ${fPending ? '' : 'disabled'}>🚫 No classes today</button>
+                    <button class="dec-b" onclick="ttVacOpen()">🌴 Holiday range</button>
+                </div></div>`;
+        } else {
+            html += `<div class="dec-att-day"><div class="dec-att-dl"><b>${fmtDay(fIso)}</b><small>No classes on this day</small></div><div class="dec-att-btns"><button class="dec-b" onclick="ttVacOpen()">🌴 Holiday range</button></div></div>`;
+        }
+        if (fClasses.length) {
+            html += `<div class="dec-chipset" role="group" aria-label="Which classes are happening">${fClasses.map(e => {
+                const off = getTTState(fIso, e.id) === 'excepted', nm = e.subCode || e.title.replace(/^[^\w(]+/, '');
+                return `<button type="button" class="dec-cls ${off ? 'off' : 'on'}" onclick="ttCancel('${fIso}','${e.id}')" aria-pressed="${!off}"><i></i><b>${esc(nm)}</b><small>${esc(e.time)} · ${off ? 'not happening' : 'happening'}</small></button>`;
+            }).join('')}</div>`;
+        }
+        if (attVacOpen) {
+            const t = isoDate(new Date());
+            html += `<div class="dec-vac"><div class="dec-vac-row"><label>From<input type="date" id="att-vac-from" value="${fIso}"></label><label>To<input type="date" id="att-vac-to" value="${fIso}"></label><label class="grow">Name<input type="text" id="att-vac-label" placeholder="Winter break" maxlength="30"></label></div>
+                <p>No class in this range counts for or against you, the "classes" habit is skipped, and no penalty is issued. You can edit it later in Exceptions.</p>
+                <div class="dec-att-btns"><button class="dec-b" onclick="ttVacOpen()">Cancel</button><button class="dec-b exc" onclick="ttVacSave()">Save holiday</button></div></div>`;
+        }
+        if (attPend.length) {
+            const show = attPend.slice(0, 8);
+            html += `<div class="dec-pend"><div class="dec-pend-h"><b>${attPend.length} past class${attPend.length > 1 ? 'es' : ''} not marked</b><span>Blank classes are not counted either way, so your % can be wrong.</span></div>
+                <div class="dec-att-btns"><button class="dec-b ok" onclick="ttBulkPending('completed')">✓ Mark all ${attPend.length} attended</button><button class="dec-b exc" onclick="ttBulkPending('cancel')">🚫 Mark all cancelled</button></div>`;
+            html += show.map(p => `<div class="dec-prow"><div class="dec-prow-l"><b>${esc(p.ev.title.replace(/^[^\w(]+/, ''))}</b><small>${fmtDay(p.iso)} · ${esc(p.ev.time)}</small></div>
+                <div class="dec-prow-b"><button class="event-action-btn btn-green" title="Attended" onclick="ttQuick('completed','${p.iso}','${p.id}')">✓</button><button class="event-action-btn btn-red" title="Missed" onclick="ttQuick('missed','${p.iso}','${p.id}')">✗</button><button class="event-action-btn btn-grey" title="Cancelled / not held" onclick="ttQuick('cancel','${p.iso}','${p.id}')">🚫</button><button class="event-action-btn btn-grey" title="Moved to another day" onclick="ttQuick('move','${p.iso}','${p.id}')">🔁</button></div></div>`).join('');
+            if (attPend.length > show.length) html += `<small class="dec-more">+ ${attPend.length - show.length} older ones. Clear these first and the rest appear.</small>`;
+            html += `</div>`;
+        } else html += `<div class="dec-clear">✓ Every past class is marked. Your percentages are accurate.</div>`;
+        const ig = ttIntegrity(), rc = readJSON('tt_recalc', null);
+        html += `<div class="dec-recalc"><span>${rc ? 'Recalculated ' + new Date(rc.t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Worked out live from your marks'} · <b>${ig.marks}</b> marks checked · ${ig.orphan.length ? `<b class="bad">${ig.orphan.length} without a class</b>` : '<b class="ok">no problems</b>'}</span><button class="dec-b" onclick="ttRecalc(null,true)">Recalculate</button>${ig.orphan.length ? `<button class="dec-b exc" onclick="ttOrphanRemove()">Remove them</button>` : ''}</div>`;
+        box.innerHTML = html;
+        try { renderTTPlans(); } catch (e) { console.warn(e); }
+    };
+
+    /* =====================================================================
+       2. PUNISHMENT CHAMBER (replaces the old list)
+    ===================================================================== */
+    let punFilter = 'pending', punJust = null;
+    const punTs = p => { const m = /^pun_(\d+)/.exec(p.id || ''); return m ? +m[1] : Date.now(); };
+    const punIcon = r => /gym/i.test(r) ? '🏋️' : /scroll|urge|level \d/i.test(r) ? '📵' : /missed schedule|class|lecture/i.test(r) ? '🎓' : /sleep/i.test(r) ? '😴' : /study/i.test(r) ? '📚' : '⚖️';
+    const punSev = r => { const m = /level (\d)/i.exec(r); return m ? Math.min(3, +m[1]) : /missed schedule/i.test(r) ? 2 : 1; };
+    window.punSetFilter = function (f) { punFilter = f; renderPunishmentSection(); };
+
+    window.renderPunishmentSection = function () {
+        const box = $('punishment-list-container'); if (!box) return;
+        const all = readJSON('punishment_list', []);
+        const pending = all.filter(p => !p.served).sort((a, b) => punTs(a) - punTs(b));
+        const served = all.filter(p => p.served).sort((a, b) => (b.servedAt || punTs(b)) - (a.servedAt || punTs(a)));
+        const total = all.length, pct = total ? Math.round(served.length / total * 100) : 100;
+        const last = all.length ? Math.max.apply(null, all.map(punTs)) : 0;
+        const clean = last ? Math.max(0, Math.floor((Date.now() - last) / 86400000)) : null;
+
+        let html = `<div class="pc-head ${pending.length ? 'hot' : 'calm'}">
+            <div class="pc-ring" style="--p:${pct}"><div><b>${pending.length}</b><small>pending</small></div></div>
+            <div class="pc-stats">
+                <div><b>${served.length}</b><small>served</small></div>
+                <div><b>${clean === null ? '–' : clean}</b><small>${clean === 1 ? 'day' : 'days'} since the last one</small></div>
+                <div><b>${pct}%</b><small>cleared</small></div>
+            </div></div>`;
+        if (pending.length >= 3) html += `<div class="pc-alert"><b>Backlog.</b> ${pending.length} penalties are waiting. Serve the oldest first, they are listed in that order.</div>`;
+        const chip = (f, label, n) => `<button class="pc-chip ${punFilter === f ? 'on' : ''}" onclick="punSetFilter('${f}')">${label} <i>${n}</i></button>`;
+        html += `<div class="pc-filter">${chip('pending', 'Pending', pending.length)}${chip('served', 'Served', served.length)}${chip('all', 'All', total)}</div>`;
+
+        const rows = punFilter === 'pending' ? pending : punFilter === 'served' ? served : pending.concat(served);
+        if (!rows.length) {
+            html += `<div class="pc-empty"><b>${punFilter === 'served' ? 'Nothing served yet.' : 'Nothing owed.'}</b><span>${punFilter === 'served' ? 'Served penalties will collect here.' : 'No penalties on record. Keep it that way.'}</span></div>`;
+        } else {
+            html += `<div class="pc-list">` + rows.map(p => {
+                const sev = punSev(p.reason), ts = punTs(p), over = !p.served && Date.now() - ts > 3 * 86400000;
+                const lvl = /level (\d)/i.exec(p.reason);
+                return `<div class="pc-card sev-${sev} ${p.served ? 'done' : ''} ${punJust === p.id ? 'flash' : ''}">
+                    <div class="pc-ic">${punIcon(p.reason)}</div>
+                    <div class="pc-main"><div class="pc-reason">${esc(p.reason)}</div><div class="pc-sent">${esc(p.sentence)}</div>
+                        <div class="pc-meta">${lvl ? `<span class="pc-tag">Level ${lvl[1]}</span>` : ''}<span>${p.served ? 'served ' + ago(p.servedAt || ts) : 'given ' + ago(ts)}</span>${over ? '<span class="pc-tag late">Overdue</span>' : ''}</div></div>
+                    ${p.served ? `<div class="pc-done">✓</div>` : `<button class="pc-serve" onclick="servePunishment('${p.id}')" aria-label="Mark served"><span>Serve</span></button>`}
+                </div>`;
+            }).join('') + `</div>`;
+        }
+        box.innerHTML = html;
+        punJust = null;
+    };
+    window.servePunishment = function (id) {
+        const list = readJSON('punishment_list', []), p = list.find(x => x.id === id);
+        if (p) { p.served = true; p.servedAt = Date.now(); punJust = id; }
+        writeJSON('punishment_list', list);
+        renderPunishmentSection(); checkActivePunishments();
+        if (p) toast('Served. Clean slate on that one.', 'info');
+    };
+
+    /* =====================================================================
+       3. GYM FUEL + PRIME STOCK
+    ===================================================================== */
+    const FUEL = {
+        full: { ic: '🍽️', label: 'Full stomach', tip: 'You ate a proper meal. Give it 60 to 90 minutes, or start with machines and lighter sets and keep heavy squats for later.' },
+        light: { ic: '🍌', label: 'Light bite', tip: 'Banana, dates, bread or a bar. This is the ideal fuel. Go lift.' },
+        milk: { ic: '🥛', label: 'Milk', tip: 'Milk is enough for a calm session. If it sits heavy, wait 10 to 15 minutes before the first set.' },
+        prime: { ic: '⚡', label: 'Prime pouch', tip: 'Pouch in water, 20 to 30 minutes before you start. One pouch is taken off your stock.' },
+        none: { ic: '🚫', label: 'Nothing yet', tip: 'No fuel, no lifting. Take milk or a light bite now, then start in 15 minutes.' }
+    };
+    const FUEL_ORDER = ['full', 'light', 'milk', 'prime', 'none'];
+    window.decFuelOf = iso => localStorage.getItem('gym_fuel_' + iso) || '';
+
+    function primeState() {
+        let s = readJSON('prime_stock', null);
+        if (!s || typeof s.n !== 'number') { s = { n: 58, iso: isoDate(new Date()) }; writeJSON('prime_stock', s); }
+        return s;
+    }
+    function primeUsed(s) {
+        return memo('prime|' + s.iso, () => {
+            let n = 0;
+            lsKeys().forEach(k => { const m = /^gym_fuel_(\d{4}-\d{2}-\d{2})$/.exec(k || ''); if (m && m[1] >= s.iso && localStorage.getItem(k) === 'prime') n++; });
+            return n;
+        });
+    }
+    window.decPrimeLeft = () => { const s = primeState(); return s.n - primeUsed(s); };
+    window.decPrimeSet = function () {
+        const s = primeState(), used = primeUsed(s), left = s.n - used;
+        const v = prompt('How many Prime pouches do you have right now?', String(left));
+        if (v === null) return;
+        const n = parseInt(v, 10);
+        if (isNaN(n) || n < 0) { toast('Enter a number, for example 58.', 'danger'); return; }
+        s.n = n + used; writeJSON('prime_stock', s);
+        toast(`Prime stock set to ${n} pouches.`, 'info');
+        renderGymFuel();
+    };
+    window.decFuelTap = function (iso, k) {
+        const cur = decFuelOf(iso);
+        if (cur === k) localStorage.removeItem('gym_fuel_' + iso);
+        else {
+            localStorage.setItem('gym_fuel_' + iso, k);
+            if (k === 'prime' && decPrimeLeft() < 0) toast('Prime stock is below zero. Update the count when you restock.', 'danger');
+            else toast(FUEL[k].ic + ' ' + FUEL[k].label + '. ' + FUEL[k].tip, k === 'none' ? 'danger' : 'info');
+        }
+        renderGymFuel();
+        try { if ($('gym-log-modal').classList.contains('show') && gymModalIso === iso) gymRenderModalBody(); } catch (e) { }
+    };
+    function fuelChips(iso) {
+        const cur = decFuelOf(iso);
+        return `<div class="dec-chips" role="group" aria-label="What you ate before the gym">${FUEL_ORDER.map(k => `<button type="button" class="dec-chip ${k} ${cur === k ? 'on' : ''}" onclick="decFuelTap('${iso}','${k}')" aria-pressed="${cur === k}"><span>${FUEL[k].ic}</span>${FUEL[k].label}</button>`).join('')}</div>`;
+    }
+    const fuelInsight = () => memo('fuelins', fuelInsightRaw);
+    function fuelInsightRaw() {
+        const vol = {}; gymCollectLogs().forEach(l => { vol[l.iso] = (vol[l.iso] || 0) + l.vol; });
+        const by = {};
+        lsKeys().forEach(k => { const m = /^gym_fuel_(\d{4}-\d{2}-\d{2})$/.exec(k || ''); if (m && vol[m[1]] > 0) { const f = localStorage.getItem(k); (by[f] = by[f] || []).push(vol[m[1]]); } });
+        const rows = Object.keys(by).filter(k => FUEL[k] && by[k].length >= 2).map(k => ({ k, n: by[k].length, avg: by[k].reduce((a, b) => a + b, 0) / by[k].length })).sort((a, b) => b.avg - a.avg);
+        if (rows.length < 2) return '';
+        return `<div class="dec-insight"><b>What works for you</b>${rows.map(r => `<span>${FUEL[r.k].ic} ${Math.round(r.avg).toLocaleString()} kg <small>${r.n}×</small></span>`).join('')}<small>Average volume per session by fuel. Rough guide only, it depends on which muscle day it was.</small></div>`;
+    }
+    window.renderGymFuel = function () {
+        const box = $('gym-fuel-card'); if (!box) return;
+        const iso = isoDate(new Date()), cur = decFuelOf(iso), s = primeState(), left = s.n - primeUsed(s);
+        const low = left <= 10, pct = Math.max(0, Math.min(100, Math.round(left / Math.max(s.n, 1) * 100)));
+        const plan = gymPlanFor(iso), gymDay = plan && plan.type === 'workout';
+        const fuel = `<div class="dash-card dec-fuel">
+            <div class="dash-card-title"><span>⛽ Pre-gym fuel</span><small>${gymDay ? 'today is a lifting day' : 'today'}</small></div>
+            ${fuelChips(iso)}
+            <div class="dec-tip ${cur === 'none' ? 'warn' : ''}">${cur ? `<b>${FUEL[cur].label}.</b> ${FUEL[cur].tip}` : 'Tap what you had before lifting. One tap, and it tells you what to do next.'}</div>
+            <div class="dec-stock ${low ? 'low' : ''}">
+                <div class="dec-stock-t"><span>⚡ Prime pouches</span><b>${left}</b></div>
+                <div class="dec-stock-bar"><i style="width:${pct}%"></i></div>
+                <div class="dec-stock-f"><small>${left <= 0 ? 'Out of stock. Restock before the next early gym day.' : low ? `Only ${left} left. Reorder soon.` : `${left} gym mornings covered if you use one a day.`}</small><button onclick="decPrimeSet()">Update stock</button></div>
+            </div>
+            <details class="dec-late"><summary>Woke up late? 30-second plan</summary>
+                <ol><li>Pouch in a bottle of water first. It sits ready while you get dressed.</li><li>Keep a milk pack, banana or dates at your bed or bag so a light bite is a 30-second grab.</li><li>No time at all: do the first two big lifts and the wall sit. A short session still counts.</li><li>Nothing to eat or drink: don't force heavy weights. Go for the wall sit and a walk, and eat straight after.</li></ol>
+            </details>
+            ${fuelInsight()}
+        </div>`;
+        box.innerHTML = fuel + wallSitCard();
+    };
+
+    /* =====================================================================
+       4. WALL SIT TIMER (2:00)
+    ===================================================================== */
+    const WS_TARGET = 120, WS_PREP = 5;
+    let wsRun = null, wsTimer = null;
+    const wsDone = dt => localStorage.getItem(habitKeyFor(dt, 'wallsit')) === 'true';
+    function wsStreak() {
+        const dt = startOfDay(new Date());
+        if (!wsDone(dt)) dt.setDate(dt.getDate() - 1);
+        let n = 0;
+        while (n < 400 && wsDone(dt)) { n++; dt.setDate(dt.getDate() - 1); }
+        return n;
+    }
+    const mmss = s => `${Math.floor(s / 60)}:${String(Math.max(0, Math.ceil(s) % 60)).padStart(2, '0')}`;
+    function wallSitCard() {
+        const done = wsDone(startOfDay(new Date())), st = wsStreak();
+        const label = wsRun ? (Date.now() < wsRun.go ? 'Get ready' : 'Hold') : mmss(WS_TARGET);
+        return `<div class="dash-card dec-ws ${wsRun ? 'run' : ''} ${done ? 'done' : ''}">
+            <div class="dash-card-title"><span>🧱 Wall sit</span><small>${done ? 'done today' : '2 minutes, every day'}</small></div>
+            <div class="dec-ws-time" id="dec-ws-time" aria-live="polite">${label}</div>
+            <div class="dec-ws-bar"><i id="dec-ws-bar" style="width:0%"></i></div>
+            <div class="dec-ws-btns">${wsRun ? `<button onclick="decWsStop()">Stop</button>` : `<button class="go" onclick="decWsStart()">Start 2:00</button>`}<button onclick="decWsToggle()">${done ? 'Undo tick' : 'Mark done'}</button></div>
+            <small class="dec-ws-s">${st ? `${st} day${st > 1 ? 's' : ''} in a row` : 'Start the streak today'}. Back flat on the wall, knees at 90°.</small>
+        </div>`;
+    }
+    function wsBeep(long) {
+        try {
+            const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+            const ctx = new C(), o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.value = long ? 880 : 660; g.gain.value = 0.12;
+            o.connect(g); g.connect(ctx.destination); o.start();
+            o.stop(ctx.currentTime + (long ? 0.7 : 0.15)); setTimeout(() => { try { ctx.close(); } catch (e) { } }, 900);
+        } catch (e) { }
+        try { if (navigator.vibrate) navigator.vibrate(long ? [200, 80, 200, 80, 400] : 40); } catch (e) { }
+    }
+    function wsTick() {
+        if (!wsRun) return;
+        const now = Date.now(), t = $('dec-ws-time'), bar = $('dec-ws-bar');
+        if (now < wsRun.go) {
+            const left = Math.ceil((wsRun.go - now) / 1000);
+            if (t) t.textContent = 'Get ready ' + left;
+            if (wsRun.lastBeep !== left) { wsRun.lastBeep = left; wsBeep(false); }
+            return;
+        }
+        if (!wsRun.started) { wsRun.started = true; wsBeep(true); }
+        const left = (wsRun.end - now) / 1000;
+        if (left <= 0) { wsFinish(); return; }
+        if (t) t.textContent = mmss(left);
+        if (bar) bar.style.width = Math.round((1 - left / WS_TARGET) * 100) + '%';
+    }
+    function wsFinish() {
+        clearInterval(wsTimer); wsTimer = null; wsRun = null;
+        wsBeep(true);
+        localStorage.setItem(habitKeyFor(startOfDay(new Date()), 'wallsit'), 'true');
+        toast('🧱 2 minutes done. Wall sit ticked for today.', 'info');
+        renderGymFuel(); refreshHome();
+    }
+    window.decWsStart = function () {
+        const now = Date.now();
+        wsRun = { go: now + WS_PREP * 1000, end: now + (WS_PREP + WS_TARGET) * 1000 };
+        clearInterval(wsTimer); wsTimer = setInterval(wsTick, 250);
+        renderGymFuel(); wsTick();
+    };
+    window.decWsStop = function () { clearInterval(wsTimer); wsTimer = null; wsRun = null; renderGymFuel(); };
+    window.decWsToggle = function () {
+        const k = habitKeyFor(startOfDay(new Date()), 'wallsit');
+        localStorage.setItem(k, wsDone(startOfDay(new Date())) ? 'false' : 'true');
+        renderGymFuel(); refreshHome();
+    };
+
+    // keep the original gym renderer, then add the fuel + wall sit cards under it
+    const _rgs = window.renderGymSection;
+    window.renderGymSection = function () { _rgs.apply(this, arguments); try { renderGymFuel(); } catch (e) { console.warn(e); } };
+
+    /* =====================================================================
+       5. FASTER GYM LOGGING
+    ===================================================================== */
+    const STEP_OPTS = [1.25, 2.5, 5];
+    const decGymStep = () => { const v = parseFloat(localStorage.getItem('gym_step')); return STEP_OPTS.includes(v) ? v : 2.5; };
+    window.decGymStepSize = function (v) { localStorage.setItem('gym_step', String(v)); gymRenderModalBody(); };
+
+    // earlier sessions of one exercise, newest first (only ones that have real numbers)
+    function decHist(exName, iso, n) {
+        const want = slug(exName), found = [];
+        lsKeys().forEach(k => { const p = gymParseSetKey(k); if (p && p.slug === want && p.iso < iso) found.push({ iso: p.iso, k }); });
+        found.sort((a, b) => a.iso < b.iso ? 1 : -1);
+        const out = [];
+        for (const f of found) {
+            const sets = readJSON(f.k, []).filter(hasData);
+            if (sets.length) out.push({ iso: f.iso, sets });
+            if (out.length >= n) break;
+        }
+        return out;
+    }
+    const decLast = (name, iso) => decHist(name, iso, 1)[0] || null;
+    function lastText(sets, mode) {
+        if (mode === 't') return sets.map(s => gymFmtTime(s.time || 0)).join(', ');
+        if (mode === 'r') return sets.map(s => s.reps).join(', ') + ' reps';
+        const ws = sets.map(s => s.weight);
+        if (ws.every(w => w === ws[0])) return `${ws[0]}kg × ${sets.map(s => s.reps).join(', ')}`;
+        return sets.map(s => `${s.weight}×${s.reps}`).join(', ');
+    }
+    // gentle, optional: 12+ reps on every set at the same weight, two sessions in a row
+    function decSuggest(name, iso) {
+        if (gymMode(name) !== 'w') return null;
+        const h = decHist(name, iso, 2); if (h.length < 2) return null;
+        const ok = h.every(s => s.sets.length >= 2 && s.sets.every(x => typeof x.weight === 'number' && x.weight === s.sets[0].weight && x.reps >= 12));
+        if (!ok || h[0].sets[0].weight !== h[1].sets[0].weight || !(h[0].sets[0].weight > 0)) return null;
+        const w = h[0].sets[0].weight;
+        return { from: w, w: Math.round((w + (w < 20 ? 1.25 : 2.5)) * 100) / 100 };
+    }
+    const copySets = (sets, mode) => sets.map(s => mode === 't' ? { tmin: s.tmin, tsec: s.tsec, time: s.time } : mode === 'r' ? { reps: s.reps } : { weight: s.weight, reps: s.reps });
+
+    window.decGymExtras = function (iso, ex, sets, mode) {
+        const last = decLast(ex.name, iso); if (!last) return '';
+        const filled = sets.some(hasData);
+        let html = `<div class="dec-last"><span>Last time, ${fmtDay(last.iso)}: <b>${esc(lastText(last.sets, mode))}</b></span>${filled ? '' : `<button type="button" data-act="same">↻ Same as last</button>`}</div>`;
+        const sg = decSuggest(ex.name, iso);
+        if (sg && !sets.some(s => typeof s.weight === 'number' && s.weight >= sg.w)) {
+            html += `<div class="dec-nudge"><span>🌱 12+ reps on every set twice at ${sg.from}kg. Ready for <b>${sg.w}kg</b>? Only if it feels right. The same weight again is a good day too.</span><button type="button" data-act="tryup" data-w="${sg.w}">Try ${sg.w}kg</button></div>`;
+        }
+        return html;
+    };
+    window.decGymSame = function (exName) {
+        const last = decLast(exName, gymModalIso); if (!last) return;
+        saveGymSets(gymModalIso, exName, copySets(last.sets, gymMode(exName)));
+        gymRefreshExerciseBlock(exName); decGymRefreshSummary();
+    };
+    window.decGymTryUp = function (exName, w) {
+        let sets = getGymSets(gymModalIso, exName);
+        if (!sets.length) { const last = decLast(exName, gymModalIso); sets = (last ? last.sets : [{}, {}, {}]).map(() => ({ weight: '', reps: '' })); }
+        sets.forEach(s => { s.weight = w; });
+        saveGymSets(gymModalIso, exName, sets);
+        gymRefreshExerciseBlock(exName); decGymRefreshSummary();
+    };
+    window.decGymFillAll = function () {
+        const plan = gymPlanFor(gymModalIso); let n = 0;
+        gymEffectiveExercises(gymModalIso, plan).forEach(e => {
+            if (getGymSets(gymModalIso, e.name).some(hasData)) return;
+            const last = decLast(e.name, gymModalIso); if (!last) return;
+            saveGymSets(gymModalIso, e.name, copySets(last.sets, gymMode(e.name))); n++;
+        });
+        toast(n ? `Filled ${n} exercise${n > 1 ? 's' : ''} from last time. Change only what was different.` : 'Nothing to copy: no earlier sessions for the empty exercises.', 'info');
+        gymRenderModalBody();
+    };
+    window.decGymStepSet = function (exName, idx, field, dir) {
+        const sets = getGymSets(gymModalIso, exName); if (!sets[idx]) return;
+        const step = field === 'weight' ? decGymStep() : 1;
+        let cur = sets[idx][field];
+        if (cur === '' || cur == null) {
+            // empty box: the first tap just brings in the obvious number (set above, else last time), the next taps step it
+            const above = idx > 0 && typeof sets[idx - 1][field] === 'number' ? sets[idx - 1][field] : null;
+            const last = decLast(exName, gymModalIso), lr = last ? (last.sets[Math.min(idx, last.sets.length - 1)] || {})[field] : null;
+            const ref = above !== null ? above : (typeof lr === 'number' ? lr : null);
+            if (ref !== null) { sets[idx][field] = ref; saveGymSets(gymModalIso, exName, sets); gymRefreshExerciseBlock(exName); decGymRefreshSummary(); return; }
+            cur = 0;
+        }
+        sets[idx][field] = Math.max(0, Math.round((cur + dir * step) * 100) / 100);
+        saveGymSets(gymModalIso, exName, sets);
+        gymRefreshExerciseBlock(exName); decGymRefreshSummary();
+    };
+    window.decGymFinish = function () {
+        const iso = gymModalIso; if (!iso) return;
+        if (getGymStatusRaw(iso) !== 'done') {
+            localStorage.setItem(`gym_status_${iso}`, 'done'); gymFreeze(iso);
+            toast(GYM_DONE_LINES[Math.floor(Math.random() * GYM_DONE_LINES.length)]);
+        }
+        closeGymLogModal();
+    };
+
+    function decGymSummary(iso) {
+        const list = gymEffectiveExercises(iso, gymPlanFor(iso));
+        let sets = 0, vol = 0, logged = 0;
+        list.forEach(e => {
+            const ss = getGymSets(iso, e.name).filter(hasData);
+            if (ss.length) logged++;
+            ss.forEach(s => { sets++; vol += (typeof s.weight === 'number' ? s.weight : 0) * (typeof s.reps === 'number' ? s.reps : 0); });
+        });
+        return { logged, total: list.length, sets, vol };
+    }
+    function summaryHTML(iso) {
+        const s = decGymSummary(iso), pct = s.total ? Math.round(s.logged / s.total * 100) : 0;
+        return `<div class="dec-sum-bar"><i style="width:${pct}%"></i></div><div class="dec-sum-t"><span><b>${s.logged}/${s.total}</b> exercises</span><span><b>${s.sets}</b> sets</span><span><b>${Math.round(s.vol).toLocaleString()}</b> kg volume</span></div>`;
+    }
+    window.decGymRefreshSummary = function () { const el = $('gym-sum'); if (el) el.innerHTML = summaryHTML(gymModalIso); };
+
+    function toolbarHTML(iso) {
+        const st = decGymStep();
+        return `<div class="dec-sum" id="gym-sum">${summaryHTML(iso)}</div>
+        <div class="dec-gtools">
+            <div class="dec-gt-row"><span class="dec-gt-l">Stomach</span>${fuelChips(iso)}</div>
+            <div class="dec-gt-row"><span class="dec-gt-l">Weight step</span>
+                <div class="dec-seg">${STEP_OPTS.map(v => `<button type="button" class="${v === st ? 'on' : ''}" data-act="stepsize" data-v="${v}">${v}</button>`).join('')}<span>kg per tap</span></div>
+                <button type="button" class="dec-fill" data-act="fillall">⚡ Fill all like last time</button></div>
+            <p class="dec-pace">Your pace. Same weight as last time counts, and so does one more rep.</p>
+        </div>`;
+    }
+    // body of the modal: toolbar first, then every exercise (same as before otherwise)
+    window.gymRenderModalBody = function () {
+        const plan = gymPlanFor(gymModalIso);
+        if (!plan || plan.type !== 'workout') return;
+        const list = gymDayExerciseList(gymModalIso, plan);
+        $('gym-modal-body').innerHTML = toolbarHTML(gymModalIso) + list.map(ex => gymExerciseBlockHTML(gymModalIso, ex)).join('') + gymPickerHTML(plan, list);
+        if (gymPickerOpen && gymPickerQuery) gymFilterPicker();
+    };
+    // a set: number, − / + around the weight and the reps, delete
+    window.gymSetRowHTML = function (idx, s, mode) {
+        const val = v => (v === '' || v == null) ? '' : v;
+        const del = `<button class="gym-set-del" data-act="delset" data-idx="${idx}" title="Remove set" aria-label="Remove set ${idx + 1}">✕</button>`;
+        const stp = (f, ph, step, v, extra) => `<div class="dec-step"><button type="button" data-act="step" data-idx="${idx}" data-f="${f}" data-d="-1" tabindex="-1" aria-label="Less ${f}">−</button><input type="number" inputmode="decimal" step="${step}" min="0" ${extra || ''} placeholder="${ph}" value="${val(v)}" data-field="${f}" data-idx="${idx}"><button type="button" data-act="step" data-idx="${idx}" data-f="${f}" data-d="1" tabindex="-1" aria-label="More ${f}">+</button></div>`;
+        if (mode === 'r') return `<div class="gym-set-row dec-row"><span class="dec-sn">${idx + 1}</span>${stp('reps', 'reps', 1, s.reps)}<span class="dec-x">reps</span>${del}</div>`;
+        if (mode === 't') {
+            return `<div class="gym-set-row dec-row"><span class="dec-sn">${idx + 1}</span>
+                <input type="number" inputmode="numeric" step="1" min="0" placeholder="min" value="${val(s.tmin)}" data-field="tmin" data-idx="${idx}"><span class="dec-x">min</span>
+                <input type="number" inputmode="numeric" step="1" min="0" max="59" placeholder="sec" value="${val(s.tsec)}" data-field="tsec" data-idx="${idx}"><span class="dec-x">sec</span>${del}</div>`;
+        }
+        return `<div class="gym-set-row dec-row"><span class="dec-sn">${idx + 1}</span>${stp('weight', 'kg', 0.5, s.weight)}<span class="dec-x">×</span>${stp('reps', 'reps', 1, s.reps)}${del}</div>`;
+    };
+    // a new set copies the one above it (or the first set from last time), so most of the time there is nothing to type
+    window.gymAddSet = function (exName) {
+        const sets = getGymSets(gymModalIso, exName), md = gymMode(exName);
+        let base = sets.length ? sets[sets.length - 1] : null;
+        if (!base || !hasData(base)) { const last = decLast(exName, gymModalIso); base = last ? last.sets[Math.min(sets.length, last.sets.length - 1)] : null; }
+        const blank = md === 't' ? { tmin: '', tsec: '', time: '' } : md === 'r' ? { reps: '' } : { weight: '', reps: '' };
+        sets.push(base && hasData(base) ? copySets([base], md)[0] : blank);
+        saveGymSets(gymModalIso, exName, sets);
+        gymRefreshExerciseBlock(exName); decGymRefreshSummary();
+    };
+    const _gus = window.gymUpdateSet;
+    window.gymUpdateSet = function () { _gus.apply(this, arguments); decGymRefreshSummary(); };
+    const _gds = window.gymDelSet;
+    window.gymDelSet = function () { _gds.apply(this, arguments); decGymRefreshSummary(); };
+
+    /* =====================================================================
+       6. WATER CARD, BRIEFING LINES, REMINDERS
+    ===================================================================== */
+    function waterExpected(now) {
+        const h = now.getHours() + now.getMinutes() / 60;
+        return Math.round(WATER_GOAL_ML * Math.min(1, Math.max(0, (h - 7) / 15)) / 250) * 250;
+    }
+    const waterToday = () => waterMl(localStorage.getItem(habitKeyFor(startOfDay(new Date()), 'water')));
+    window.waterToday = waterToday;
+    window.decWaterAdd = function (delta) {
+        const key = habitKeyFor(startOfDay(new Date()), 'water'), before = waterToday();
+        const ml = Math.max(0, Math.min(6000, before + delta));
+        localStorage.setItem(key, String(ml));
+        if (ml >= WATER_GOAL_ML && before < WATER_GOAL_ML) toast('💧 3L done. Hydration locked in.', 'info');
+        refreshHome();
+    };
+    window.decWaterCardHTML = function () {
+        const ml = waterToday(), pct = Math.min(100, Math.round(ml / WATER_GOAL_ML * 100)), exp = waterExpected(new Date()), gap = exp - ml;
+        const done = ml >= WATER_GOAL_ML, late = !done && gap >= 500;
+        const status = done ? 'Goal reached' : late ? `${waterFmt(gap)} behind pace` : 'On pace';
+        const on = localStorage.getItem('dec_nudges') !== 'off';
+        return `<div class="dec-water ${done ? 'ok' : late ? 'late' : ''}">
+            <div class="dec-water-top"><b>💧 Water</b><span>${waterFmt(ml)} of 3L · ${status}</span></div>
+            <div class="dec-water-bar"><i style="width:${pct}%"></i><u style="left:${Math.round(exp / WATER_GOAL_ML * 100)}%" title="Where you should be by now"></u></div>
+            <div class="dec-water-btns"><button onclick="decWaterAdd(250)">+250 ml</button><button onclick="decWaterAdd(500)">+500 ml</button><button onclick="decWaterAdd(750)">+750 ml</button><button class="undo" onclick="decWaterAdd(-250)" title="Undo 250 ml">−250</button><button class="bell" onclick="decNudgeToggle()" title="Reminders for water, creatine, Duolingo and wall sit">${on ? '🔔 on' : '🔕 off'}</button></div>
+        </div>`;
+    };
+    window.decNudgeToggle = function () {
+        const on = localStorage.getItem('dec_nudges') !== 'off';
+        localStorage.setItem('dec_nudges', on ? 'off' : 'on');
+        toast(on ? 'Habit reminders off.' : 'Habit reminders on.', 'info');
+        if (!on) { try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) { } }
+        refreshHome();
+    };
+    // extra lines for the Home briefing
+    window.decBriefingLines = function () {
+        const L = [];
+        try { const n = scrollCleanStreak(); L.push(n > 0 ? `📵 Zero-scroll streak: <b>${n}</b> day${n > 1 ? 's' : ''}.` : '📵 Scrolling slip today. Streak starts again from zero, tomorrow is clean.'); } catch (e) { }
+        try { const left = decPrimeLeft(); if (left <= 10) L.push(`⚡ Prime stock is ${left <= 0 ? 'empty' : 'low: ' + left + ' pouch' + (left > 1 ? 'es' : '')}.`); } catch (e) { }
+        try { const p = window.ttPendingPast().length; if (p) L.push(`🎓 <b>${p}</b> past class${p > 1 ? 'es are' : ' is'} not marked. <button onclick="switchTab('timetable')">Fix attendance</button>`); } catch (e) { }
+        return L;
+    };
+    window.scrollCleanStreak = function () {
+        const idx = habitIdx('media_scroll'), start = parseISO(getStartISO()), dt = startOfDay(new Date());
+        let n = 0;
+        for (let i = 0; i < 400 && dt >= start; i++) {
+            const v = parseInt(localStorage.getItem(`habit_${dt.getFullYear()}_${dt.getMonth()}_${idx}_${dt.getDate()}`) || '0', 10);
+            if (v > 0) break;
+            n++; dt.setDate(dt.getDate() - 1);
+        }
+        return n;
+    };
+
+    // reminders: only while the app is open (a web app cannot wake itself up when closed)
+    const NUDGES = [
+        { id: 'creatine', h: 10, hid: 'creatine', t: '💊 Creatine', b: 'Take your creatine now. It only works if it is daily.' },
+        { id: 'wall', h: 19, hid: 'wallsit', t: '🧱 Wall sit', b: '2 minutes against the wall. Do it now.' },
+        { id: 'duo', h: 20, hid: 'duolingo', t: '🦉 Duolingo', b: '¡Vamos! One Spanish lesson before the day ends.' }
+    ];
+    function quiet(now) {
+        const s = readJSON('app_settings', {}) || {}, qs = s.qStart != null ? s.qStart : 23, qe = s.qEnd != null ? s.qEnd : 7, h = now.getHours();
+        if (qs === qe) return false;
+        return qs > qe ? (h >= qs || h < qe) : (h >= qs && h < qe);
+    }
+    function notify(title, body, tag) {
+        toast(`${title}: ${body}`, 'info');
+        try { if (navigator.vibrate) navigator.vibrate([60, 40, 60]); } catch (e) { }
+        try {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            const opt = { body, tag: tag || 'dec', renotify: true };
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+                navigator.serviceWorker.getRegistration().then(r => { if (r && r.showNotification) r.showNotification(title, opt); else new Notification(title, opt); }).catch(() => { try { new Notification(title, opt); } catch (e) { } });
+            } else new Notification(title, opt);
+        } catch (e) { }
+    }
+    function nudgeCheck() {
+        if (localStorage.getItem('dec_nudges') === 'off') return;
+        const now = new Date(); if (quiet(now)) return;
+        const iso = isoDate(now), dt = startOfDay(now);
+        let f = readJSON('dec_fired', {}); if (f.d !== iso) f = { d: iso };
+        let dirty = false;
+        NUDGES.forEach(n => {
+            if (f[n.id] || now.getHours() < n.h) return;
+            const i = habitIdx(n.hid); if (i < 0) return;
+            f[n.id] = 1; dirty = true;
+            if (excHabitSkipped(dt, HABITS[i])) return;
+            if (localStorage.getItem(habitKeyFor(dt, n.hid)) !== 'true') notify(n.t, n.b, 'dec-' + n.id);
+        });
+        const h = now.getHours();
+        if (h >= 9 && h < 22 && Date.now() - (f.w || 0) > 90 * 60000 && waterExpected(now) - waterToday() >= 600 && !excHabitSkipped(dt, HABITS[habitIdx('water')])) {
+            f.w = Date.now(); dirty = true;
+            notify('💧 Water', `You are ${waterFmt(waterExpected(now) - waterToday())} behind pace. Drink a glass now.`, 'dec-water');
+        }
+        if (dirty) writeJSON('dec_fired', f);
+    }
+    setTimeout(nudgeCheck, 6000);
+    setInterval(nudgeCheck, 60000);
+
+
+    /* =====================================================================
+       7. TIMETABLE: planner, subjects and colours, New semester, attendance recalculation
+       Rule that keeps old attendance safe: a change always applies FROM A DATE. The old version of the timetable is kept for the dates
+       before it, so every mark you made on those days still points at a class that existed then.
+    ===================================================================== */
+    const PL_DAYS = [1, 2, 3, 4, 5, 6, 0];
+    let PL = null, plDow = 1, plLive = null;
+    const addDays = (iso, n) => { const d = parseISO(iso); d.setDate(d.getDate() + n); return isoDate(d); };
+    const plId = () => 'pl' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    const rowId = pid => `pl_${pid}_${Math.random().toString(36).slice(2, 8)}`;
+    const plRowId = () => rowId(PL.id);
+    const planText = p => p.scope === 'day' ? 'Only ' + fmtDay(p.from) : p.scope === 'range' ? `${fmtDay(p.from)} to ${fmtDay(p.to)}` : `From ${fmtDay(p.from)} onwards`;
+    const planCount = p => Object.values(p.days || {}).reduce((n, a) => n + a.filter(c => !c.off).length, 0);
+    const clone = o => JSON.parse(JSON.stringify(o));
+    function savePlans(list) { writeJSON('tt_plans', list); }
+    function modalEl(id) {
+        let m = $(id);
+        if (!m) { m = document.createElement('div'); m.id = id; m.className = 'modal-overlay'; document.body.appendChild(m); }
+        return m;
+    }
+    const plModal = () => modalEl('tt-plan-modal');
+    const dot = c => `<i class="dec-dot" style="background:${esc(c)}"></i>`;
+
+    // remember which subject every class id belonged to, so a class removed later still counts on the days it was marked
+    function regIdmap(plans) {
+        const map = readJSON('tt_idmap', {}); let ch = false;
+        (plans || []).forEach(p => Object.values(p.days || {}).forEach(a => a.forEach(c => { if (c.id && c.sub && map[c.id] !== c.sub) { map[c.id] = c.sub; ch = true; } })));
+        if (ch) writeJSON('tt_idmap', map);
+    }
+
+    /* ---------- attendance recalculation + integrity check ---------- */
+    function knownIds() {
+        const s = new Set();
+        const add = a => a.forEach(e => s.add(e.id));
+        Object.values(TT_BLUEPRINT).forEach(add); Object.values(TT_CLASS_OVERRIDES).forEach(add);
+        const planRows = p => Object.values(p.days || {}).forEach(a => a.forEach(c => s.add(c.id)));
+        ttPlans().forEach(planRows); readJSON('tt_archive', []).forEach(a => (a.plans || []).forEach(planRows));
+        const c = readJSON('custom_tt_events', {}); Object.keys(c).forEach(d => add(c[d] || []));
+        Object.keys(readJSON('tt_idmap', {})).forEach(id => s.add(id));
+        return s;
+    }
+    window.ttIntegrity = () => memo('integrity', () => {
+        const known = knownIds(), orphan = []; let marks = 0;
+        lsKeys().forEach(k => { const m = /^tt_state_(\d{4}-\d{2}-\d{2})_(.+)$/.exec(k || ''); if (!m) return; marks++; if (!known.has(m[2])) orphan.push(k); });
+        return { marks, orphan };
+    });
+    // Attendance is always worked out from your marks (never stored), so "recalculating" means: throw away every cached number,
+    // re-apply the "all classes attended" habit link for the days affected, and check that no mark has lost its class.
+    window.ttRecalc = function (fromIso, manual) {
+        LSV++;
+        let n = 0;
+        if (fromIso) { const d = parseISO(fromIso), t = startOfDay(new Date()); for (; d <= t && n < 400; d.setDate(d.getDate() + 1), n++) classesHabitSync(isoDate(d)); }
+        LSV++;
+        localStorage.setItem('tt_recalc', JSON.stringify({ t: Date.now() }));
+        const ig = ttIntegrity();
+        if (manual) toast(ig.orphan.length ? `Recalculated. ${ig.orphan.length} marks belong to classes that no longer exist in any timetable.` : `Recalculated from ${ig.marks} marks. No problems found.`, ig.orphan.length ? 'danger' : 'info');
+        renderTimetableSection(); refreshHome();
+    };
+    window.ttOrphanRemove = function () {
+        const o = ttIntegrity().orphan; if (!o.length) return;
+        if (!confirm(`Remove ${o.length} marks that belong to classes no longer in any timetable? They are the only thing this deletes.`)) return;
+        o.forEach(k => localStorage.removeItem(k)); ttRecalc(null, true);
+    };
+
+    /* ---------- the Timetables card ---------- */
+    function archHTML() {
+        const arch = readJSON('tt_archive', []); if (!arch.length) return '';
+        const dn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        return `<details class="dec-arch"><summary>Past semesters <i>${arch.length}</i></summary>` + arch.map(a => {
+            const subs = (a.subjects || []).map(s => { const d = (a.data || {})[s.code] || { attended: 0, total: 0 }, p = d.total ? d.attended / d.total * 100 : 100; return `<div class="dec-arch-r"><span>${dot(s.color)}${esc(s.code)}</span><b>${d.attended}/${d.total}</b><em class="${p < 75 ? 'low' : ''}">${p.toFixed(1)}%</em></div>`; }).join('');
+            const wk = (a.weekly || []).length ? PL_DAYS.map(d => { const r = (a.weekly || []).filter(x => x.dow === d); return r.length ? `<div><b>${dn[(d + 6) % 7]}</b> ${r.map(x => `${esc(x.sub)} ${esc(x.time)}`).join(' · ')}</div>` : ''; }).join('') : '';
+            return `<div class="dec-arch-c"><b>${esc(a.name)}</b><small>${a.from ? fmtDay(a.from) + ' to ' : 'Until '}${a.to ? fmtDay(a.to) : ''} · saved ${fmtDay(a.archivedAt)}</small><div class="dec-arch-g">${subs}</div>${wk ? `<div class="dec-arch-w">${wk}</div>` : ''}</div>`;
+        }).join('') + `<p class="dec-hint">Final attendance and timetable of each finished semester. Every class you marked stays saved too.</p></details>`;
+    }
+    window.renderTTPlans = function () {
+        const box = $('tt-plans'); if (!box) return;
+        const today = isoDate(new Date()), plans = ttPlans().slice().sort((a, b) => a.from < b.from ? 1 : -1), live = ttPlanAt(today), sem = ttSem();
+        let html = `<div class="dec-pl-head"><div><b>Timetable</b><span>${sem ? `<b>${esc(sem.name)}</b>, started ${fmtDay(sem.start)}. ` : ''}${live ? `Using <b>${esc(live.name)}</b> today.` : 'Using your built-in weekly timetable.'}</span></div>
+            <div class="dec-pl-act"><button class="dec-b exc" onclick="ttPlanRegular()">Edit timetable</button><button class="dec-b" onclick="ttPlanNew()">＋ New timetable</button><button class="dec-b" onclick="ttSubjOpen()">Subjects &amp; colours</button><button class="dec-b" onclick="ttSemOpen()">New semester</button></div></div>`;
+        if (plans.length) {
+            html += `<div class="dec-pl-list">` + plans.map(p => {
+                const ended = (p.scope === 'day' && p.from < today) || (p.scope === 'range' && p.to < today);
+                const tag = live && live.id === p.id ? '<span class="dec-tag on">In use today</span>' : ended ? '<span class="dec-tag">Finished</span>' : p.from > today ? '<span class="dec-tag soon">Upcoming</span>' : '<span class="dec-tag">Covered by a newer one</span>';
+                return `<div class="dec-pl ${ended ? 'ended' : ''}"><div class="dec-pl-m"><b>${esc(p.name || 'Timetable')}</b>${tag}<small>${planText(p)} · ${planCount(p)} classes a week</small></div>
+                    <div class="dec-pl-b"><button class="dec-b" onclick="ttPlanEdit('${p.id}')">Edit</button>${p.scope === 'from' && p.from <= today ? `<button class="dec-b" onclick="ttPlanEnd('${p.id}')" title="Go back to the previous timetable from today">End today</button>` : ''}<button class="dec-b" onclick="ttPlanDelete('${p.id}')" aria-label="Delete timetable">Delete</button></div></div>`;
+            }).join('') + `</div>`;
+        }
+        box.innerHTML = html + archHTML();
+    };
+
+    /* ---------- planner modal ---------- */
+    window.ttPlanNew = function () {
+        PL = { id: plId(), name: '', scope: 'from', from: isoDate(activeDate), to: '', days: {}, created: Date.now() };
+        plDow = activeDate.getDay() === 0 ? 1 : activeDate.getDay(); plLive = true;
+        ttPlanRender(); plModal().classList.add('show');
+    };
+    window.ttPlanEdit = function (id, fresh) {
+        const p = ttPlans().find(x => x.id === id); if (!p) return;
+        PL = clone(p); PL.days = PL.days || {}; PL._orig = clone(p);
+        const today = isoDate(new Date());
+        PL.applyFrom = !fresh && p.scope !== 'day' && p.from < today && (p.scope === 'from' || p.to >= today) ? today : p.from;
+        plDow = PL.scope === 'day' ? parseISO(PL.from).getDay() : (PL_DAYS.find(d => (PL.days[d] || []).length) ?? 1);
+        plLive = false; ttPlanRender(); plModal().classList.add('show');
+    };
+    // "Edit timetable": the regular weekly timetable, changed from a date onwards
+    window.ttPlanRegular = function () {
+        const today = isoDate(new Date());
+        const base = ttPlans().filter(p => p.scope === 'from' && p.from <= today).sort((a, b) => a.from < b.from ? 1 : -1)[0];
+        if (base) { ttPlanEdit(base.id); return; }
+        PL = { id: plId(), name: 'Regular timetable', scope: 'from', from: today, to: '', days: {}, created: Date.now() };
+        PL_DAYS.forEach(d => { PL.days[d] = baseRows(d, null); });
+        plDow = new Date().getDay() === 0 ? 1 : new Date().getDay(); plLive = true;
+        ttPlanRender(); plModal().classList.add('show');
+    };
+    window.ttPlanClose = function () { const m = $('tt-plan-modal'); if (m) m.classList.remove('show'); PL = null; };
+    window.ttPlanDelete = function (id) {
+        const p = ttPlans().find(x => x.id === id); if (!p) return;
+        if (!confirm(`Delete "${p.name || 'Timetable'}"? Those dates go back to the timetable underneath. Classes you already marked stay saved and keep counting.`)) return;
+        regIdmap([p]);
+        savePlans(ttPlans().filter(x => x.id !== id)); toast('Timetable deleted. Attendance kept.', 'info'); ttRecalc(p.from);
+    };
+    window.ttPlanEnd = function (id) {
+        const list = ttPlans().map(p => ({ ...p })), p = list.find(x => x.id === id); if (!p) return;
+        const yi = addDays(isoDate(new Date()), -1);
+        if (yi < p.from) { regIdmap([p]); savePlans(list.filter(x => x.id !== id)); } else { p.scope = 'range'; p.to = yi; savePlans(list); }
+        toast('Timetable ended. From today the one underneath is back.', 'info'); ttRecalc(isoDate(new Date()));
+    };
+    // classes of the built-in weekly pattern for one weekday (what "copy current" starts from)
+    function baseRows(dow, iso) {
+        let bp = TT_BLUEPRINT[DAY_NAMES[dow]] || [];
+        if (iso && TT_CLASS_OVERRIDES[iso]) bp = bp.filter(e => e.type !== 'class').concat(TT_CLASS_OVERRIDES[iso]);
+        return bp.filter(e => e.type === 'class' && e.subCode).map(e => ({ id: plRowId(), sub: e.subCode, time: e.time, room: e.room || '', off: false }));
+    }
+    const plRows = () => PL.days[plDow] || (PL.days[plDow] = []);
+    window.ttPlSet = function (f, v) {
+        if (f === 'scope') {
+            PL.scope = v;
+            if (v === 'day') { const d = parseISO(PL.from).getDay(); if (plDow !== d) { PL.days[d] = PL.days[d] || []; plDow = d; } }
+        } else if (f === 'from' && PL.scope === 'day' && v) {
+            const o = parseISO(PL.from).getDay(), n = parseISO(v).getDay(); PL.from = v;
+            if (o !== n) { PL.days[n] = (PL.days[o] || []).concat(PL.days[n] || []); delete PL.days[o]; plDow = n; }
+        } else PL[f] = v;
+        if (f === 'scope' || f === 'from' || f === 'applyFrom') ttPlanRender();
+    };
+    window.ttPlDay = function (d) { plDow = d; ttPlanRender(); };
+    window.ttPlRow = function (i, f, v) {
+        const r = plRows()[i]; if (!r) return;
+        if (f === 'start' || f === 'end') { const t = r.time.split('-'); if (f === 'start') t[0] = v; else t[1] = v; r.time = t.join('-'); }
+        else r[f] = v;
+        if (f === 'off' || f === 'sub') ttPlanRender();
+    };
+    window.ttPlAdd = function () { plRows().push({ id: plRowId(), sub: ttSubjects()[0].code, time: '10:00-10:55', room: '', off: false }); ttPlanRender(); };
+    window.ttPlDel = function (i) { plRows().splice(i, 1); ttPlanRender(); };
+    window.ttPlClear = function () { PL.days[plDow] = []; ttPlanRender(); };
+    window.ttPlCopyAll = function () {
+        const src = clone(plRows()); if (!src.length) { toast('This day has no classes to copy.', 'info'); return; }
+        PL_DAYS.filter(d => d !== 0 && d !== plDow).forEach(d => { PL.days[d] = src.map(r => ({ ...r, id: plRowId() })); });
+        toast('Copied to Monday to Saturday.', 'info'); ttPlanRender();
+    };
+    window.ttPlCopyCurrent = function () {
+        if (PL.scope === 'day') { const d = parseISO(PL.from).getDay(); PL.days[d] = baseRows(d, PL.from); }
+        else PL_DAYS.forEach(d => { PL.days[d] = baseRows(d, null); });
+        toast('Copied your built-in weekly classes. Untick the ones that are not happening.', 'info'); ttPlanRender();
+    };
+    window.ttPlSave = function () {
+        const p = PL; if (!p) return;
+        const editing = !!p._orig, from = editing && p.applyFrom ? p.applyFrom : p.from;
+        if (!p.from) { toast('Pick the date first.', 'danger'); return; }
+        if (p.scope === 'range' && (!p.to || p.to < p.from)) { toast('Pick an end date that is not before the start.', 'danger'); return; }
+        let bad = '';
+        const days = {};
+        PL_DAYS.forEach(d => {
+            if (p.scope === 'day' && d !== parseISO(p.from).getDay()) return;
+            const rows = (p.days[d] || []).map(r => {
+                const t = r.time.split('-'); if (!t[0] || !t[1] || t[1] <= t[0]) bad = `${DAY_NAMES[d]}: the end time must be after the start time.`;
+                return { id: r.id, sub: r.sub, time: r.time, room: (r.room || '').trim(), off: !!r.off };
+            });
+            if (rows.length) days[d] = rows;
+        });
+        if (bad) { toast(bad, 'danger'); return; }
+        if (!Object.values(days).reduce((n, a) => n + a.length, 0) && !confirm('This timetable has no classes at all, so those dates will show no classes. Save it anyway?')) return;
+        const nameOf = () => (p.name || '').trim() || (p.scope === 'day' ? 'One-day timetable' : p.scope === 'range' ? 'Date-range timetable' : 'New timetable');
+        let list = ttPlans().slice(), recalcFrom = p.from, out;
+        const orig = p._orig;
+        if (orig && p.scope !== 'day' && from > orig.from && (p.scope === 'from' || from <= orig.to)) {
+            // split: the old version keeps the days before, the edited one takes over from the chosen date
+            const origRows = {}; Object.values(orig.days || {}).forEach(a => a.forEach(r => { origRows[r.id] = r; }));
+            const oldP = { ...orig, scope: 'range', to: addDays(from, -1) };
+            const newId = plId(), nd = {};
+            Object.keys(days).forEach(d => { nd[d] = days[d].map(r => ({ ...r, id: origRows[r.id] && origRows[r.id].sub === r.sub ? r.id : rowId(newId) })); });
+            out = { id: newId, name: nameOf(), scope: orig.scope, from, to: orig.scope === 'range' ? orig.to : '', days: nd, created: Date.now() };
+            list = list.filter(x => x.id !== orig.id).concat([oldP, out]); recalcFrom = from;
+        } else {
+            out = { id: p.id, name: nameOf(), scope: p.scope, from: p.from, to: p.scope === 'range' ? p.to : '', days, created: p.created || Date.now() };
+            const i = list.findIndex(x => x.id === out.id);
+            if (i > -1) list[i] = out; else list.push(out);
+        }
+        regIdmap(list); savePlans(list);
+        ttPlanClose();
+        toast(`${out.name} saved: ${planText(out).toLowerCase()}. Earlier days keep their old timetable.`, 'info');
+        activeDate = parseISO(out.from); saveActiveDate();
+        ttRecalc(recalcFrom);
+    };
+    function ttPlanRender() {
+        const p = PL, m = plModal(); if (!p) return;
+        const scopes = [['day', 'Only one day', 'Today or any date'], ['range', 'Date range', 'For example exam week'], ['from', 'From a date onwards', 'Your regular timetable']];
+        const oneDow = parseISO(p.from || isoDate(new Date())).getDay();
+        const tabs = p.scope === 'day' ? '' : `<div class="dec-pl-tabs" role="tablist">${PL_DAYS.map(d => { const n = (p.days[d] || []).filter(r => !r.off).length; return `<button type="button" class="${d === plDow ? 'on' : ''}" onclick="ttPlDay(${d})" role="tab" aria-selected="${d === plDow}">${DAY_NAMES[d].slice(0, 3)}${n ? `<i>${n}</i>` : ''}</button>`; }).join('')}</div>`;
+        const dow = p.scope === 'day' ? oneDow : plDow, rows = (p.days[dow] || []), subs = ttSubjects();
+        const rowHTML = rows.map((r, i) => {
+            const t = r.time.split('-');
+            return `<div class="dec-prow2 ${r.off ? 'off' : ''}">
+                <label class="dec-hap"><input type="checkbox" ${r.off ? '' : 'checked'} onchange="ttPlRow(${i},'off',!this.checked)"><span>${r.off ? 'Not happening' : 'Happening'}</span></label>
+                <div class="dec-sel">${dot(subColor(r.sub))}<select aria-label="Subject" onchange="ttPlRow(${i},'sub',this.value)">${subs.map(s => `<option value="${esc(s.code)}" ${s.code === r.sub ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}${subs.some(s => s.code === r.sub) ? '' : `<option value="${esc(r.sub)}" selected>${esc(r.sub)}</option>`}</select></div>
+                <div class="dec-times"><input type="time" value="${esc(t[0] || '')}" aria-label="Start" onchange="ttPlRow(${i},'start',this.value)"><span>to</span><input type="time" value="${esc(t[1] || '')}" aria-label="End" onchange="ttPlRow(${i},'end',this.value)"></div>
+                <input type="text" class="dec-room" placeholder="Room" maxlength="20" value="${esc(r.room || '')}" onchange="ttPlRow(${i},'room',this.value)">
+                <button type="button" class="dec-x" onclick="ttPlDel(${i})" aria-label="Remove class">✕</button></div>`;
+        }).join('') || `<div class="dec-pl-empty">No classes on ${DAY_NAMES[dow]}. Add one, or copy your built-in weekly classes.</div>`;
+        const apply = p._orig && p.scope !== 'day' && p._orig.from < isoDate(new Date()) ? `<div class="dec-apply"><label class="dec-fl">Apply these changes from<input type="date" min="${p._orig.from}" value="${p.applyFrom}" onchange="ttPlSet('applyFrom',this.value)"></label><p>Days before this date keep the old timetable, so the attendance you already marked is not touched.${p.applyFrom === p._orig.from ? ' <b>Choosing the original start date rewrites the whole timetable.</b>' : ''}</p></div>` : '';
+        m.innerHTML = `<div class="modal-card dec-plan-card">
+            <h3>${plLive ? 'New timetable' : 'Edit timetable'}</h3>
+            <label class="dec-fl">Name<input type="text" maxlength="40" placeholder="Winter term" value="${esc(p.name)}" oninput="ttPlSet('name',this.value)"></label>
+            <div class="dec-scope" role="radiogroup" aria-label="When does it apply">${scopes.map(s => `<button type="button" role="radio" aria-checked="${p.scope === s[0]}" class="${p.scope === s[0] ? 'on' : ''}" ${p._orig ? 'disabled' : ''} onclick="ttPlSet('scope','${s[0]}')"><b>${s[1]}</b><small>${s[2]}</small></button>`).join('')}</div>
+            <div class="dec-dates"><label class="dec-fl">${p.scope === 'day' ? 'Date' : 'Starts on'}<input type="date" value="${p.from}" ${p._orig && p.scope !== 'day' ? 'disabled' : ''} onchange="ttPlSet('from',this.value)"></label>${p.scope === 'range' ? `<label class="dec-fl">Ends on<input type="date" value="${p.to}" onchange="ttPlSet('to',this.value)"></label>` : ''}</div>
+            ${apply}
+            ${p.scope === 'from' && !p._orig ? `<p class="dec-hint">Applies from this date until you make a newer timetable. Earlier dates keep what they had.</p>` : ''}
+            ${tabs}
+            <div class="dec-pl-day">${p.scope === 'day' ? `<b>${DAY_NAMES[dow]} ${fmtDay(p.from)}</b>` : `<b>${DAY_NAMES[dow]}</b>`}<small>Untick a class to say it is not happening. It stays here so you can switch it back on.</small></div>
+            <div class="dec-rows">${rowHTML}</div>
+            <div class="dec-pl-tools"><button type="button" class="dec-b" onclick="ttPlAdd()">＋ Add class</button><button type="button" class="dec-b" onclick="ttPlCopyCurrent()">Copy built-in weekly classes</button>${p.scope === 'day' ? '' : `<button type="button" class="dec-b" onclick="ttPlCopyAll()">Copy this day to Mon to Sat</button>`}<button type="button" class="dec-b" onclick="ttPlClear()">Clear day</button></div>
+            <div class="dec-pl-foot"><button type="button" class="dec-b" onclick="ttPlanClose()">Cancel</button><button type="button" class="dec-b exc" onclick="ttPlSave()">Save timetable</button></div>
+        </div>`;
+    }
+
+    /* ---------- subjects: names and colours ---------- */
+    let SB = null;
+    const sbRows = (list, set, del, extra) => list.map((s, i) => `<div class="dec-sb-row"><input type="color" value="${esc(s.color)}" aria-label="Colour for ${esc(s.code || 'subject')}" oninput="${set}(${i},'color',this.value)"><input type="text" class="code" maxlength="12" value="${esc(s.code)}" ${s.old ? 'readonly title="The code of an existing subject cannot change, old attendance is stored under it"' : 'placeholder="CODE"'} oninput="${set}(${i},'code',this.value)"><input type="text" class="name" maxlength="48" value="${esc(s.name)}" placeholder="Subject name" oninput="${set}(${i},'name',this.value)">${extra ? extra(s, i) : ''}<button type="button" class="dec-x" onclick="${del}(${i})" aria-label="Remove subject">✕</button></div>`).join('');
+    function sbCheck(list) {
+        const seen = new Set();
+        if (!list.length) return 'Keep at least one subject.';
+        for (const s of list) {
+            const c = (s.code || '').trim(), n = (s.name || '').trim();
+            if (!c || !n) return 'Every subject needs a code and a name.';
+            if (seen.has(c.toLowerCase())) return `The code "${c}" is used twice.`;
+            seen.add(c.toLowerCase());
+        }
+        return '';
+    }
+    const sbClean = (k, v) => k === 'code' ? v.replace(/[^A-Za-z0-9_+-]/g, '') : v;
+    window.ttSubjOpen = function () { SB = ttSubjects().map(s => ({ code: s.code, name: s.name, color: s.color, old: true })); subjRender(); modalEl('tt-subj-modal').classList.add('show'); };
+    window.ttSubjClose = function () { const m = $('tt-subj-modal'); if (m) m.classList.remove('show'); SB = null; };
+    window.ttSbSet = function (i, f, v) { if (SB[i]) SB[i][f] = sbClean(f, v); };
+    window.ttSbDel = function (i) { SB.splice(i, 1); subjRender(); };
+    window.ttSbAdd = function () { SB.push({ code: '', name: '', color: SUBJECT_COLORS[SB.length % SUBJECT_COLORS.length], old: false }); subjRender(); };
+    window.ttSubjSave = function () {
+        const err = sbCheck(SB); if (err) { toast(err, 'danger'); return; }
+        const gone = ttSubjects().filter(s => !SB.some(x => x.code === s.code));
+        if (gone.length && !confirm(`Remove ${gone.map(s => s.code).join(', ')} from the lists? Their attendance stays saved but they stop showing in the bunk bank and the pickers.`)) return;
+        writeJSON('tt_subjects', SB.map(s => ({ code: s.code.trim(), name: s.name.trim(), color: s.color })));
+        ttSubjClose(); toast('Subjects saved. Names and colours update everywhere.', 'info'); ttRecalc(null);
+    };
+    function subjRender() {
+        modalEl('tt-subj-modal').innerHTML = `<div class="modal-card dec-plan-card dec-narrow"><h3>Subjects &amp; colours</h3>
+            <p class="dec-hint">Rename a subject or change its colour any time. The short code of an existing subject is fixed, because your old attendance is stored under it.</p>
+            <div class="dec-sb">${sbRows(SB, 'ttSbSet', 'ttSbDel')}</div>
+            <div class="dec-pl-tools"><button type="button" class="dec-b" onclick="ttSbAdd()">＋ Add subject</button></div>
+            <div class="dec-pl-foot"><button type="button" class="dec-b" onclick="ttSubjClose()">Cancel</button><button type="button" class="dec-b exc" onclick="ttSubjSave()">Save</button></div></div>`;
+    }
+
+    /* ---------- New semester ---------- */
+    let SM = null;
+    // attendance of the CURRENT semester as it stood at the end of one day (so archiving is exact even if you pick an earlier start)
+    function semDataUntil(endIso) {
+        const sm = bunkSubMap(), sem = ttSem(), base = sem ? (sem.baseline || {}) : BUNK_SNAPSHOT.counts, out = {};
+        ttSubjects().forEach(s => { const b = base[s.code] || { attended: 0, total: 0 }; out[s.code] = { attended: b.attended, total: b.total }; });
+        lsKeys().forEach(k => {
+            const m = /^tt_state_(\d{4}-\d{2}-\d{2})_(.+)$/.exec(k || ''); if (!m || !sm[m[2]] || m[1] > endIso) return;
+            if (sem ? m[1] < sem.start : m[1] <= BUNK_SNAPSHOT.iso) return;
+            const o = out[sm[m[2]]]; if (!o) return; const v = localStorage.getItem(k);
+            if (v === 'completed') { o.attended++; o.total++; } else if (v === 'missed') o.total++;
+        });
+        return out;
+    }
+    // the regular weekly classes as you follow them now: the 7 days from today, or the 7 days ending on endIso when that is already in the past
+    function weeklyUntil(endIso) {
+        const t = isoDate(new Date()), from = endIso >= t ? t : addDays(endIso, -6), out = [];
+        for (let n = 0; n < 7; n++) {
+            const d = parseISO(addDays(from, n));
+            eventsFor(d, {}).filter(e => e.type === 'class' && e.subCode).forEach(e => out.push({ dow: d.getDay(), sub: e.subCode, time: e.time, room: e.room || '' }));
+        }
+        return out;
+    }
+    window.ttSemOpen = function () {
+        SM = { name: '', start: isoDate(new Date()), mode: 'zero', copy: true, subs: ttSubjects().map(s => ({ code: s.code, name: s.name, color: s.color, old: false, a: 0, t: 0 })) };
+        semRender(); modalEl('tt-sem-modal').classList.add('show');
+    };
+    window.ttSemClose = function () { const m = $('tt-sem-modal'); if (m) m.classList.remove('show'); SM = null; };
+    window.ttSmSet = function (f, v) { SM[f] = v; if (f === 'mode') semRender(); };
+    window.ttSmSub = function (i, f, v) { if (SM.subs[i]) SM.subs[i][f] = sbClean(f, v); };
+    window.ttSmNum = function (i, f, v) { SM.subs[i][f] = Math.max(0, parseInt(v, 10) || 0); };
+    window.ttSmDel = function (i) { SM.subs.splice(i, 1); semRender(); };
+    window.ttSmAdd = function () { SM.subs.push({ code: '', name: '', color: SUBJECT_COLORS[SM.subs.length % SUBJECT_COLORS.length], old: false, a: 0, t: 0 }); semRender(); };
+    window.ttSemCreate = function () {
+        const s = SM; if (!s) return;
+        if (!s.start) { toast('Pick the start date.', 'danger'); return; }
+        const err = sbCheck(s.subs); if (err) { toast(err, 'danger'); return; }
+        if (s.mode === 'portal') { const b = s.subs.find(x => x.a > x.t); if (b) { toast(`${b.code}: attended cannot be more than the total.`, 'danger'); return; } }
+        const name = (s.name || '').trim() || 'New semester', end = addDays(s.start, -1), oldSem = ttSem();
+        if (!confirm(`Start "${name}" on ${fmtDay(s.start)}?\n\nYour current timetable and attendance are archived under Past semesters. Every class you marked stays saved.`)) return;
+        // 1. archive the semester that is ending
+        const arch = readJSON('tt_archive', []);
+        arch.unshift({ id: 'ar' + Date.now().toString(36), name: oldSem ? oldSem.name : 'Semester III', from: oldSem ? oldSem.start : '', to: end, archivedAt: isoDate(new Date()), subjects: clone(ttSubjects()), data: semDataUntil(end), plans: clone(ttPlans()), weekly: weeklyUntil(end) });
+        writeJSON('tt_archive', arch);
+        // 2. close every timetable at the day before; ones that would start inside the new semester are dropped (they stay in the archive)
+        regIdmap(ttPlans());
+        let plans = clone(ttPlans()).filter(p => {
+            if (p.from >= s.start) return false;
+            if (p.scope === 'from') { p.scope = 'range'; p.to = end; } else if (p.scope === 'range' && p.to >= s.start) p.to = end;
+            return true;
+        });
+        // 3. the new semester's timetable (empty days still block the old weekly pattern)
+        const np = { id: plId(), name, scope: 'from', from: s.start, to: '', days: {}, created: Date.now() };
+        if (s.copy) {
+            const keep = new Set(s.subs.map(x => x.code));
+            PL_DAYS.forEach(d => { const rows = weeklyUntil(end).filter(x => x.dow === d && keep.has(x.sub)).map(x => ({ id: rowId(np.id), sub: x.sub, time: x.time, room: x.room, off: false })); if (rows.length) np.days[d] = rows; });
+        }
+        plans.push(np); regIdmap(plans); savePlans(plans);
+        // 4. subjects + the attendance baseline
+        writeJSON('tt_subjects', s.subs.map(x => ({ code: x.code.trim(), name: x.name.trim(), color: x.color })));
+        const baseline = {}; s.subs.forEach(x => { baseline[x.code.trim()] = s.mode === 'portal' ? { attended: x.a, total: x.t } : { attended: 0, total: 0 }; });
+        writeJSON('tt_sem', { id: 'sm' + Date.now().toString(36), name, start: s.start, baseline });
+        ttSemClose();
+        activeDate = parseISO(s.start); saveActiveDate();
+        toast(`${name} started. The old semester is saved under Past semesters.`, 'info');
+        ttRecalc(s.start);
+        ttPlanEdit(np.id, true);      // straight into the new timetable so you can add the classes
+    };
+    function semRender() {
+        const s = SM, m = modalEl('tt-sem-modal'), portal = s.mode === 'portal';
+        const extra = portal ? (x, i) => `<div class="dec-sb-n"><input type="number" min="0" inputmode="numeric" value="${x.a}" aria-label="Attended ${esc(x.code)}" onchange="ttSmNum(${i},'a',this.value)"><span>/</span><input type="number" min="0" inputmode="numeric" value="${x.t}" aria-label="Total ${esc(x.code)}" onchange="ttSmNum(${i},'t',this.value)"></div>` : null;
+        m.innerHTML = `<div class="modal-card dec-plan-card">
+            <h3>New semester</h3>
+            <p class="dec-hint">Your current timetable and attendance are archived under Past semesters. Nothing is deleted: every class you marked stays saved, and old days keep the old timetable.</p>
+            <div class="dec-dates"><label class="dec-fl">Name<input type="text" maxlength="40" placeholder="Semester IV" value="${esc(s.name)}" oninput="ttSmSet('name',this.value)"></label><label class="dec-fl">Starts on<input type="date" value="${s.start}" onchange="ttSmSet('start',this.value)"></label></div>
+            <div class="dec-pl-day"><b>Subjects this semester</b><small>Rename, recolour, remove or add. Attendance is counted per subject from the start date.</small></div>
+            <div class="dec-sb ${portal ? 'withnum' : ''}">${sbRows(s.subs, 'ttSmSub', 'ttSmDel', extra)}</div>
+            <div class="dec-pl-tools"><button type="button" class="dec-b" onclick="ttSmAdd()">＋ Add subject</button></div>
+            <div class="dec-pl-day" style="margin-top:14px"><b>Attendance at the start</b></div>
+            <div class="dec-scope two"><button type="button" role="radio" aria-checked="${!portal}" class="${!portal ? 'on' : ''}" onclick="ttSmSet('mode','zero')"><b>Start from zero</b><small>Count only classes from the start date</small></button><button type="button" role="radio" aria-checked="${portal}" class="${portal ? 'on' : ''}" onclick="ttSmSet('mode','portal')"><b>I have portal numbers</b><small>Enter attended / total per subject</small></button></div>
+            <label class="dec-chk"><input type="checkbox" ${s.copy ? 'checked' : ''} onchange="ttSmSet('copy',this.checked)"><span>Start with a copy of my current weekly timetable (you edit it next)</span></label>
+            <div class="dec-pl-foot"><button type="button" class="dec-b" onclick="ttSemClose()">Cancel</button><button type="button" class="dec-b exc" onclick="ttSemCreate()">Start new semester</button></div></div>`;
+    }
+
+    /* =====================================================================
+       8. SPEED: cache the heavy read-only calculations (cleared by every save, see memo() in the core)
+    ===================================================================== */
+    function memoFn(name, keyFn) {
+        const orig = window[name]; if (typeof orig !== 'function') return;
+        window[name] = function () { const a = arguments; return memo(name + '|' + (keyFn ? keyFn.apply(null, a) : ''), () => orig.apply(this, a)); };
+    }
+    ['calcStreaks', 'insBuild', 'getComputedStats', 'bunkTallies'].forEach(n => memoFn(n));
+    const _dhs = window.dayHabitScore;
+    window.dayHabitScore = function (dt) { const r = memo('dhs|' + isoDate(dt), () => _dhs(dt)); return { done: r.done, possible: r.possible }; };
+    // writes that bypass the app's own hook (another tab, or a clear) must also reset the caches
+    window.addEventListener('storage', () => { LSV++; });
+    const _clr = Storage.prototype.clear;
+    Storage.prototype.clear = function () { if (this === localStorage) LSV++; return _clr.call(this); };
+
+    /* =====================================================================
+       9. DASHBOARD LAYOUT: permanent left sidebar on wide screens, no emoji in the menu, draggable Jarvis circle
+    ===================================================================== */
+    const wide = window.matchMedia('(min-width: 1024px)');
+    function sidebarSync() {
+        const d = $('drawer'); if (!d) return;
+        if (wide.matches) {
+            d.classList.add('open'); d.setAttribute('aria-hidden', 'false');
+            document.body.classList.remove('drawer-open');
+            const o = $('drawer-overlay'); if (o) o.classList.remove('show');
+        } else if (d.classList.contains('open') && !document.body.classList.contains('drawer-open')) { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }
+    }
+    let sbT = 0;
+    function sidebarRefresh() {
+        if (!wide.matches) return;
+        clearTimeout(sbT);
+        sbT = setTimeout(() => { const d = $('drawer'); if (d) { d.classList.add('open'); d.classList.toggle('dec-tick'); } }, 120);     // the menu's own status strip refreshes whenever its class changes
+    }
+    if (wide.addEventListener) wide.addEventListener('change', sidebarSync); else if (wide.addListener) wide.addListener(sidebarSync);
+    const _cd = window.closeDrawer;
+    if (typeof _cd === 'function') window.closeDrawer = function () { _cd.apply(this, arguments); if (wide.matches) sidebarSync(); };
+    const _sw = window.switchTab;
+    if (typeof _sw === 'function') window.switchTab = function () { const r = _sw.apply(this, arguments); sidebarRefresh(); try { window.scrollTo(0, 0); } catch (e) { } return r; };
+    setInterval(() => { if (!document.hidden) sidebarRefresh(); }, 15000);
+
+    // no emoji in the menu: names, tools and badges
+    const EMO = /(?:\p{Extended_Pictographic}[\uFE0F\u200D]*)+/u, EMO_G = new RegExp(EMO.source, 'gu');
+    function stripDrawerEmoji() {
+        const d = $('drawer'); if (!d) return;
+        const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), nodes = [];
+        while (w.nextNode()) nodes.push(w.currentNode);
+        nodes.forEach(n => {
+            if (n.parentElement && n.parentElement.closest('.drawer-close')) return;
+            if (EMO.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(EMO_G, '').replace(/^\s+/, '');
+        });
+        d.querySelectorAll('[data-ic]').forEach(e => e.removeAttribute('data-ic'));
+        d.querySelectorAll('button').forEach(b => {
+            if (b.classList.contains('drawer-close') || b.querySelector('svg') || b.textContent.trim()) return;
+            const l = (b.getAttribute('aria-label') || b.title || '').replace(/\s*\(.*$/, '').trim();
+            if (l) b.textContent = l;
+        });
+    }
+    function initDrawer() {
+        const d = $('drawer'); if (!d) return;
+        stripDrawerEmoji(); sidebarSync(); sidebarRefresh();
+        let t = 0;
+        new MutationObserver(() => { clearTimeout(t); t = setTimeout(stripDrawerEmoji, 60); }).observe(d, { subtree: true, childList: true, characterData: true });
+        setTimeout(() => { stripDrawerEmoji(); sidebarSync(); }, 1500);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDrawer); else initDrawer();
+
+    // floating Jarvis circle: drag it anywhere, it snaps to the nearest side edge and remembers where you left it
+    function initFab() {
+        const dock = $('jv-dock'), orb = $('jv-mic'); if (!dock || !orb) return false;
+        if (dock.dataset.decFab) return true; dock.dataset.decFab = '1';
+        const panel = $('jv-panel'), M = 12;
+        const vw = () => window.innerWidth, vh = () => window.innerHeight, ow = () => orb.offsetWidth || 68;
+        const topMin = () => M + (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0);
+        const clampY = y => Math.max(topMin(), Math.min(vh() - ow() - M, y));
+        let custom = false;
+        function placePanel() {
+            if (!panel || !custom) return;
+            const r = orb.getBoundingClientRect(), pw = Math.min(panel.offsetWidth || 340, vw() - 16);
+            panel.style.right = 'auto';
+            panel.style.left = (r.left + r.width / 2 < vw() / 2 ? Math.max(8, r.left) : Math.max(8, Math.min(vw() - pw - 8, r.right - pw))) + 'px';
+            if (r.top + r.height / 2 > vh() / 2) { panel.style.bottom = (vh() - r.top + 12) + 'px'; panel.style.top = 'auto'; }
+            else { panel.style.top = (r.bottom + 12) + 'px'; panel.style.bottom = 'auto'; }
+        }
+        function apply(side, y) {
+            custom = true;
+            dock.classList.toggle('dec-fab-r', side === 'r');
+            dock.style.bottom = 'auto'; dock.style.top = clampY(y) + 'px';
+            if (side === 'r') { dock.style.left = 'auto'; dock.style.right = M + 'px'; } else { dock.style.right = 'auto'; dock.style.left = M + 'px'; }
+            placePanel();
+        }
+        const saved = readJSON('dec_fab', null);
+        if (saved && saved.s) apply(saved.s, saved.y);
+        else if (wide.matches) apply('r', vh() - ow() - 24);          // with the sidebar on the left, start bottom right
+        window.addEventListener('resize', () => { const s = readJSON('dec_fab', null); if (custom) apply(s && s.s ? s.s : (wide.matches ? 'r' : 'l'), s && s.s ? s.y : vh() - ow() - 24); });
+        if (panel) new MutationObserver(placePanel).observe(panel, { attributes: true, attributeFilter: ['hidden', 'class'] });
+
+        let down = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0, swallow = false;
+        orb.addEventListener('pointerdown', e => {
+            if (e.button) return;
+            down = true; moved = false; sx = e.clientX; sy = e.clientY;
+            const r = orb.getBoundingClientRect(); ox = r.left; oy = r.top;
+        }, { passive: true });
+        orb.addEventListener('pointermove', e => {
+            if (!down) return;
+            if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
+            if (!moved) { moved = true; try { orb.setPointerCapture(e.pointerId); } catch (x) { } dock.classList.add('dec-dragging'); dock.classList.remove('dec-fab-r'); }
+            const x = Math.max(M, Math.min(vw() - ow() - M, ox + e.clientX - sx)), y = clampY(oy + e.clientY - sy);
+            dock.style.right = 'auto'; dock.style.bottom = 'auto'; dock.style.left = x + 'px'; dock.style.top = y + 'px';
+        }, { passive: true });
+        const end = e => {
+            if (!down) return; down = false;
+            if (!moved) return;
+            swallow = true; setTimeout(() => { swallow = false; }, 350);
+            const r = orb.getBoundingClientRect(), side = r.left + r.width / 2 < vw() / 2 ? 'l' : 'r';
+            dock.classList.remove('dec-dragging');
+            apply(side, r.top); writeJSON('dec_fab', { s: side, y: Math.round(clampY(r.top)) });
+        };
+        orb.addEventListener('pointerup', end); orb.addEventListener('pointercancel', end);
+        // a drag must not also count as a tap on the microphone
+        document.addEventListener('click', e => { if (swallow && e.target.closest && e.target.closest('#jv-mic')) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+        return true;
+    }
+    (function waitForJarvis() {
+        if (initFab()) return;
+        const mo = new MutationObserver(() => { if (initFab()) mo.disconnect(); });
+        mo.observe(document.body, { childList: true });
+        setTimeout(() => mo.disconnect(), 60000);
+    })();
+
+    // first paint of the cards that live in static HTML
+    document.addEventListener('DOMContentLoaded', () => { try { renderGymFuel(); } catch (e) { } });
 })();
 </script>
 
