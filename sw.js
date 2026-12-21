@@ -1,6 +1,6 @@
 // Bump this string whenever you push a new version of index.html
 // so phones/laptops pick up the update instead of serving the old cache.
-const CACHE_NAME = 'discipline-os-v13';
+const CACHE_NAME = 'discipline-os-v14';
 const CORE_FILES = [
   './index.html',
   './manifest.json',
