@@ -1,0 +1,59 @@
+/* polish.css v1 — small, safe UI polish for every tab of Discipline OS (Stay Hard + Mark VII).
+   Rules of this file:
+     - No layout, size, spacing or colour-scheme changes. It only adds feel: smoother hovers, press feedback,
+       softer depth, thinner scrollbars, one consistent focus ring, nicer toasts.
+     - Uses the independent `translate` / `scale` properties, so it never fights the transforms and entry
+       animations the existing styles already use.
+     - Everything animated is gated by prefers-reduced-motion and Lite mode. Delete the <link> to remove it. */
+
+html[data-theme] {
+    --pl-ember: 255, 106, 61;
+    --pl-spring: cubic-bezier(.34, 1.45, .64, 1);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--pl-ember), .45) transparent;
+}
+html[data-theme] ::selection { background: rgba(var(--pl-ember), .45); color: #fff; }
+html[data-theme] ::-webkit-scrollbar { width: 8px; height: 8px; }
+html[data-theme] ::-webkit-scrollbar-track { background: transparent; }
+html[data-theme] ::-webkit-scrollbar-thumb { background: rgba(var(--pl-ember), .35); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+html[data-theme] ::-webkit-scrollbar-thumb:hover { background: rgba(var(--pl-ember), .65); background-clip: content-box; }
+
+/* numbers stop jittering as they change */
+html[data-theme] :is(.home-stat-box, .dash-card, .wd-card, .detailed-breakdown-card, table, .month-selector) { font-variant-numeric: tabular-nums; }
+
+/* one consistent keyboard focus ring */
+html[data-theme] :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid rgba(255, 168, 84, .95); outline-offset: 2px; }
+
+/* cards: soft lift on hover (independent `translate`, so existing transforms and animations are untouched) */
+html[data-theme] :is(.dash-card, .wd-card, .detailed-breakdown-card, .home-stat-box) {
+    transition: translate .35s var(--pl-spring), box-shadow .3s ease, border-color .3s ease, background-color .3s ease;
+}
+@media (hover: hover) {
+    html[data-theme] :is(.dash-card, .wd-card, .detailed-breakdown-card, .home-stat-box):hover { translate: 0 -2px; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .9), 0 0 36px -18px rgba(var(--pl-ember), .55); }
+}
+
+/* buttons: every button gets a tactile press, nav items get a slide + glow */
+html[data-theme] :is(button, .btn, .theme-toggle, .nav-btn, .month-selector button) { transition-property: translate, scale, box-shadow, background-color, border-color, color, filter, opacity; transition-duration: .25s; transition-timing-function: var(--pl-spring); }
+html[data-theme] :is(button, .btn, .theme-toggle, .month-selector button):active { scale: .96; }
+@media (hover: hover) {
+    html[data-theme] .nav-btn:hover { translate: 3px 0; }
+    html[data-theme] .theme-toggle:hover, html[data-theme] .month-selector button:hover { translate: 0 -1px; }
+}
+html[data-theme] .nav-btn.active { box-shadow: 0 0 26px -12px rgba(var(--pl-ember), .85); }
+
+/* toasts: glass + spring entrance */
+html[data-theme] .toast { backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 18px 44px -18px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 150, 110, .14); }
+html[data-theme] .toast.win { box-shadow: 0 18px 44px -18px rgba(0, 0, 0, .95), 0 0 32px -10px rgba(255, 176, 92, .6), 0 0 0 1px rgba(255, 190, 120, .3); }
+
+/* inputs: a soft ember glow while typing (the existing focus colour is kept) */
+html[data-theme] :is(input, select, textarea) { transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease; }
+
+/* smooth anchor and tab scrolling, but never for people who asked for less motion */
+@media (prefers-reduced-motion: no-preference) { html[data-theme] { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme] :is(.dash-card, .wd-card, .detailed-breakdown-card, .home-stat-box, button, .btn, .nav-btn, .theme-toggle) { transition: none !important; }
+    html[data-theme] :is(.dash-card, .wd-card, .detailed-breakdown-card, .home-stat-box):hover, html[data-theme] .nav-btn:hover { translate: none; }
+}
+html.fx-lite[data-theme] :is(.dash-card, .wd-card, .detailed-breakdown-card, .home-stat-box):hover { translate: none; box-shadow: none; }

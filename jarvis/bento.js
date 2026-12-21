@@ -1,15 +1,16 @@
-/* bento.js v1 — "Bento" homepage for Discipline OS (Stay Hard + Mark VII).
-   Builds a grid of red / black glass cards on the Home tab, modelled on the reference planner screenshots:
-     hero (date, greeting, today ring, countdown to the new year) · Clear your head (capture) · Today console (habits)
-     · Water glass · Month · Week in numbers · Streaks · Quote + player · Briefing · Top 3 · One line a day.
-   Additive and safe:
-     - It never replaces the old Home functions. It wraps renderHomePage(), lets the old code run first,
-       then READS the result (habit rows, quote, briefing) and draws it again as cards. Every tick, water add,
-       quote change and attendance fix keeps going through the original code, so nothing is lost or duplicated.
-     - The old Home blocks stay in the page, hidden by bento.css only after this script has built the grid.
-       If this file fails to load, the old homepage simply shows.
-     - New things it stores use their own keys only (bento_inbox, bento_top3_<date>, bento_line_<date>).
-     - Honours Lite mode, the perf governor (html.fx-mid), prefers-reduced-motion and hidden tabs.
+/* bento.js v2 — "Bento" homepage for Discipline OS (Stay Hard + Mark VII).
+   v2 adds the effects pass: canvas sparks in the hero that react to your finger, a confetti / spark burst when a habit
+   locks (and a bigger one when the whole day is perfect), scroll-in card reveals, a decoding date, a glowing ring head,
+   a draw-on 14-day sparkline, a live ticker strip, an animated flame, a splashing water glass, a typewriter quote,
+   magnetic buttons and a segmented day bar.
+   Still additive and safe:
+     - It wraps renderHomePage(), lets the old code run first, then READS the result (habit rows, quote, briefing)
+       and draws it again as cards. Ticks, water, quotes and attendance still go through your original code.
+     - The old Home blocks stay in the page, hidden by bento.css only after the grid is built. If this file fails,
+       the old homepage shows.
+     - New data uses its own keys only (bento_inbox, bento_top3_<date>, bento_line_<date>).
+     - Honours Lite mode, the perf governor, prefers-reduced-motion, hidden tabs; the canvas only runs while the hero
+       is on screen on the Home tab.
    Console:  bento.render()   bento.rebuild()   bento.version */
 (function () {
 'use strict';
@@ -19,23 +20,27 @@ var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'S
 var MARKS = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 300, 365, 500, 1000];
 var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
 var CHIPS = ['plan tomorrow', 'drink 3L water', 'revise 90 min', 'call home sat 10am'];
+var MOTTOS = ['No excuses', 'Do the work', 'Earn the day', 'Discipline over motivation', 'Be uncommon'];
+var PAL = ['#ffd08a', '#ffa854', '#ff6a3d', '#ff4a2e', '#e32b25', '#ffffff'];
 var INBOX_KEY = 'bento_inbox', MAX_INBOX = 60, SHOW_INBOX = 6;
 
 var S = {
-    built: false, grid: null, dyn: {}, cache: {}, prevHab: null, lastWrap: 0, lastDay: '',
-    raf: 0, clock: 0, rec: null, lineT: 0, qCache: '', obs: null, obsQ: null, obsT: 0
+    built: false, grid: null, dyn: {}, cache: {}, prevHab: null, prevPerfect: null, lastWrap: 0, lastDay: '',
+    raf: 0, clock: 0, rec: null, lineT: 0, obs: null, obsQ: null, obsT: 0, io: null, revN: 0, revT: 0, armT: 0,
+    typeI: 0, splash: 0, heroVis: true, ctx: null
 };
 
 /* ---------- tiny helpers ---------- */
 function $(id) { return D.getElementById(id); }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+function rnd(a, b) { return a + Math.random() * (b - a); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function isoOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 function safe(fn, fb) { try { var v = fn(); return v == null ? fb : v; } catch (e) { return fb; } }
 function calm() {
     try { if (typeof fxCalm === 'function' && fxCalm()) return true; } catch (e) { }
-    return R.classList.contains('fx-lite') || R.classList.contains('fx-mid');
+    return R.classList.contains('fx-lite') || R.classList.contains('fx-mid') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v == null ? fb : JSON.parse(v); } catch (e) { return fb; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
@@ -45,6 +50,8 @@ function buzz(ms) { try { if (!calm() && navigator.vibrate) navigator.vibrate(ms
 function say(msg, kind) { try { if (typeof toast === 'function') toast(msg, kind || 'info'); } catch (e) { } }
 function nextMark(n) { for (var i = 0; i < MARKS.length; i++) if (MARKS[i] > n) return MARKS[i]; return n + 100; }
 function prevMark(n) { var p = 0; for (var i = 0; i < MARKS.length; i++) { if (MARKS[i] <= n) p = MARKS[i]; else break; } return p; }
+function sod(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function homeActive() { var h = $('tab-home'); return !!(h && h.classList.contains('active')); }
 function stripEmoji(name) {
     var em = '', rest = String(name || '');
     try {
@@ -55,17 +62,14 @@ function stripEmoji(name) {
 }
 
 /* =====================================================
-   1. READERS: pull today's state out of the old Home output
+   1. READERS
 ===================================================== */
 function readRows() {
-    var out = [];
-    var nodes = D.querySelectorAll('#home-console .th-row');
+    var out = [], nodes = D.querySelectorAll('#home-console .th-row');
     for (var i = 0; i < nodes.length; i++) {
-        var r = nodes[i], cl = r.classList;
-        var nm = r.querySelector('.th-name'), st = r.querySelector('.th-st');
+        var r = nodes[i], cl = r.classList, nm = r.querySelector('.th-name'), st = r.querySelector('.th-st');
         out.push({
-            hid: r.getAttribute('data-hid') || '', rest: cl.contains('rest'), on: cl.contains('on'),
-            bad: cl.contains('bad'), exc: cl.contains('exc'),
+            hid: r.getAttribute('data-hid') || '', rest: cl.contains('rest'), on: cl.contains('on'), bad: cl.contains('bad'), exc: cl.contains('exc'),
             name: nm ? nm.textContent : '', st: st ? st.textContent : ''
         });
     }
@@ -73,136 +77,155 @@ function readRows() {
 }
 function scoreOf(d) {
     var s = safe(function () { return dayHabitScore(d); }, { done: 0, possible: 0 });
-    var pct = s.possible ? clamp(Math.round(Math.max(0, s.done) / s.possible * 100), 0, 100) : 0;
-    return { done: s.done, possible: s.possible, pct: pct };
+    return { done: s.done, possible: s.possible, pct: s.possible ? clamp(Math.round(Math.max(0, s.done) / s.possible * 100), 0, 100) : 0 };
 }
-function sod(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+/* one snapshot per render so cards share the same numbers (and calcStreaks runs once) */
+function snapshot(rows) {
+    var now = new Date(), today = sod(now), c = { now: now, today: today, rows: rows };
+    c.score = scoreOf(today);
+    c.streak = safe(function () { return calcStreaks(); }, { current: 0, best: 0 });
+    c.scroll = safe(function () { return scrollCleanStreak(); }, 0);
+    c.min = safe(function () { return STREAK_MIN_PCT; }, 70);
+    c.tot = 0; c.dn = 0; c.open = null;
+    rows.forEach(function (r) { if (r.rest) return; c.tot++; if (r.on || r.exc) c.dn++; else if (!c.open && !r.bad) c.open = r; });
+    c.perfect = c.tot > 0 && c.dn === c.tot;
+    c.dayN = safe(function () { return Math.floor((today - sod(parseISO(getStartISO()))) / 864e5) + 1; }, 0);
+    c.ny = new Date(now.getFullYear() + 1, 0, 1);
+    c.left = Math.round((c.ny - today) / 864e5);
+    return c;
+}
 
 /* =====================================================
    2. CARD HTML
 ===================================================== */
-function heroHTML(rows) {
-    var now = new Date(), today = sod(now);
-    var sc = scoreOf(today);
-    var dayN = safe(function () { return Math.floor((today - sod(parseISO(getStartISO()))) / 864e5) + 1; }, 0);
-    var ny = new Date(now.getFullYear() + 1, 0, 1), left = Math.round((ny - today) / 864e5);
-    var y0 = new Date(now.getFullYear(), 0, 1), span = Math.round((ny - y0) / 864e5);
-    var yPct = clamp((Math.round((today - y0) / 864e5) + 1) / span, 0, 1);
+function heroHTML(c) {
+    var now = c.now, sc = c.score;
+    var y0 = new Date(now.getFullYear(), 0, 1), span = Math.round((c.ny - y0) / 864e5);
+    var yPct = clamp((Math.round((c.today - y0) / 864e5) + 1) / span, 0, 1);
     var h = now.getHours();
     var hi = h < 5 ? 'Still up' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : h < 21 ? 'Good evening' : 'Late night';
     var tag = R.getAttribute('data-theme') === 'goggins' ? 'Stay hard.' : 'All systems online.';
-    var open = null, tot = 0, dn = 0;
-    rows.forEach(function (r) { if (r.rest) return; tot++; if (r.on || r.exc) dn++; else if (!open && !r.bad) open = r; });
-    var nxt = open ? 'Next up: <b>' + esc(stripEmoji(open.name).text) + '</b>' : (tot ? 'Everything is locked in. <b>Do not get comfortable.</b>' : 'Nothing due today.');
+    var nm = c.open ? stripEmoji(c.open.name).text : '';
+    if (nm.length > 24) nm = nm.slice(0, 23) + '…';
+    var pills = '<span class="bn-pill"><i>' + (c.streak.current > 0 ? '🔥' : '⚡') + '</i>' + (c.streak.current > 0 ? c.streak.current + '-day streak' : 'Start your streak') + '</span>' +
+        '<span class="bn-pill"><i>' + (c.open ? '▶' : '✔') + '</i>' + (c.open ? 'Next: ' + esc(nm) : (c.tot ? 'All locked in' : 'Nothing due')) + '</span>';
     var off = (326.7 * (1 - sc.pct / 100)).toFixed(1);
+    var head = sc.pct > 0 ? '<g class="bn-ring-head" data-rot="' + (sc.pct * 3.6).toFixed(1) + '"><circle cx="112" cy="60" r="4.8"/></g>' : '';
     return '<div class="bn-hero-top"><span class="bn-wd">' + DAYS[now.getDay()] + '</span>' +
         '<span class="bn-clock"><i class="bn-live"></i><span id="bn-clock-t">--:--:--</span></span></div>' +
-        '<div class="bn-hero-mid"><div style="min-width:0"><div class="bn-date">' + MON[now.getMonth()] + '<em>' + now.getDate() + '</em></div>' +
-        '<div class="bn-greet">' + hi + '. ' + tag + '</div><div class="bn-next">' + nxt + '</div></div>' +
+        '<div class="bn-hero-mid"><div style="min-width:0"><div class="bn-date" aria-label="' + MON[now.getMonth()] + ' ' + now.getDate() + '"><span class="m" data-scr="' + MON[now.getMonth()] + '">' + MON[now.getMonth()] + '</span><span class="d" data-scr="' + now.getDate() + '">' + now.getDate() + '</span></div>' +
+        '<div class="bn-greet">' + hi + '. ' + tag + '</div><div class="bn-chips2">' + pills + '</div></div>' +
         '<div class="bn-ring' + (sc.pct >= 100 ? ' full' : '') + '" role="img" aria-label="Today ' + sc.pct + ' percent done">' +
-        '<svg viewBox="0 0 120 120"><defs><linearGradient id="bnRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset=".55" stop-color="#ff7a3d"/><stop offset="1" stop-color="#e32b25"/></linearGradient></defs>' +
-        '<circle class="bn-ring-tk" cx="60" cy="60" r="44"/><circle class="bn-ring-bg" cx="60" cy="60" r="52"/>' +
-        '<circle class="bn-ring-fg" cx="60" cy="60" r="52" data-off="' + off + '"/></svg>' +
+        '<svg viewBox="0 0 120 120"><circle class="bn-ring-tk" cx="60" cy="60" r="44"/><circle class="bn-ring-bg" cx="60" cy="60" r="52"/>' +
+        '<circle class="bn-ring-fg" cx="60" cy="60" r="52" data-off="' + off + '"/>' + head + '</svg>' +
         '<div class="bn-ring-in"><b><span data-count="' + sc.pct + '">' + sc.pct + '</span><small>%</small></b><span>today</span></div></div></div>' +
-        '<div class="bn-hero-bot"><div class="bn-hero-row"><span><b>' + left + '</b> days to ' + ny.getFullYear() + '</span><span>' + (dayN >= 1 ? 'Day <b>' + dayN + '</b> · ' : '') + MON[now.getMonth()] + ' ' + now.getFullYear() + '</span></div>' +
+        '<div class="bn-hero-bot"><div class="bn-hero-row"><span><b>' + c.left + '</b> days to ' + c.ny.getFullYear() + '</span><span>' + (c.dayN >= 1 ? 'Day <b>' + c.dayN + '</b> · ' : '') + MON[now.getMonth()] + ' ' + now.getFullYear() + '</span></div>' +
         '<div class="bn-bar"><i data-sx="' + yPct.toFixed(3) + '"></i></div>' +
-        '<div class="bn-hero-row"><button class="bn-link" data-act="start-date">Change start date</button><span><b>' + dn + '/' + tot + '</b> locked</span></div></div>';
+        '<div class="bn-hero-row"><button class="bn-link" data-act="start-date">Change start date</button><span><b>' + c.dn + '/' + c.tot + '</b> locked</span></div></div>';
 }
 
-function habitsHTML(rows) {
+function habitsHTML(c) {
+    var rows = c.rows;
     if (!rows.length) return '<div class="bn-empty">Loading today…</div>';
-    var tot = 0, dn = 0;
+    var seg = '', nextDone = false;
     var html = rows.map(function (r, i) {
         var p = stripEmoji(r.name), cls = r.rest ? 'rest' : r.on ? 'on' : r.exc ? 'exc' : r.bad ? 'bad' : '';
-        if (!r.rest) { tot++; if (r.on || r.exc) dn++; }
-        var inner = '<span class="bn-ck">' + CHECK + '</span><span class="bn-em">' + esc(p.em || '•') + '</span><span class="bn-hn">' + esc(p.text) + '</span><span class="bn-hs">' + esc(r.st) + '</span>';
+        if (!r.rest && !r.on && !r.exc && !r.bad && !nextDone) { cls = 'next'; nextDone = true; }
+        seg += '<i class="' + (r.rest ? 'rest' : r.on ? 'on' : r.exc ? 'exc' : r.bad ? 'bad' : '') + '" style="--k:' + i + '"></i>';
+        var inner = '<span class="bn-ck">' + CHECK + '</span><span class="bn-em">' + esc(p.em || '•') + '</span><span class="bn-hn">' + esc(p.text) + '</span><span class="bn-hs">' + esc(cls === 'next' ? 'NEXT' : r.st) + '</span>';
         if (r.rest || !r.hid) return '<div class="bn-hab ' + cls + '" style="--k:' + i + '">' + inner + '</div>';
         return '<button type="button" class="bn-hab ' + cls + '" style="--k:' + i + '" data-act="habit" data-hid="' + esc(r.hid) + '" aria-label="' + esc(p.text) + ', ' + esc(r.st) + '">' + inner + '</button>';
     }).join('');
-    var pct = tot ? dn / tot : 0;
-    return '<div class="bn-bar thin"><i data-sx="' + pct.toFixed(3) + '"></i></div><div class="bn-habs">' + html + '</div>' +
+    return '<div class="bn-seg" aria-hidden="true">' + seg + '</div><div class="bn-habs">' + html + '</div>' +
         '<div class="bn-foot">Tap a row to cycle it. Gym, classes and scrolling cycle through their own states.</div>';
-}
-function habitsNote(rows) {
-    var tot = 0, dn = 0;
-    rows.forEach(function (r) { if (r.rest) return; tot++; if (r.on || r.exc) dn++; });
-    return '<b>' + dn + '/' + tot + '</b> locked';
 }
 
 function waterHTML() {
     var goal = safe(function () { return WATER_GOAL_ML; }, 3000);
-    var ml = safe(function () {
-        return typeof waterToday === 'function' ? waterToday() : waterMl(localStorage.getItem(habitKeyFor(sod(new Date()), 'water')));
-    }, 0);
+    var ml = safe(function () { return typeof waterToday === 'function' ? waterToday() : waterMl(localStorage.getItem(habitKeyFor(sod(new Date()), 'water'))); }, 0);
     var now = new Date(), hr = now.getHours() + now.getMinutes() / 60;
     var exp = Math.round(goal * Math.min(1, Math.max(0, (hr - 7) / 15)) / 250) * 250, gap = exp - ml;
     var done = ml >= goal, late = !done && gap >= 500;
-    var status = done ? 'Goal reached' : late ? safe(function () { return waterFmt(gap); }, gap + 'ml') + ' behind pace' : 'On pace';
+    var fmt = function (v) { return safe(function () { return waterFmt(v); }, (v / 1000) + 'L'); };
+    var status = done ? 'Goal reached' : late ? fmt(gap) + ' behind pace' : 'On pace';
     var n = Math.max(1, Math.round(goal / 500)), full = Math.floor(ml / 500), dots = '';
     for (var i = 0; i < n; i++) dots += '<i class="' + (i < full ? 'on' : '') + '"></i>';
     var empty = (100 - clamp(ml / goal, 0, 1) * 100).toFixed(1);
-    var fmt = function (v) { return safe(function () { return waterFmt(v); }, (v / 1000) + 'L'); };
     var btns = typeof decWaterAdd === 'function'
         ? '<div class="bn-w-btns"><button type="button" class="bn-btn sm" data-act="water" data-ml="250">+250</button><button type="button" class="bn-btn sm" data-act="water" data-ml="500">+500</button><button type="button" class="bn-btn ghost sm" data-act="water" data-ml="-250" aria-label="Undo 250 millilitres">Undo</button></div>' : '';
-    return '<div class="bn-w-body"><div class="bn-glass" role="img" aria-label="' + fmt(ml) + ' of ' + fmt(goal) + '"><div class="bn-liquid" data-ty="' + empty + '"></div><i class="bn-bub" style="left:14px"></i><i class="bn-bub"></i><i class="bn-bub"></i><i class="bn-bub"></i></div>' +
+    return '<div class="bn-w-body"><div class="bn-glass" role="img" aria-label="' + fmt(ml) + ' of ' + fmt(goal) + '"><div class="bn-liquid" data-ty="' + empty + '"></div><i class="bn-bub"></i><i class="bn-bub"></i><i class="bn-bub"></i><i class="bn-bub"></i><i class="bn-rip"></i></div>' +
         '<div class="bn-w-read"><div class="bn-big">' + fmt(ml) + '<small>/ ' + fmt(goal) + '</small></div><div class="bn-dots">' + dots + '</div>' +
         '<div class="bn-sub ' + (done ? 'ok' : late ? 'late' : '') + '">' + esc(status) + '</div></div></div>' + btns;
 }
 
-function monthHTML() {
-    var now = new Date(), y = now.getFullYear(), m = now.getMonth();
+function sparkHTML(vals) {
+    var W = 100, H = 100, P = 8, n = vals.length, xs = [], ys = [], i;
+    for (i = 0; i < n; i++) { xs.push(n > 1 ? i * W / (n - 1) : W / 2); ys.push(H - P - clamp(vals[i], 0, 100) / 100 * (H - P * 2)); }
+    var d = 'M' + xs[0].toFixed(2) + ',' + ys[0].toFixed(2);
+    for (i = 1; i < n; i++) { var cx = ((xs[i - 1] + xs[i]) / 2).toFixed(2); d += ' C' + cx + ',' + ys[i - 1].toFixed(2) + ' ' + cx + ',' + ys[i].toFixed(2) + ' ' + xs[i].toFixed(2) + ',' + ys[i].toFixed(2); }
+    var area = d + ' L' + W + ',' + H + ' L0,' + H + ' Z';
+    return '<div class="bn-sparkw"><svg class="bn-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Last ' + n + ' days"><line class="bn-spark-g" x1="0" x2="' + W + '" y1="50" y2="50"/>' +
+        '<path class="bn-spark-a" d="' + area + '"/><path class="bn-spark-l" d="' + d + '"/></svg>' +
+        '<i class="bn-spark-d" style="left:' + (xs[n - 1] / W * 100).toFixed(2) + '%;top:' + (ys[n - 1] / H * 100).toFixed(2) + '%"></i></div>';
+}
+function monthHTML(c) {
+    var now = c.now, y = now.getFullYear(), m = now.getMonth();
     var ms = safe(function () { return habitMonthStats(y, m); }, { done: 0, possible: 0 });
     var mp = ms.possible ? clamp(Math.round(Math.max(0, ms.done) / ms.possible * 100), 0, 100) : 0;
     var dim = new Date(y, m + 1, 0).getDate(), mn = safe(function () { return MONTH_NAMES[m]; }, MON[m]);
-    return '<div class="bn-big"><span data-count="' + mp + '" data-suf="%">' + mp + '%</span></div>' +
-        '<div class="bn-bar"><i data-sx="' + (mp / 100).toFixed(3) + '"></i></div>' +
-        '<div class="bn-mrow"><span>' + esc(mn) + ' ' + y + '</span><span>Day <b>' + now.getDate() + '</b> of ' + dim + '</span></div>' +
-        '<div class="bn-sub">Habits done against habits due, this month so far.</div>';
+    var vals = [];
+    for (var i = 13; i >= 0; i--) { var d = new Date(c.today); d.setDate(c.today.getDate() - i); vals.push(i === 0 ? c.score.pct : scoreOf(d).pct); }
+    return '<div class="bn-big"><span data-count="' + mp + '" data-suf="%">' + mp + '%</span></div>' + sparkHTML(vals) +
+        '<div class="bn-mrow"><span>' + esc(mn) + '</span><span>Day <b>' + now.getDate() + '</b>/' + dim + '</span></div>' +
+        '<div class="bn-sub">Last 14 days, one point per day.</div>';
 }
 
-function weekHTML() {
-    var now = sod(new Date()), L = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+function weekHTML(c) {
+    var now = c.today, L = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
     var days = safe(function () { return weekDaysOf(now); }, null);
     if (!days) { days = []; var mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7)); for (var q = 0; q < 7; q++) { var x = new Date(mon); x.setDate(mon.getDate() + q); days.push(x); } }
-    var min = safe(function () { return STREAK_MIN_PCT; }, 70), sum = 0, cnt = 0, hit = 0, best = -1, bestL = '-';
+    var sum = 0, cnt = 0, hit = 0, best = -1, bestL = '-';
     var cols = days.map(function (d, i) {
         var fut = sod(d) > now, sc = fut ? { pct: 0 } : scoreOf(sod(d)), isT = sod(d).getTime() === now.getTime();
-        if (!fut) { sum += sc.pct; cnt++; if (sc.pct >= min) hit++; if (sc.pct > best) { best = sc.pct; bestL = L[i]; } }
-        return '<div class="bn-wk-col' + (isT ? ' today' : '') + (fut ? ' fut' : '') + (!fut && sc.pct < min ? ' low' : '') + '" style="--k:' + i + '">' +
-            '<div class="bn-wk-bar" title="' + DAYS[d.getDay()] + (fut ? '' : ' ' + sc.pct + '%') + '"><i data-sy="' + Math.max(.04, sc.pct / 100).toFixed(3) + '"></i></div><span>' + L[i] + '</span><em>' + (fut ? '' : sc.pct) + '</em></div>';
+        if (!fut) { sum += sc.pct; cnt++; if (sc.pct >= c.min) hit++; if (sc.pct > best) { best = sc.pct; bestL = L[i]; } }
+        return '<div class="bn-wk-col' + (isT ? ' today' : '') + (fut ? ' fut' : '') + (!fut && sc.pct < c.min ? ' low' : '') + '" style="--k:' + i + '">' +
+            '<div class="bn-wk-bar" title="' + DAYS[d.getDay()] + (fut ? '' : ' ' + sc.pct + '%') + '"><i data-sy="' + Math.max(.05, sc.pct / 100).toFixed(3) + '"></i></div><span>' + L[i] + '</span><em>' + (fut ? '' : sc.pct) + '</em></div>';
     }).join('');
     var avg = cnt ? Math.round(sum / cnt) : 0;
     return '<div class="bn-wk">' + cols + '</div>' +
-        '<div class="bn-wk-sum"><div><b data-count="' + avg + '" data-suf="%">' + avg + '%</b><small>Week average</small></div>' +
-        '<div><b>' + hit + '<span style="font-size:13px;color:var(--bn-dim)"> / ' + cnt + '</span></b><small>Days on target</small></div>' +
+        '<div class="bn-wk-sum"><div><b data-count="' + avg + '" data-suf="%">' + avg + '%</b><small>Average</small></div>' +
+        '<div><b>' + hit + '<span style="font-size:13px;color:var(--bn-dim)"> / ' + cnt + '</span></b><small>On target</small></div>' +
         '<div><b>' + (best < 0 ? '-' : bestL) + '</b><small>Best day</small></div></div>';
 }
 
+var FLAME = '<svg class="bn-fl%OUT%" viewBox="0 0 48 64" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="f1" d="M24 2C26 14 41 20 41 39a17 17 0 0 1-34 0C7 28 14 24 16 15c4 6 6 8 8 8C22 15 22 8 24 2z"/><path class="f2" d="M24 29c1 6 9 8 9 16a9 9 0 0 1-18 0c0-5 4-6 5-10 2 2 3 3 4 3z"/></svg>';
 function streakRow(n, title, sub, flame) {
     var nm = nextMark(n), pm = prevMark(n), r = nm > pm ? (n - pm) / (nm - pm) : 0;
-    return '<div class="bn-st"><div class="bn-st-n' + (flame && n > 0 ? ' flame' : '') + '"><span data-count="' + n + '">' + n + '</span></div>' +
+    return '<div class="bn-st"><div class="bn-st-n' + (flame ? '' : ' plain') + '">' + (flame ? FLAME.replace('%OUT%', n > 0 ? '' : ' out') : '') + '<span data-count="' + n + '">' + n + '</span></div>' +
         '<div class="bn-st-b"><strong>' + esc(title) + '</strong><div class="bn-bar thin"><i data-sx="' + clamp(r, 0, 1).toFixed(3) + '"></i></div><small>' + esc(sub) + ' · next mark at ' + nm + '</small></div></div>';
 }
-function streaksHTML() {
-    var st = safe(function () { return calcStreaks(); }, { current: 0, best: 0 });
-    var sc = safe(function () { return scrollCleanStreak(); }, 0);
-    return streakRow(st.current, 'Habit streak', 'days at ' + safe(function () { return STREAK_MIN_PCT; }, 70) + '%+', true) +
-        streakRow(sc, 'Zero scrolling', 'clean days', false) +
-        '<div class="bn-sub">Best streak so far: <b style="color:#fff">' + st.best + ' ' + (st.best === 1 ? 'day' : 'days') + '</b></div>';
-}
-
-function quoteHTML() {
-    var t = $('home-quote-text'), a = $('home-quote-author');
-    var tx = t ? t.textContent.trim() : '', au = a ? a.textContent.trim() : '';
-    if (!tx) return '<div class="bn-q-text" style="opacity:.6">Loading a quote…</div>';
-    return '<div class="bn-q-text">' + esc(tx) + '</div>' + (au ? '<div class="bn-q-by">' + esc(au) + '</div>' : '');
+function streaksHTML(c) {
+    return streakRow(c.streak.current, 'Habit streak', 'days at ' + c.min + '%+', true) +
+        streakRow(c.scroll, 'Zero scrolling', 'clean days', false) +
+        '<div class="bn-sub">Best streak so far: <b style="color:#fff">' + c.streak.best + ' ' + (c.streak.best === 1 ? 'day' : 'days') + '</b></div>';
 }
 
 function briefHTML() {
-    var src = D.querySelector('#home-console .hud-brief');
-    var inner = src ? src.innerHTML.trim() : '';
-    if (!inner) return '<div class="bn-empty">All clear. Nothing needs your attention right now.</div>';
-    return '<div class="bn-brief-body">' + inner + '</div>';
+    var src = D.querySelector('#home-console .hud-brief'), inner = src ? src.innerHTML.trim() : '';
+    return inner ? '<div class="bn-brief-body">' + inner + '</div>' : '<div class="bn-empty">All clear. Nothing needs your attention right now.</div>';
+}
+
+function tickerHTML(c) {
+    var tag = R.getAttribute('data-theme') === 'goggins' ? 'Stay <b>hard</b>' : 'Mark <b>VII</b> online';
+    var items = [tag];
+    if (c.dayN >= 1) items.push('Day <b>' + c.dayN + '</b>');
+    items.push('<b>' + c.left + '</b> days to ' + c.ny.getFullYear());
+    items.push('Streak <b>' + c.streak.current + '</b>');
+    items.push('Today <b>' + c.score.pct + '%</b>');
+    items.push('<em>' + MOTTOS[c.today.getDate() % MOTTOS.length] + '</em>');
+    var one = items.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+    var grp = one + one;
+    return grp + grp;
 }
 
 /* ---------- capture / top 3 / one line a day (own keys, own data) ---------- */
@@ -213,8 +236,7 @@ function inboxHTML() {
         return '<div class="bn-ib' + (it.d ? ' done' : '') + '" style="--k:' + i + '"><button type="button" class="bn-ck' + (it.d ? ' on' : '') + '" data-act="ib-toggle" data-i="' + i + '" aria-label="Toggle">' + CHECK + '</button>' +
             '<span>' + esc(it.t) + '</span><button type="button" class="bn-x" data-act="ib-del" data-i="' + i + '" aria-label="Remove">×</button></div>';
     }).join('');
-    var more = list.length > SHOW_INBOX ? '<div class="bn-foot">+' + (list.length - SHOW_INBOX) + ' more captured</div>' : '';
-    return shown + more;
+    return shown + (list.length > SHOW_INBOX ? '<div class="bn-foot">+' + (list.length - SHOW_INBOX) + ' more captured</div>' : '');
 }
 function top3Key() { return 'bento_top3_' + isoOf(new Date()); }
 function top3HTML() {
@@ -237,25 +259,27 @@ function lineHistHTML() {
 }
 
 /* =====================================================
-   3. PAINTING (diffed, animated on tab entry, quiet on live updates)
+   3. EFFECTS: settle / count-up / scramble / reveal
 ===================================================== */
 function settle(root, soft) {
-    var nodes = root.querySelectorAll('[data-off],[data-sx],[data-sy],[data-ty]');
-    if (!nodes.length) return;
+    var nodes = root.querySelectorAll('[data-off],[data-sx],[data-sy],[data-ty],[data-rot]');
+    var sp = root.querySelectorAll('.bn-sparkw'), i;
     function apply(n) {
         if (n.hasAttribute('data-off')) n.style.strokeDashoffset = n.getAttribute('data-off');
         if (n.hasAttribute('data-sx')) n.style.transform = 'scaleX(' + n.getAttribute('data-sx') + ')';
         if (n.hasAttribute('data-sy')) n.style.transform = 'scaleY(' + n.getAttribute('data-sy') + ')';
         if (n.hasAttribute('data-ty')) n.style.transform = 'translateY(' + n.getAttribute('data-ty') + '%)';
+        if (n.hasAttribute('data-rot')) n.style.transform = 'rotate(' + n.getAttribute('data-rot') + 'deg)';
     }
-    var i;
+    if (!nodes.length && !sp.length) return;
     if (soft || calm()) {
         for (i = 0; i < nodes.length; i++) { nodes[i].style.transition = 'none'; apply(nodes[i]); }
+        for (i = 0; i < sp.length; i++) sp[i].classList.add('go');
         void root.offsetWidth;
         for (i = 0; i < nodes.length; i++) nodes[i].style.transition = '';
     } else {
-        requestAnimationFrame(function () { requestAnimationFrame(function () { for (var j = 0; j < nodes.length; j++) apply(nodes[j]); }); });
-        setTimeout(function () { for (var k = 0; k < nodes.length; k++) apply(nodes[k]); }, 120);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { for (var j = 0; j < nodes.length; j++) apply(nodes[j]); for (var k = 0; k < sp.length; k++) sp[k].classList.add('go'); }); });
+        setTimeout(function () { for (var j = 0; j < nodes.length; j++) apply(nodes[j]); for (var k = 0; k < sp.length; k++) sp[k].classList.add('go'); }, 140);
     }
 }
 function countUp(root, soft) {
@@ -263,14 +287,32 @@ function countUp(root, soft) {
     for (var i = 0; i < nodes.length; i++) (function (n) {
         var to = +n.getAttribute('data-count') || 0, suf = n.getAttribute('data-suf') || '';
         if (soft || calm() || !to) { n.textContent = to + suf; return; }
-        var t0 = performance.now(), dur = 950; n.textContent = '0' + suf;
+        var t0 = performance.now(), dur = 1100; n.textContent = '0' + suf;
         (function f(t) {
-            var p = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 3);
+            var p = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 4);
             n.textContent = Math.round(to * e) + suf;
             if (p < 1) requestAnimationFrame(f);
         })(t0);
         setTimeout(function () { n.textContent = to + suf; }, dur + 250);
     })(nodes[i]);
+}
+/* date "decodes" into place like a HUD readout */
+function scramble(root, soft) {
+    var nodes = root.querySelectorAll('[data-scr]');
+    for (var i = 0; i < nodes.length; i++) (function (n, idx) {
+        var txt = n.getAttribute('data-scr');
+        if (soft || calm()) { n.textContent = txt; return; }
+        var chars = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ#%&', t0 = performance.now(), dur = 700 + txt.length * 110, delay = 250 + idx * 140;
+        n.textContent = txt.replace(/./g, '·');
+        (function f(t) {
+            var p = clamp((t - t0 - delay) / dur, 0, 1), k = Math.floor(p * (txt.length + 1)), out = '';
+            if (t - t0 < delay) { requestAnimationFrame(f); return; }
+            for (var j = 0; j < txt.length; j++) out += j < k ? txt.charAt(j) : chars.charAt(Math.floor(Math.random() * chars.length));
+            n.textContent = out;
+            if (p < 1) requestAnimationFrame(f); else n.textContent = txt;
+        })(t0);
+        setTimeout(function () { n.textContent = txt; }, delay + dur + 300);
+    })(nodes[i], i);
 }
 function paint(id, html, soft, force) {
     var dyn = S.dyn[id]; if (!dyn) return;
@@ -278,62 +320,195 @@ function paint(id, html, soft, force) {
     dyn.classList.toggle('bn-still', !!soft);
     dyn.innerHTML = html; S.cache[id] = html;
     settle(dyn, soft); countUp(dyn, soft);
+    if (id === 'hero') scramble(dyn, soft);
 }
 function note(id, html) { var n = S.grid && S.grid.querySelector('#bn-' + id + ' .bn-nt'); if (n && n.innerHTML !== html) n.innerHTML = html; }
 
+/* cards rise in one after another; anything below the fold waits until you scroll to it */
+function revealCard(c) {
+    var now = Date.now(); if (now - S.revT > 260) S.revN = 0; S.revT = now;
+    var delay = Math.min(S.revN++, 6) * 80;
+    setTimeout(function () { c.classList.remove('bn-pre'); c.classList.add('bn-in'); setTimeout(function () { c.classList.add('bn-done'); }, 1300); }, delay);
+}
+function armReveal() {
+    if (!S.grid || calm() || !window.IntersectionObserver) return;
+    var now = Date.now(); if (now - S.armT < 1800) return; S.armT = now;
+    if (!S.io) S.io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { S.io.unobserve(en.target); revealCard(en.target); } }); }, { threshold: .06, rootMargin: '0px 0px -4% 0px' });
+    var cards = S.grid.querySelectorAll('.bn-card');
+    for (var i = 0; i < cards.length; i++) { cards[i].classList.remove('bn-in', 'bn-done'); cards[i].classList.add('bn-pre'); S.io.observe(cards[i]); }
+    setTimeout(function () { var cs = S.grid ? S.grid.querySelectorAll('.bn-card.bn-pre') : []; for (var j = 0; j < cs.length; j++) { var r = cs[j].getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && homeActive()) revealCard(cs[j]); } }, 1600);   // safety net
+}
+
+/* =====================================================
+   4. CANVAS: hero sparks + burst overlay
+===================================================== */
+var FX = { cv: null, c: null, p: [], run: false, last: 0, w: 0, h: 0, dpr: 1, acc: 0, pct: 0, px: 0, py: 0, pm: 0 };
+function fxOK() { return !calm() && !D.hidden && homeActive() && S.heroVis && !!FX.cv; }
+function fxResize() {
+    if (!FX.cv) return;
+    var r = FX.cv.getBoundingClientRect(); if (!r.width) return;
+    FX.dpr = Math.min(2, window.devicePixelRatio || 1); FX.w = r.width; FX.h = r.height;
+    FX.cv.width = Math.round(r.width * FX.dpr); FX.cv.height = Math.round(r.height * FX.dpr);
+    FX.c.setTransform(FX.dpr, 0, 0, FX.dpr, 0, 0);
+}
+function fxSpawn(x, y, up) {
+    if (FX.p.length > 80) return;
+    FX.p.push({ x: x, y: y, vx: rnd(-14, 14), vy: -rnd(up ? 60 : 26, up ? 150 : 84), l: rnd(1.6, 3.4), L: 3, s: rnd(.9, 2.8), ph: rnd(0, 6.28) });
+    var q = FX.p[FX.p.length - 1]; q.L = q.l;
+}
+function fxLoop(t) {
+    if (!FX.run) return;
+    if (!fxOK()) { FX.run = false; if (FX.c) FX.c.clearRect(0, 0, FX.w, FX.h); return; }
+    var dt = t - FX.last;
+    if (dt < 30) { requestAnimationFrame(fxLoop); return; }
+    FX.last = t; dt = Math.min(dt, 66) / 1000;
+    var c = FX.c, i, p;
+    c.clearRect(0, 0, FX.w, FX.h);
+    FX.acc += (11 + FX.pct * .3) * dt;
+    while (FX.acc >= 1) { FX.acc--; fxSpawn(rnd(0, FX.w), FX.h + 4, false); }
+    if (t - FX.pm < 140) { fxSpawn(FX.px + rnd(-6, 6), FX.py + rnd(-6, 6), true); fxSpawn(FX.px + rnd(-10, 10), FX.py + rnd(-4, 10), true); }
+    c.globalCompositeOperation = 'lighter';
+    for (i = FX.p.length - 1; i >= 0; i--) {
+        p = FX.p[i]; p.l -= dt;
+        if (p.l <= 0) { FX.p.splice(i, 1); continue; }
+        p.x += (p.vx + Math.sin(p.y * .035 + p.ph) * 16) * dt; p.y += p.vy * dt; p.vy *= (1 - .15 * dt);
+        var k = p.l / p.L, a = Math.min(1, k * 1.7) * (.62 + .38 * Math.sin(t * .02 + p.ph));
+        c.fillStyle = 'rgba(255,' + Math.round(110 + 110 * k) + ',' + Math.round(40 + 70 * k * k) + ',' + (a * .13).toFixed(3) + ')';
+        c.beginPath(); c.arc(p.x, p.y, p.s * 2.7, 0, 6.283); c.fill();
+        c.fillStyle = 'rgba(255,' + Math.round(180 + 60 * k) + ',' + Math.round(110 + 90 * k) + ',' + a.toFixed(3) + ')';
+        c.beginPath(); c.arc(p.x, p.y, p.s, 0, 6.283); c.fill();
+    }
+    requestAnimationFrame(fxLoop);
+}
+function fxKick() {
+    if (fxOK()) { if (!FX.run) { FX.run = true; FX.last = performance.now(); fxResize(); requestAnimationFrame(fxLoop); } }
+    else if (FX.run) FX.run = false;
+}
+function fxPointer(e) {
+    if (!FX.cv) return;
+    var r = FX.cv.getBoundingClientRect(); FX.px = e.clientX - r.left; FX.py = e.clientY - r.top; FX.pm = performance.now();
+    if (!FX.run) fxKick();
+}
+
+var B = { cv: null, c: null, p: [], run: false, last: 0, w: 0, h: 0 };
+function burstEnsure() {
+    if (B.cv) return true;
+    var cv = D.createElement('canvas'); cv.id = 'bn-burst'; cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv);
+    B.cv = cv; B.c = cv.getContext('2d'); return !!B.c;
+}
+function burst(x, y, n, o) {
+    if (calm() || !burstEnsure()) return;
+    o = o || {};
+    B.w = innerWidth; B.h = innerHeight; B.cv.width = B.w; B.cv.height = B.h;
+    var spread = o.spread == null ? 6.283 : o.spread, base = o.angle == null ? 0 : o.angle, sp = o.speed || 1, i;
+    for (i = 0; i < n; i++) {
+        var a = base + (Math.random() - .5) * spread, v = rnd(140, 460) * sp;
+        B.p.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: rnd(620, 900), l: rnd(.8, 1.5), L: 1.5, s: rnd(2, 5.2), r: rnd(0, 6.28), vr: rnd(-9, 9), col: PAL[Math.floor(Math.random() * PAL.length)], sq: Math.random() < .55 });
+        B.p[B.p.length - 1].L = B.p[B.p.length - 1].l;
+    }
+    if (!B.run) { B.run = true; B.last = performance.now(); requestAnimationFrame(burstLoop); }
+}
+function burstLoop(t) {
+    var dt = Math.min(50, t - B.last) / 1000; B.last = t;
+    var c = B.c, i, p;
+    c.clearRect(0, 0, B.w, B.h);
+    for (i = B.p.length - 1; i >= 0; i--) {
+        p = B.p[i]; p.l -= dt;
+        if (p.l <= 0) { B.p.splice(i, 1); continue; }
+        p.vy += p.g * dt; p.vx *= (1 - 1.6 * dt); p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+        c.globalAlpha = Math.min(1, p.l / p.L * 1.8); c.fillStyle = p.col;
+        if (p.sq) { c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillRect(-p.s, -p.s * .5, p.s * 2, p.s); c.restore(); }
+        else { c.beginPath(); c.arc(p.x, p.y, p.s * .7, 0, 6.283); c.fill(); }
+    }
+    c.globalAlpha = 1;
+    if (B.p.length) requestAnimationFrame(burstLoop); else { B.run = false; c.clearRect(0, 0, B.w, B.h); }
+}
+function centerOf(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+
+/* =====================================================
+   5. RENDER
+===================================================== */
 function render(soft) {
     if (!S.built) return;
     soft = !!soft;
     var today = isoOf(new Date());
-    if (S.lastDay && S.lastDay !== today) soft = false;   // a new day: redraw everything with the entry animation
+    if (S.lastDay && S.lastDay !== today) soft = false;
     S.lastDay = today;
-    var rows = safe(readRows, []);
-    paint('hero', safe(function () { return heroHTML(rows); }, ''), soft);
-    paint('habits', safe(function () { return habitsHTML(rows); }, ''), soft);
-    note('habits', habitsNote(rows));
+    if (!soft) armReveal();
+    var rows = safe(readRows, []), c = snapshot(rows);
+    S.ctx = c; FX.pct = c.score.pct;
+    paint('hero', safe(function () { return heroHTML(c); }, ''), soft);
+    paint('habits', safe(function () { return habitsHTML(c); }, ''), soft);
+    note('habits', '<b>' + c.dn + '/' + c.tot + '</b> locked');
     paint('water', safe(waterHTML, ''), soft);
-    paint('month', safe(monthHTML, ''), soft);
-    paint('week', safe(weekHTML, ''), soft);
-    paint('streaks', safe(streaksHTML, ''), soft);
+    paint('month', safe(function () { return monthHTML(c); }, ''), soft);
+    paint('week', safe(function () { return weekHTML(c); }, ''), soft);
+    paint('streaks', safe(function () { return streaksHTML(c); }, ''), soft);
     paint('brief', safe(briefHTML, ''), soft);
-    updateQuote(true);
+    var tk = safe(function () { return tickerHTML(c); }, '');
+    if (S.cache.ticker !== tk && S.tkIn) { S.tkIn.innerHTML = tk; S.cache.ticker = tk; }
+    updateQuote();
     paintInbox(soft); paintTop3(soft); paintLineHist(soft);
     tickClock();
-    celebrate(rows);
+    afterWater();
+    celebrate(rows, c);
+    fxKick();
 }
 
-/* a habit that just turned done gets the pop / burst / row sweep */
-function celebrate(rows) {
-    var now = {}, i;
+/* a habit that just turned done: pop, sweep, sparks. A perfect day: fireworks. */
+function celebrate(rows, c) {
+    var now = {}, wins = [];
     rows.forEach(function (r, k) { now[r.hid || ('r' + k)] = r.on ? 'on' : r.exc ? 'exc' : r.bad ? 'bad' : 'open'; });
     if (S.prevHab) {
-        var wins = 0;
-        for (var key in now) {
-            if (S.prevHab[key] && S.prevHab[key] !== now[key] && (now[key] === 'on' || now[key] === 'exc')) {
-                var row = S.grid.querySelector('.bn-hab[data-hid="' + key + '"]');
-                if (row && !calm()) { row.classList.add('just'); (function (r) { setTimeout(function () { r.classList.remove('just'); }, 900); })(row); }
-                wins++;
-            }
-        }
-        if (wins) buzz(14);
+        for (var key in now) if (S.prevHab[key] && S.prevHab[key] !== now[key] && (now[key] === 'on' || now[key] === 'exc')) wins.push(key);
+        wins.forEach(function (key) {
+            var row = S.grid.querySelector('.bn-hab[data-hid="' + key + '"]');
+            if (!row || calm()) return;
+            row.classList.add('just'); setTimeout(function () { row.classList.remove('just'); }, 950);
+            var ck = row.querySelector('.bn-ck'); if (ck) { var p = centerOf(ck); burst(p.x, p.y, 26, { speed: .9 }); }
+        });
+        if (wins.length) buzz(16);
     }
-    S.prevHab = now;
+    if (S.prevPerfect === false && c.perfect) {
+        var hero = $('bn-hero'), ring = S.grid.querySelector('.bn-ring');
+        if (hero) { hero.classList.add('flash'); setTimeout(function () { hero.classList.remove('flash'); }, 1300); }
+        var p2 = ring ? centerOf(ring) : { x: innerWidth / 2, y: 160 };
+        burst(p2.x, p2.y, 90, { speed: 1.25 });
+        setTimeout(function () { burst(innerWidth * .2, innerHeight * .75, 50, { angle: -1.2, spread: 1.1, speed: 1.5 }); burst(innerWidth * .8, innerHeight * .75, 50, { angle: -1.95, spread: 1.1, speed: 1.5 }); }, 260);
+        say('Perfect day. Every habit locked. Stay hard.', 'win'); buzz([30, 40, 30]);
+    }
+    S.prevHab = now; S.prevPerfect = c.perfect;
+}
+function afterWater() {
+    if (Date.now() - S.splash > 1400) return;
+    var g = S.grid.querySelector('.bn-glass'); if (!g || calm()) return;
+    g.classList.add('splash'); setTimeout(function () { g.classList.remove('splash'); }, 950);
+    var p = centerOf(g); burst(p.x, p.y - 20, 14, { angle: -1.57, spread: 1.4, speed: .75 });
+    S.splash = 0;
 }
 
-/* quote: mirrored from the old quote box, with a soft swap when it changes */
-function updateQuote(init) {
-    var dyn = S.dyn.quote; if (!dyn) return;
-    var html = quoteHTML();
-    if (html === S.cache.quote) return;
-    var first = !S.cache.quote;
-    S.cache.quote = html;
-    if (first || init === true && !S.qSwap || calm()) { dyn.innerHTML = html; return; }
-    dyn.classList.add('swap');
-    clearTimeout(S.qT);
-    S.qT = setTimeout(function () { dyn.innerHTML = S.cache.quote; dyn.classList.remove('swap'); S.qSwap = false; }, 220);
+/* quote: mirrored from the old quote box; new quotes type themselves out */
+function readQuote() {
+    var t = $('home-quote-text'), a = $('home-quote-author');
+    return { tx: t ? t.textContent.trim() : '', au: a ? a.textContent.trim() : '' };
+}
+function updateQuote() {
+    var d = S.dyn.quote; if (!d) return;
+    var q = readQuote(), key = q.tx + '|' + q.au;
+    if (key === S.cache.quote) return;
+    S.cache.quote = key; clearInterval(S.typeI);
+    if (!q.tx) { d.innerHTML = '<div class="bn-q-text" style="opacity:.6">Loading a quote…</div>'; return; }
+    var by = q.au ? '<div class="bn-q-by">' + esc(q.au) + '</div>' : '';
+    if (calm() || D.hidden || !homeActive()) { d.innerHTML = '<div class="bn-q-text">' + esc(q.tx) + '</div>' + by; return; }
+    d.innerHTML = '<div class="bn-q-text typing"></div>' + (q.au ? '<div class="bn-q-by" style="opacity:0">' + esc(q.au) + '</div>' : '');
+    var el = d.firstChild, i = 0, step = Math.max(1, Math.ceil(q.tx.length / 80));
+    S.typeI = setInterval(function () {
+        i += step; el.textContent = q.tx.slice(0, i);
+        if (i >= q.tx.length) { clearInterval(S.typeI); el.classList.remove('typing'); el.textContent = q.tx; var b = d.querySelector('.bn-q-by'); if (b) b.style.opacity = 1; }
+    }, 24);
 }
 
-function paintInbox(soft) { var h = inboxHTML(); var d = S.dyn.capture; if (!d) return; d.classList.toggle('bn-still', !!soft); if (d.innerHTML !== h) d.innerHTML = h; }
+function paintInbox(soft) { var h = inboxHTML(), d = S.dyn.capture; if (!d) return; d.classList.toggle('bn-still', !!soft); if (d.innerHTML !== h) d.innerHTML = h; }
 function paintTop3(soft) {
     var d = S.dyn.top3; if (!d) return;
     var t = top3HTML(), keep = D.activeElement && D.activeElement.id === 'bn-t3-in' ? D.activeElement.value : null;
@@ -347,30 +522,28 @@ function paintLineHist(soft) {
     var h = lineHistHTML(); if (S.cache.linehist === h) return;
     d.classList.toggle('bn-still', !!soft); d.innerHTML = h; S.cache.linehist = h;
 }
-
-/* live clock in the hero, only while Home is on screen */
 function tickClock() {
-    var t = $('bn-clock-t'), home = $('tab-home');
-    if (!t || !home || !home.classList.contains('active') || D.hidden) return;
+    var t = $('bn-clock-t');
+    fxKick();
+    if (!t || !homeActive() || D.hidden) return;
     var now = new Date();
     t.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
     if (S.lastDay && S.lastDay !== isoOf(now)) render(false);
 }
 
 /* =====================================================
-   4. BUILD
+   6. BUILD
 ===================================================== */
 function card(id, cls, ico, label, extra, body) {
-    return '<section class="bn-card bn-' + cls + '" id="bn-' + id + '" style="--i:' + (card.n++) + '"><div class="bn-hd"><span class="bn-ico" aria-hidden="true">' + ico + '</span><span class="bn-lb">' + label + '</span><span class="bn-nt">' + (extra || '') + '</span></div>' + body + '</section>';
-}
-function embers() {
-    var s = '<div class="bn-embers" aria-hidden="true">', i;
-    for (i = 0; i < 18; i++) {
-        s += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (2 + Math.random() * 4).toFixed(1) + 'px;--d:' + (5 + Math.random() * 6).toFixed(1) + 's;--w:-' + (Math.random() * 9).toFixed(1) + 's;--dx:' + ((Math.random() - .5) * 90).toFixed(0) + 'px"></i>';
-    }
-    return s + '</div>';
+    return '<section class="bn-card bn-' + cls + '" id="bn-' + id + '" style="--i:' + (card.n++) + '"><i class="bn-bd" aria-hidden="true"></i><div class="bn-hd"><span class="bn-ico" aria-hidden="true">' + ico + '</span><span class="bn-lb">' + label + '</span><span class="bn-nt">' + (extra || '') + '</span></div>' + body + '</section>';
 }
 function chipsHTML() { return CHIPS.map(function (c) { return '<button type="button" class="bn-chip" data-act="chip" data-t="' + esc(c) + '">' + esc(c) + '</button>'; }).join(''); }
+var DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
+    '<linearGradient id="bnRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset=".55" stop-color="#ff7a3d"/><stop offset="1" stop-color="#e32b25"/></linearGradient>' +
+    '<linearGradient id="bnSparkLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e32b25"/><stop offset=".6" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>' +
+    '<linearGradient id="bnSparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".42"/><stop offset="1" stop-color="#e32b25" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="bnFlameA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e32b25"/><stop offset=".55" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ffb066"/></linearGradient>' +
+    '<linearGradient id="bnFlameB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#fff0b8"/></linearGradient></defs></svg>';
 
 function build() {
     var home = $('tab-home');
@@ -379,8 +552,8 @@ function build() {
     grid.id = 'bento'; grid.setAttribute('role', 'region'); grid.setAttribute('aria-label', 'Today dashboard');
     card.n = 0;
     var hasMic = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-    grid.innerHTML =
-        card('hero', 'hero', '✦', 'Today', '', embers() + '<div class="bn-dyn"></div>') +
+    grid.innerHTML = DEFS + '<div class="bn-ticker" aria-hidden="true"><div class="bn-tk-in" id="bn-tk"></div></div>' +
+        card('hero', 'hero', '✦', 'Today', '', '<canvas class="bn-fx" aria-hidden="true"></canvas><div class="bn-heat" aria-hidden="true"></div><div class="bn-dyn"></div>') +
         card('capture', 'capture', '🧠', 'Clear your head', 'one thought per line',
             '<div class="bn-cap-box"><textarea id="bn-cap" rows="3" maxlength="600" placeholder="tomorrow: plan the gym split&#10;send the report before 5&#10;order vitamins" aria-label="Capture your thoughts, one per line"></textarea></div>' +
             '<div class="bn-cap-row">' + (hasMic ? '<button type="button" class="bn-btn ghost bn-mic" data-act="mic" aria-label="Dictate">🎤</button>' : '') +
@@ -399,16 +572,21 @@ function build() {
 
     var anchor = $('home-exc');
     if (anchor && anchor.parentNode === home) home.insertBefore(grid, anchor.nextSibling); else home.insertBefore(grid, home.firstChild);
-    S.grid = grid; S.dyn = {};
+    S.grid = grid; S.dyn = {}; S.tkIn = $('bn-tk');
     ['hero', 'habits', 'water', 'month', 'week', 'streaks', 'quote', 'top3', 'brief'].forEach(function (id) { S.dyn[id] = grid.querySelector('#bn-' + id + ' > .bn-dyn'); });
     S.dyn.capture = grid.querySelector('[data-slot="capture"]');
     S.dyn.linehist = grid.querySelector('[data-slot="linehist"]');
 
-    /* the existing quote player moves in here; its ids and handlers come with it */
     var qp = home.querySelector('.qp-wrap'), slot = $('bn-qp-slot');
     if (qp && slot) slot.appendChild(qp);
-
     var ta = $('bn-line-in'); if (ta) ta.value = lsGetRaw('bento_line_' + isoOf(new Date()));
+
+    FX.cv = grid.querySelector('.bn-fx'); FX.c = FX.cv ? FX.cv.getContext('2d') : null; FX.p = [];
+    if (!FX.c) FX.cv = null;
+    var hero = $('bn-hero');
+    if (hero && window.IntersectionObserver) new IntersectionObserver(function (es) { S.heroVis = es[0].isIntersecting; fxKick(); }, { threshold: 0 }).observe(hero);
+    if (hero && window.ResizeObserver) new ResizeObserver(function () { fxResize(); }).observe(hero);
+
     bind(grid);
     S.built = true;
     R.classList.add('bento-on');
@@ -416,14 +594,14 @@ function build() {
 }
 
 /* =====================================================
-   5. EVENTS
+   7. EVENTS
 ===================================================== */
 function ripple(b, e) {
     if (!b.classList.contains('bn-btn') || calm()) return;
     var r = b.getBoundingClientRect(), x = e && e.clientX ? e.clientX - r.left : r.width / 2, y = e && e.clientY ? e.clientY - r.top : r.height / 2;
     b.style.setProperty('--bx', (x / r.width * 100).toFixed(0) + '%'); b.style.setProperty('--by', (y / r.height * 100).toFixed(0) + '%');
     b.classList.remove('rip'); void b.offsetWidth; b.classList.add('rip');
-    setTimeout(function () { b.classList.remove('rip'); }, 600);
+    setTimeout(function () { b.classList.remove('rip'); }, 650);
 }
 function addLines(text) {
     var lines = String(text).split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -461,24 +639,27 @@ function onClick(e) {
     if (!b || !S.grid.contains(b)) return;
     var a = b.getAttribute('data-act'), i = +b.getAttribute('data-i');
     ripple(b, e);
-    if (a === 'habit') { var hid = b.getAttribute('data-hid'); if (typeof todayAct === 'function') todayAct(hid); }
-    else if (a === 'water') { if (typeof decWaterAdd === 'function') decWaterAdd(+b.getAttribute('data-ml')); }
-    else if (a === 'q-new') { if (typeof generateHomeQuote === 'function') { S.qSwap = true; generateHomeQuote(); } }
+    if (a === 'habit') { if (typeof todayAct === 'function') todayAct(b.getAttribute('data-hid')); }
+    else if (a === 'water') { if (typeof decWaterAdd === 'function') { var ml = +b.getAttribute('data-ml'); if (ml > 0) S.splash = Date.now(); decWaterAdd(ml); } }
+    else if (a === 'q-new') { if (typeof generateHomeQuote === 'function') generateHomeQuote(); }
     else if (a === 'q-day') { if (typeof qotdOpen === 'function') qotdOpen(true); }
     else if (a === 'start-date') { if (typeof editStartDate === 'function') editStartDate(); }
     else if (a === 'chip') { var ta = $('bn-cap'); if (ta) { ta.value += (ta.value && !/\n$/.test(ta.value) ? '\n' : '') + b.getAttribute('data-t'); ta.focus(); } }
     else if (a === 'mic') toggleMic(b);
     else if (a === 'sort') {
         var cap = $('bn-cap'), n = cap ? addLines(cap.value) : 0;
-        if (n) { cap.value = ''; say('Captured ' + n + (n > 1 ? ' thoughts.' : ' thought.'), 'info'); buzz(10); paintInbox(false); }
+        if (n) { cap.value = ''; say('Captured ' + n + (n > 1 ? ' thoughts.' : ' thought.'), 'info'); buzz(10); paintInbox(false); var p = centerOf(b); burst(p.x, p.y, 14, { speed: .7 }); }
         else if (cap) cap.focus();
     }
-    else if (a === 'ib-toggle') { var L = lsGet(INBOX_KEY, []); if (L[i]) { L[i].d = !L[i].d; lsSet(INBOX_KEY, L); paintInbox(true); } }
+    else if (a === 'ib-toggle') { var L = lsGet(INBOX_KEY, []); if (L[i]) { L[i].d = !L[i].d; lsSet(INBOX_KEY, L); paintInbox(true); if (L[i].d) { var q = centerOf(b); burst(q.x, q.y, 14, { speed: .6 }); } } }
     else if (a === 'ib-del') { var L2 = lsGet(INBOX_KEY, []); L2.splice(i, 1); lsSet(INBOX_KEY, L2); paintInbox(true); }
     else if (a === 't3-add') t3Add();
     else if (a === 't3-toggle') {
         var T = lsGet(top3Key(), []);
-        if (T[i]) { T[i].d = !T[i].d; lsSet(top3Key(), T); paintTop3(true); if (T[i].d) { buzz(12); if (T.length === 3 && T.every(function (x) { return x.d; })) say('Top 3 done. Take their soul.', 'win'); } }
+        if (T[i]) {
+            T[i].d = !T[i].d; lsSet(top3Key(), T); paintTop3(true);
+            if (T[i].d) { buzz(12); var q2 = centerOf(b); burst(q2.x, q2.y, 18, { speed: .8 }); if (T.length === 3 && T.every(function (x) { return x.d; })) { say('Top 3 done. Take their soul.', 'win'); burst(innerWidth / 2, innerHeight * .4, 70, { speed: 1.2 }); } }
+        }
     }
     else if (a === 't3-del') { var T2 = lsGet(top3Key(), []); T2.splice(i, 1); lsSet(top3Key(), T2); paintTop3(true); }
 }
@@ -488,41 +669,47 @@ function onKey(e) {
 }
 function onInput(e) {
     if (!e.target || e.target.id !== 'bn-line-in') return;
-    var v = e.target.value;
-    clearTimeout(S.lineT);
+    var v = e.target.value; clearTimeout(S.lineT);
     S.lineT = setTimeout(function () {
         lsSetRaw('bento_line_' + isoOf(new Date()), v.trim());
         var s = $('bn-saved'); if (s) { s.classList.add('show'); setTimeout(function () { s.classList.remove('show'); }, 1400); }
     }, 450);
 }
-/* spotlight follows the pointer; desktop cards also tilt a few degrees */
 function onMove(e) {
-    if (e.pointerType === 'touch' || S.raf) return;
     var c = e.target.closest ? e.target.closest('.bn-card') : null; if (!c) return;
-    var cx = e.clientX, cy = e.clientY;
+    if (c.id === 'bn-hero') fxPointer(e);
+    if (e.pointerType === 'touch' || S.raf) return;
+    var cx = e.clientX, cy = e.clientY, tg = e.target;
     S.raf = requestAnimationFrame(function () {
         S.raf = 0;
         var r = c.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
         c.style.setProperty('--mx', x.toFixed(0) + 'px'); c.style.setProperty('--my', y.toFixed(0) + 'px');
-        if (!calm() && r.height < 420) {
-            c.style.setProperty('--ry', ((x / r.width - .5) * 4.5).toFixed(2) + 'deg');
-            c.style.setProperty('--rx', ((.5 - y / r.height) * 4.5).toFixed(2) + 'deg');
+        if (!calm() && r.height < 440) {
+            c.style.setProperty('--ry', ((x / r.width - .5) * 5).toFixed(2) + 'deg');
+            c.style.setProperty('--rx', ((.5 - y / r.height) * 5).toFixed(2) + 'deg');
         }
+        var btn = tg.closest ? tg.closest('.bn-btn') : null;      // magnetic buttons
+        if (btn && !calm()) { var br = btn.getBoundingClientRect(); btn.style.setProperty('--tx', ((cx - br.left - br.width / 2) * .16).toFixed(1) + 'px'); btn.style.setProperty('--ty2', ((cy - br.top - br.height / 2) * .22).toFixed(1) + 'px'); }
     });
 }
-function onLeave(e) { var c = e.currentTarget; c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--mx', '50%'); c.style.setProperty('--my', '-40%'); }
+function onOut(e) {
+    var b = e.target.closest ? e.target.closest('.bn-btn') : null;
+    if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty2', '0px'); }
+}
+function onLeave(e) { var c = e.currentTarget; c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--mx', '50%'); c.style.setProperty('--my', '-40%'); if (c.id === 'bn-hero') FX.pm = 0; }
 
 function bind(grid) {
     grid.addEventListener('click', onClick);
     grid.addEventListener('keydown', onKey);
     grid.addEventListener('input', onInput);
     grid.addEventListener('pointermove', onMove, { passive: true });
+    grid.addEventListener('pointerout', onOut);
     var cards = grid.querySelectorAll('.bn-card');
     for (var i = 0; i < cards.length; i++) cards[i].addEventListener('pointerleave', onLeave);
 }
 
 /* =====================================================
-   6. HOOKS INTO THE EXISTING APP
+   8. HOOKS INTO THE EXISTING APP
 ===================================================== */
 function hook() {
     var orig = window.renderHomePage;
@@ -534,7 +721,6 @@ function hook() {
         };
         w.__bn = 1; window.renderHomePage = w;
     }
-    /* fallback: if the wrap is ever bypassed, a change to the old console still refreshes the cards */
     var con = $('home-console');
     if (con && window.MutationObserver && !S.obs) {
         S.obs = new MutationObserver(function () {
@@ -543,26 +729,18 @@ function hook() {
         });
         S.obs.observe(con, { childList: true });
     }
-    /* quote: the old code swaps the text itself, we just mirror it */
     var hq = $('hero-quote');
     if (hq && window.MutationObserver && !S.obsQ) {
-        S.obsQ = new MutationObserver(function () { clearTimeout(S.qObsT); S.qObsT = setTimeout(function () { updateQuote(false); }, 40); });
+        S.obsQ = new MutationObserver(function () { clearTimeout(S.qObsT); S.qObsT = setTimeout(updateQuote, 60); });
         S.obsQ.observe(hq, { childList: true, subtree: true, characterData: true });
     }
 }
-
 function rebuild() {
     var g = $('bento');
-    if (g) {
-        var qp = g.querySelector('.qp-wrap'), home = $('tab-home');
-        if (qp && home) home.appendChild(qp);
-        g.parentNode.removeChild(g);
-    }
-    R.classList.remove('bento-on');
-    S.built = false; S.cache = {}; S.prevHab = null; S.qCache = '';
+    if (g) { var qp = g.querySelector('.qp-wrap'), home = $('tab-home'); if (qp && home) home.appendChild(qp); g.parentNode.removeChild(g); }
+    R.classList.remove('bento-on'); S.built = false; S.cache = {}; S.prevHab = null; S.prevPerfect = null; S.armT = 0;
     init();
 }
-
 function init() {
     try {
         if (!build()) return;
@@ -573,13 +751,12 @@ function init() {
             R.classList.toggle('bn-paused', D.hidden);
             if (!D.hidden) { tickClock(); if (S.lastDay && S.lastDay !== isoOf(new Date())) render(false); }
         });
+        window.addEventListener('resize', function () { clearTimeout(S.rsT); S.rsT = setTimeout(fxResize, 200); });
     } catch (e) {
-        /* anything goes wrong: show the old homepage again */
         console.warn('bento init failed, old Home restored', e);
         R.classList.remove('bento-on');
     }
 }
-
-window.bento = { version: 1, render: function () { render(false); }, rebuild: rebuild };
+window.bento = { version: 2, render: function () { render(false); }, rebuild: rebuild };
 if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();
