@@ -476,6 +476,11 @@ function build() {
     sub.parentNode.insertBefore(set, sub.nextSibling);
     set.appendChild(root.querySelector('.jv-ai')); set.appendChild($('jv-log')); set.appendChild(root.querySelector('.jv-hint'));
     buildPrefs(set);
+    const host = $('jv-settings-host');               // v23: all options live on the app's Settings page
+    if (host) {
+      set.hidden = false; host.appendChild(set);
+      set.addEventListener('click', e => { const b = e.target.closest('.jv-chips button'); if (b) run(norm(b.dataset.c), b.textContent); });
+    }
   })();
   glowEl = $('jv-glow'); prefApplyAll();
   document.addEventListener('pointerdown', e => rippleAt(e.clientX, e.clientY), { passive: true, capture: true });
@@ -625,6 +630,11 @@ function hudNow() {                      // live telemetry strip — read-only, 
 }
 function toggleSettings(force) {          // v12: the gear button
   if (!el.settings) return;
+  const host = $('jv-settings-host');
+  if (host && host.contains(el.settings)) {          // never hidden there; "open settings" jumps to the page
+    if (force !== false && typeof window.switchTab === 'function') { window.switchTab('settings'); el.settings.scrollIntoView({ block: 'start' }); setAi(); }
+    return;
+  }
   const open = force === undefined ? el.settings.hidden : !!force;
   el.settings.hidden = !open; el.gear.classList.toggle('on', open); el.gear.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (open) { openPanel(); armIdle(90000); setAi(); }

@@ -563,11 +563,16 @@ var JV_STATES = { off: 'Standby', wake: 'Say "Jarvis"', listen: 'Listening', thi
 var MIC_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
 var GRID_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c2.5-7 13.5-7 16 0"/><circle cx="6" cy="17" r="1.4"/><circle cx="12" cy="11.5" r="1.4"/><circle cx="18" cy="17" r="1.4"/></svg>';
 function jarvisBody() {
-    var bars = '', i; for (i = 0; i < 11; i++) bars += '<i></i>';
-    return '<div class="bn-jv"><button type="button" class="bn-orb" data-act="jv-talk" aria-label="Talk to Jarvis"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="oc"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 18.6 17H5.4z"/></svg></button>' +
-        '<div style="min-width:0"><div class="bn-jv-state" id="bn-jv-state">Standby</div><div class="bn-jv-reply" id="bn-jv-reply">At your service, sir. Ask me anything, or open the sections.</div><div class="bn-jv-heard" id="bn-jv-heard"></div><div class="bn-wave" aria-hidden="true">' + bars + '</div></div>' +
-        '<div class="bn-jv-act"><button type="button" class="bn-btn" data-act="jv-talk">' + MIC_SVG + 'Talk</button><button type="button" class="bn-btn ghost" data-act="ring">' + GRID_SVG + 'Sections</button></div></div>' +
-        '<div class="bn-jv-chips">' + JV_CMDS.map(function (c) { return '<button type="button" class="bn-chip" data-act="jv-cmd" data-t="' + esc(c[1]) + '">' + esc(c[0]) + '</button>'; }).join('') + '</div>';
+    var bars = '', eq = '', i;
+    for (i = 0; i < 15; i++) bars += '<i></i>';
+    for (i = 0; i < 7; i++) eq += '<rect class="eq" x="' + (43 + i * 5.2) + '" y="50" width="3" height="20" rx="1.5" style="animation-delay:-' + ((i * 37 % 11) / 10) + 's"/>';
+    var orb = '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+        '<circle class="r1" cx="60" cy="60" r="57" stroke-width="4" stroke-dasharray="1 4.97"/>' +
+        '<circle class="r2" cx="60" cy="60" r="50" stroke-width="2" stroke-dasharray="70 22 6 6 6 47"/>' +
+        '<circle class="r3" cx="60" cy="60" r="44" stroke-width="6" stroke-dasharray="17 6"/>' +
+        '<path class="hx" d="M60 24 91 42v36L60 96 29 78V42Z"/><path class="hx in" d="M60 31 85 45.5v29L60 89 35 74.5v-29Z"/>' + eq + '</svg>';
+    return '<div class="bn-jv"><button type="button" class="jo" data-act="jv-talk" aria-label="Talk to Jarvis">' + orb + '</button>' +
+        '<div style="min-width:0;flex:1"><div class="bn-jv-state" id="bn-jv-state">Standby</div><div class="bn-jv-reply" id="bn-jv-reply">Tap the core and speak.</div><div class="bn-jv-heard" id="bn-jv-heard"></div><div class="bn-wave" aria-hidden="true">' + bars + '</div></div></div>';
 }
 function jvSync() {
     var root = $('jv-root'), card = $('bn-jarvis'); if (!card) return;

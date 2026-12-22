@@ -1,13 +1,4 @@
-/* ring.js v1 — the "sections ring": a full-screen arc of big cards (Jarvis, Home, Daily Grid, Timetable, Exceptions,
-   Gym, More) with a round close button in the middle, laid out along the X axis like the reference picture.
-   How it opens (two ways, as requested):
-     1. the three-lines button opens the normal side drawer (unchanged, see drawer.css);
-     2. Jarvis opens this ring: say or type "show sections", "open the menu", "navigate"... or press the
-        Sections button on the Jarvis card on the homepage. Code hook: window.openSectionsRing().
-   The ring only navigates with the existing switchTab(); it never changes any data. It is built the first time it is
-   opened, uses transforms and opacity only (no blur, no filters), and respects Lite mode and reduced motion.
-   Keys: Left/Right move, Enter picks, Esc or the X closes, PageUp/PageDown or swipe flips pages, 1-7 pick a slot.
-   Console: sectionsRing.open()  sectionsRing.close()  sectionsRing.sections */
+/* ring.js v2: the sections wheel. Three-lines button or Jarvis opens it. Drag, scroll or arrow keys turn it. */
 (function () {
 'use strict';
 var D = document, R = D.documentElement;
@@ -33,10 +24,6 @@ var SECTIONS = [
     { id: 'settings',     name: 'Settings',        sub: 'Preferences and sync',         c: 'b' }
 ];
 var JARVIS = { id: '@jarvis', name: 'Jarvis', sub: 'Ask anything', c: 'j' };
-var MORE = { id: '@more', name: 'More', sub: 'Access more sections', c: 'm' };
-var BACK = { id: '@back', name: 'Back', sub: 'Previous sections', c: 'm' };
-var MAIN = { id: '@main', name: 'Main', sub: 'Back to the first page', c: 'm' };
-
 /* ---------- icons: one tidy outline set, drawn on a 24px grid ---------- */
 var IC = {
     '@jarvis': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/>',
@@ -64,236 +51,155 @@ var IC = {
 };
 function icon(id, sz) { return '<svg class="sx-ic" viewBox="0 0 24 24" width="' + (sz || 24) + '" height="' + (sz || 24) + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[id] || IC.home) + '</svg>'; }
 
-/* ---------- state ---------- */
-var S = { built: false, open: false, page: 0, pages: [], per: 7, el: null, stage: null, rail: null, cards: [], hub: null, busy: false, lastFocus: null, drag: null, wheelAt: 0, closeT: 0 };
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+/* ---------- the wheel: one endless loop, Jarvis starts in the centre ---------- */
+var ITEMS = [JARVIS].concat(SECTIONS), N = ITEMS.length;
+var S = { el: null, cards: [], open: false, pos: 0, target: 0, raf: 0, g: null, drag: null, moved: false, timer: 0, closeT: 0 };
 function $(id) { return D.getElementById(id); }
-function calm() {
-    try { if (typeof fxCalm === 'function' && fxCalm()) return true; } catch (e) { }
-    return R.classList.contains('fx-lite') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-}
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function calm() { return R.classList.contains('fx-lite') || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function mod(v) { return ((v % N) + N) % N; }
+function off(i) { var o = mod(i - S.pos); return o > N / 2 ? o - N : o; }
 function curTab() { var b = D.querySelector('#drawer .nav-btn.active'); return b ? b.getAttribute('data-tab') : 'home'; }
-function badgeOf(s) {
-    if (!s.badge) return '';
-    var b = $(s.badge); if (!b || b.hidden || b.style.display === 'none') return '';
-    var t = (b.textContent || '').trim(); return t && t !== '0' ? t : '';
-}
+function badgeOf(s) { var b = s.badge && $(s.badge); if (!b || b.hidden || b.style.display === 'none') return ''; var t = b.textContent.trim(); return t !== '0' ? t : ''; }
 
-/* ---------- how many slots fit, and which sections sit on which page ---------- */
-function perPage() { var w = innerWidth; return w >= 1000 ? 7 : w >= 600 ? 7 : 5; }
-function buildPages() {
-    S.per = perPage();
-    var k = S.per - 2, list = SECTIONS.slice(), pages = [], i = 0, n = Math.ceil(list.length / k);
-    for (var p = 0; p < n; p++) {
-        var chunk = list.slice(p * k, p * k + k), page = [];
-        page.push(p === 0 ? JARVIS : BACK);
-        chunk.forEach(function (s) { page.push(s); });
-        page.push(p === n - 1 ? (n > 1 ? MAIN : MORE) : MORE);
-        pages.push(page);
-    }
-    S.pages = pages;
-}
-
-/* ---------- geometry: cards sit on a circle whose top is the middle card ---------- */
-function layout() {
-    var st = S.stage; if (!st) return;
-    var W = st.clientWidth || innerWidth, H = st.clientHeight || 360, n = S.cards.length;
-    var narrow = W < 640;
-    var cw, ch, Rr, span;
-    if (narrow) {                                           // phone: slim tall cards, gentle fan, nothing clipped
-        cw = Math.floor((W - 44 - 4 * (n - 1)) / n); ch = Math.round(cw * 1.6); Rr = W * 1.25; span = cw + 4;
-    } else {                                                // tablet / desktop: big cards like the reference
-        cw = Math.max(146, Math.min(196, W / 7.9)); ch = cw * 1.06; Rr = Math.max(560, W * .58);
-        span = Math.min(cw * 1.13, (W - cw - 24) / Math.max(1, n - 1));
-    }
-    var da = span / Rr, mid = (n - 1) / 2;
-    var apexY = 8;
-    var maxSag = Rr * (1 - Math.cos(da * mid));
-    var railApex = apexY + ch + (narrow ? 12 : 16);                  // top of the rail = just under the middle card
-    var hubGap = narrow ? 52 : 70;
-    var needH = apexY + ch + Math.max(maxSag + 18, hubGap + (narrow ? 52 : 66));
-    st.style.setProperty('--cw', cw.toFixed(0) + 'px'); st.style.setProperty('--ch', ch.toFixed(0) + 'px');
-    st.style.height = Math.max(needH, narrow ? 300 : 380).toFixed(0) + 'px';
-    var sh = st.clientHeight || needH;
-    var hubX = W / 2, hubY = railApex + hubGap;
-    S.cards.forEach(function (c, i) {
-        var a = (i - mid) * da, x = W / 2 + Math.sin(a) * Rr, y = apexY + ch / 2 + Rr * (1 - Math.cos(a));
-        c.el.style.setProperty('--tx', (x - cw / 2).toFixed(1) + 'px');
-        c.el.style.setProperty('--ty', (y - ch / 2).toFixed(1) + 'px');
-        c.el.style.setProperty('--a', (a * 180 / Math.PI).toFixed(2) + 'deg');
-        c.el.style.setProperty('--hx', (hubX - cw / 2).toFixed(1) + 'px');
-        c.el.style.setProperty('--hy', (hubY - ch / 2).toFixed(1) + 'px');
-        c.el.style.setProperty('--d', (Math.abs(i - mid) * 55 + 70) + 'ms');
-        c.el.style.setProperty('--z', String(100 - Math.round(Math.abs(i - mid) * 10)));
-    });
-    // the curved rail under the cards: an SVG arc through the bottom of every card
-    var cy = apexY + ch / 2 + Rr, rr = cy - railApex;                 // circle centre sits Rr below the middle card; the rail is a smaller concentric arc under the cards
-    var cx = W / 2, endA = Math.min(da * mid + .14, 1.2);
-    var ex = Math.sin(endA) * rr, ey = cy - Math.cos(endA) * rr;
-    var d = 'M' + (cx - ex).toFixed(1) + ',' + ey.toFixed(1) + ' A' + rr.toFixed(1) + ',' + rr.toFixed(1) + ' 0 0 1 ' + (cx + ex).toFixed(1) + ',' + ey.toFixed(1);
-    if (S.rail) {
-        S.rail.setAttribute('viewBox', '0 0 ' + W + ' ' + sh);
-        var paths = S.rail.querySelectorAll('path[data-arc]');
-        for (var i = 0; i < paths.length; i++) paths[i].setAttribute('d', d);
-        var hub = S.rail.querySelector('[data-hubglow]'); if (hub) { hub.setAttribute('cx', hubX); hub.setAttribute('cy', hubY); }
-    }
-    if (S.hub) { S.hub.style.left = hubX + 'px'; S.hub.style.top = hubY + 'px'; }
-}
-
-/* ---------- build / render ---------- */
 function build() {
-    if (S.built) return;
-    var root = D.createElement('div');
-    root.id = 'sx-ring'; root.hidden = true; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Sections');
-    root.innerHTML =
-        '<div class="sx-bg" data-sx="bg"></div><div class="sx-glow" aria-hidden="true"></div><div class="sx-scan" aria-hidden="true"></div>' +
-        '<div class="sx-top"><span class="sx-kicker" id="sx-kicker">SECTIONS</span><span class="sx-title" id="sx-title">Where to, sir?</span></div>' +
-        '<div class="sx-stage" id="sx-stage">' +
-            '<svg class="sx-rail" id="sx-rail" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>' +
-                '<linearGradient id="sxRailG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="s0" stop-opacity="0"/><stop offset=".2" class="s1"/><stop offset=".5" class="s2"/><stop offset=".8" class="s1"/><stop offset="1" class="s0" stop-opacity="0"/></linearGradient></defs>' +
-                '<path data-arc class="sx-arc-glow" fill="none" stroke="url(#sxRailG)" stroke-width="10" stroke-linecap="round" opacity=".28"/>' +
-                '<path data-arc class="sx-arc" fill="none" stroke="url(#sxRailG)" stroke-width="2.2" stroke-linecap="round" pathLength="1"/>' +
-                '<path data-arc class="sx-arc-ticks" fill="none" stroke-width="9" stroke-dasharray="1 11"/></svg>' +
-            '<div class="sx-cards" id="sx-cards"></div>' +
-            '<button type="button" class="sx-hub" id="sx-hub" aria-label="Close sections"><i class="sx-hub-r1"></i><i class="sx-hub-r2"></i><span class="sx-hub-x">' + icon('close', 30) + '</span></button>' +
-        '</div>' +
-        '<div class="sx-foot"><button type="button" class="sx-arrow" id="sx-prev" aria-label="Previous sections">' + icon('@back', 18) + '</button><div class="sx-dots" id="sx-dots" aria-hidden="true"></div><button type="button" class="sx-arrow" id="sx-next" aria-label="Next sections" style="transform:scaleX(-1)">' + icon('@back', 18) + '</button></div>';
-    D.body.appendChild(root);
-    S.el = root; S.stage = $('sx-stage'); S.rail = $('sx-rail'); S.hub = $('sx-hub');
-    S.built = true;
-
-    /* events */
-    root.addEventListener('click', onClick);
-    root.addEventListener('keydown', onKey);
-    root.addEventListener('pointerdown', dragStart);
-    root.addEventListener('pointermove', onMove, { passive: true });
-    root.addEventListener('pointerup', dragEnd);
-    root.addEventListener('pointercancel', function () { S.drag = null; });
-    root.addEventListener('wheel', onWheel, { passive: true });
-    var rs = 0; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(function () { if (S.open) { var old = S.per; buildPages(); if (old !== S.per) { S.page = Math.min(S.page, S.pages.length - 1); render(false); } else layout(); } }, 120); });
+    if (S.el) return;
+    var el = S.el = D.createElement('div');
+    el.id = 'sx-ring'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Sections');
+    el.innerHTML = '<div class="sx-floor" aria-hidden="true"><i></i><i></i></div><div class="sx-cards"></div>' +
+        '<button type="button" class="sx-btn sx-prev" aria-label="Turn left">' + icon('@back', 20) + '</button>' +
+        '<button type="button" class="sx-btn sx-hub" aria-label="Close sections">' + icon('close', 28) + '</button>' +
+        '<button type="button" class="sx-btn sx-next" aria-label="Turn right">' + icon('@back', 20) + '</button>';
+    D.body.appendChild(el);
+    el.addEventListener('click', onClick);
+    el.addEventListener('keydown', onKey);
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('resize', function () { if (S.open) { layout(); paint(); } });
 }
-function render(animate) {
-    var page = S.pages[S.page] || S.pages[0], host = $('sx-cards'), cur = curTab();
-    S.cards = [];
-    host.innerHTML = page.map(function (s, i) {
-        var bd = badgeOf(s), isCur = s.id === cur;
-        return '<button type="button" class="sx-card' + (isCur ? ' cur' : '') + '" data-id="' + esc(s.id) + '" data-c="' + s.c + '" data-i="' + i + '" style="--i:' + i + '" aria-label="' + esc(s.name) + '. ' + esc(s.sub) + '">' +
-            '<span class="sx-frame" aria-hidden="true"></span><span class="sx-bolt b1" aria-hidden="true"></span><span class="sx-bolt b2" aria-hidden="true"></span>' +
-            '<span class="sx-ico">' + icon(s.id, 40) + '</span><span class="sx-name">' + esc(s.name) + '</span><span class="sx-sub">' + esc(s.sub) + '</span>' +
-            (bd ? '<span class="sx-badge">' + esc(bd) + '</span>' : '') + (i === 0 || i === page.length - 1 ? '' : '<span class="sx-key" aria-hidden="true">' + i + '</span>') + '</button>';
+function render() {
+    var cur = curTab(), host = S.el.querySelector('.sx-cards');
+    host.innerHTML = ITEMS.map(function (s, i) {
+        var bd = badgeOf(s);
+        return '<button type="button" class="sx-card' + (s.id === '@jarvis' ? ' jv' : '') + '" data-i="' + i + '" aria-label="' + esc(s.name + '. ' + s.sub) + '">' +
+             '<span class="sx-in"><span class="sx-frame" aria-hidden="true"></span><span class="sx-ico">' + icon(s.id, 40) + '</span>' +
+            '<span class="sx-name">' + esc(s.name) + '</span><span class="sx-sub">' + esc(s.sub) + '</span>' +
+            '<span class="sx-open-pill">' + (s.id === cur ? 'You are here' : 'Open ›') + '</span>' +
+            (bd ? '<span class="sx-badge">' + esc(bd) + '</span>' : '') + '</span></button>';
     }).join('');
-    var els = host.children;
-    for (var i = 0; i < els.length; i++) S.cards.push({ el: els[i], s: page[i] });
-    if (S.cards.length) S.cards[Math.floor((S.cards.length - 1) / 2)].el.classList.add('mid');
-    $('sx-dots').innerHTML = S.pages.map(function (p, i) { return '<i class="' + (i === S.page ? 'on' : '') + '"></i>'; }).join('');
-    $('sx-prev').style.visibility = S.page > 0 ? 'visible' : 'hidden';
-    $('sx-next').style.visibility = S.page < S.pages.length - 1 ? 'visible' : 'hidden';
-    $('sx-kicker').textContent = S.pages.length > 1 ? 'SECTIONS · ' + (S.page + 1) + ' / ' + S.pages.length : 'SECTIONS';
-    layout();
-    if (animate) { S.el.classList.remove('on'); void S.el.offsetWidth; requestAnimationFrame(function () { S.el.classList.add('on'); }); }
+    S.cards = [].slice.call(host.children);
 }
-
-/* ---------- open / close ---------- */
-function open(page) {
-    if (S.open) return;
-    build(); buildPages();
-    var jv = $('jv-close'); try { if (jv && $('jv-panel') && !$('jv-panel').hidden) jv.click(); } catch (e) { }   // tidy: close the Jarvis panel behind
-    try { if (typeof closeDrawer === 'function') closeDrawer(); } catch (e) { }
-    S.page = Math.max(0, Math.min(S.pages.length - 1, page || 0));
-    S.lastFocus = D.activeElement; S.open = true;
-    clearTimeout(S.closeT);
-    S.el.hidden = false; S.el.classList.remove('out', 'on');
-    D.body.classList.add('sx-open');
-    render(false);
-    void S.el.offsetWidth;
-    requestAnimationFrame(function () {
-        S.el.classList.add('on');
-        var f = S.stage.querySelector('.sx-card.cur') || S.stage.querySelector('.sx-card:nth-child(2)') || S.stage.querySelector('.sx-card');
-        try { if (f) f.focus({ preventScroll: true }); } catch (e) { }
+function layout() {
+    var W = S.el.clientWidth, H = S.el.clientHeight, narrow = W < 640;
+    var foot = 130;                                        /* close button + app status bar */
+    var ch = Math.min(310, (H - foot) * .62, (narrow ? W * .46 : W * .19) * 1.38);
+    var cw = ch / 1.38, r = Math.max(W * .74, 460), span = cw * (narrow ? 1.02 : 1.1);
+    var vis = Math.min(narrow ? 2 : 3, N / 2 - 1), sag = r * (1 - Math.cos(vis * span / r));
+    var top = Math.max(ch * .1, (H - foot - ch - sag) * .7 + ch * .1);
+    S.g = { W: W, cw: cw, ch: ch, r: r, da: span / r, span: span, vis: vis, top: top };
+    S.el.style.setProperty('--cw', cw + 'px'); S.el.style.setProperty('--ch', ch + 'px');
+    S.el.style.setProperty('--hub', Math.min(H - 92, top + ch * 1.08 + 56) + 'px');
+}
+function paint() {
+    var g = S.g;
+    S.cards.forEach(function (c, i) {
+        var o = off(i), d = Math.abs(o), a = o * g.da;
+        var alpha = Math.max(0, Math.min(1, g.vis + 1 - d));
+        var sc = 1 + .14 * Math.max(0, 1 - d) - .035 * Math.min(d, 3);
+        var x = g.W / 2 + Math.sin(a) * g.r - g.cw / 2, y = g.top + g.r * (1 - Math.cos(a));
+        c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (a * 57.3).toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+        c.style.opacity = alpha; c.style.visibility = alpha ? 'visible' : 'hidden';
+        c.style.zIndex = 100 - Math.round(d * 10);
+        c.classList.toggle('front', d < .5);
     });
+}
+function spin() {
+    cancelAnimationFrame(S.raf);
+    (function step() {
+        var diff = S.target - S.pos;
+        S.pos = calm() || Math.abs(diff) < .002 ? S.target : S.pos + diff * .16;
+        paint();
+        if (S.pos !== S.target) S.raf = requestAnimationFrame(step);
+    })();
+}
+function turn(n) { S.target = Math.round(S.target) + n; spin(); }
+
+function menuState(on) { var b = $('menu-btn'); if (b) { b.classList.toggle('open', on); b.setAttribute('aria-expanded', String(on)); } }
+function open() {
+    if (S.open) return;
+    build();
+    try { if ($('jv-panel') && !$('jv-panel').hidden) $('jv-close').click(); } catch (e) { }
+    try { closeDrawer(); } catch (e) { }
+    clearTimeout(S.closeT); S.open = true; S.pos = S.target = 0;
+    S.el.hidden = false; render(); layout(); paint(); menuState(true);
+    void S.el.offsetWidth; S.el.classList.add('on');
 }
 function close(cb) {
-    if (!S.open) { if (cb) cb(); return; }
-    S.open = false; S.drag = null;
-    S.el.classList.add('out'); S.el.classList.remove('on');
-    D.body.classList.remove('sx-open');
-    clearTimeout(S.closeT);
-    S.closeT = setTimeout(function () {
-        S.el.hidden = true; S.el.classList.remove('out');
-        try { if (S.lastFocus && S.lastFocus.focus) S.lastFocus.focus({ preventScroll: true }); } catch (e) { }
-        if (cb) cb();
-    }, calm() ? 20 : 420);
+    if (!S.open) return;
+    S.open = false; S.drag = null; cancelAnimationFrame(S.raf); menuState(false);
+    S.el.classList.remove('on');
+    S.closeT = setTimeout(function () { S.el.hidden = true; if (typeof cb === 'function') cb(); }, calm() ? 20 : 340);
 }
-function goPage(p) {
-    if (S.busy || p < 0 || p >= S.pages.length || p === S.page) return;
-    S.busy = true; S.el.classList.add('flip');
-    setTimeout(function () {
-        S.page = p; render(false);
-        S.el.classList.remove('on'); void S.el.offsetWidth; S.el.classList.add('on');
-        S.el.classList.remove('flip'); S.busy = false;
-        var f = S.stage.querySelector('.sx-card:nth-child(2)'); try { if (f) f.focus({ preventScroll: true }); } catch (e) { }
-    }, calm() ? 10 : 200);
-}
-function pick(card) {
-    var id = card.getAttribute('data-id');
-    if (id === '@more') return goPage(S.page + 1);
-    if (id === '@back') return goPage(S.page - 1);
-    if (id === '@main') return goPage(0);
-    card.classList.add('pick');
+function pick(s) {
     close(function () {
-        if (id === '@jarvis') { var m = $('jv-mic'); if (m) m.click(); return; }
-        try { switchTab(id); } catch (e) { console.warn('sectionsRing: switchTab failed for', id, e); }
+        if (s.id === '@jarvis') { var m = $('jv-mic'); if (m) m.click(); return; }
+        try { switchTab(s.id); } catch (e) { console.warn('sectionsRing: switchTab failed for', s.id, e); }
     });
 }
-
-/* ---------- input ---------- */
 function onClick(e) {
-    var t = e.target;
-    if (t.closest && t.closest('#sx-hub')) return close();
-    if (t.closest && t.closest('#sx-prev')) return goPage(S.page - 1);
-    if (t.closest && t.closest('#sx-next')) return goPage(S.page + 1);
-    var c = t.closest ? t.closest('.sx-card') : null;
-    if (c) { if (S.dragMoved) { S.dragMoved = false; return; } return pick(c); }
-    if (t.getAttribute && t.getAttribute('data-sx') === 'bg' || t === S.el || (t.classList && (t.classList.contains('sx-stage') || t.classList.contains('sx-top')))) close();
+    if (S.moved) { S.moved = false; return; }
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.classList.contains('sx-hub')) close();
+    else if (t.classList.contains('sx-prev')) turn(-1);
+    else if (t.classList.contains('sx-next')) turn(1);
+    else pick(ITEMS[+t.getAttribute('data-i')]);
 }
-function focusSlot(i) { var c = S.cards[i]; if (c) try { c.el.focus({ preventScroll: true }); } catch (e) { } }
 function onKey(e) {
-    var k = e.key, idx = S.cards.map(function (c) { return c.el; }).indexOf(D.activeElement);
-    if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); return close(); }
-    if (k === 'ArrowRight') { e.preventDefault(); if (idx < 0) focusSlot(1); else if (idx < S.cards.length - 1) focusSlot(idx + 1); else goPage(S.page + 1); }
-    else if (k === 'ArrowLeft') { e.preventDefault(); if (idx < 0) focusSlot(1); else if (idx > 0) focusSlot(idx - 1); else goPage(S.page - 1); }
-    else if (k === 'PageDown') { e.preventDefault(); goPage(S.page + 1); }
-    else if (k === 'PageUp') { e.preventDefault(); goPage(S.page - 1); }
-    else if (k === 'Home') { e.preventDefault(); focusSlot(0); }
-    else if (k === 'End') { e.preventDefault(); focusSlot(S.cards.length - 1); }
-    else if (/^[1-9]$/.test(k) && S.cards[+k] && +k < S.cards.length - 1) { e.preventDefault(); pick(S.cards[+k].el); }
-    else if (k === 'Tab') {       // keep focus inside the ring
-        var all = S.el.querySelectorAll('button:not([hidden])'), vis = [].filter.call(all, function (b) { return b.offsetParent !== null && b.style.visibility !== 'hidden'; });
-        if (!vis.length) return; var f0 = vis[0], f1 = vis[vis.length - 1];
-        if (e.shiftKey && D.activeElement === f0) { e.preventDefault(); f1.focus(); } else if (!e.shiftKey && D.activeElement === f1) { e.preventDefault(); f0.focus(); }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault(); turn(e.key === 'ArrowLeft' ? -1 : 1);
+        var c = S.cards[mod(S.target)]; c.style.visibility = 'visible'; c.focus({ preventScroll: true });
     }
 }
-function dragStart(e) { if (e.pointerType === 'mouse' && e.button !== 0) return; S.drag = { x: e.clientX, y: e.clientY }; S.dragMoved = false; }
-function onMove(e) {
-    if (S.drag && Math.abs(e.clientX - S.drag.x) > 12) S.dragMoved = true;
-    var c = e.target.closest ? e.target.closest('.sx-card') : null;
-    if (c && e.pointerType !== 'touch') {           // light follows the pointer on the card you point at
-        var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); c.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
-    }
+function down(e) { S.moved = false; if (e.button) return; cancelAnimationFrame(S.raf); S.drag = { x: e.clientX, p: S.pos, lx: e.clientX, t: e.timeStamp, v: 0 }; }
+function move(e) {
+    var c = e.pointerType !== 'touch' && e.target.closest('.sx-card');
+    if (c) { var b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+        c.style.setProperty('--ry', ((x - .5) * 18).toFixed(1) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 14).toFixed(1) + 'deg');
+        c.style.setProperty('--mx', (x * 100).toFixed(0) + '%'); c.style.setProperty('--my', (y * 100).toFixed(0) + '%'); }
+    var d = S.drag; if (!d) return;
+    if (!S.moved && Math.abs(e.clientX - d.x) > 8) { S.moved = true; try { S.el.setPointerCapture(e.pointerId); } catch (x) { } }
+    if (!S.moved) return;
+    d.v = (e.clientX - d.lx) / Math.max(1, e.timeStamp - d.t); d.lx = e.clientX; d.t = e.timeStamp;
+    S.pos = S.target = d.p - (e.clientX - d.x) / S.g.span; paint();
 }
-function dragEnd(e) {
-    if (!S.drag) return; var dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag = null;
-    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.4) { S.dragMoved = true; goPage(S.page + (dx < 0 ? 1 : -1)); }
+function up(e) {
+    var d = S.drag; if (!d) return; S.drag = null;
+    var fling = e.timeStamp - d.t < 100 ? d.v * 180 / S.g.span : 0;
+    S.target = Math.round(S.pos - Math.max(-4, Math.min(4, fling))); spin();
 }
 function onWheel(e) {
-    var now = Date.now(); if (now - S.wheelAt < 600) return;
-    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(d) < 28) return; S.wheelAt = now; goPage(S.page + (d > 0 ? 1 : -1));
+    e.preventDefault();
+    var v = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    S.target += Math.max(-1, Math.min(1, v / 160)); spin();
+    clearTimeout(S.timer); S.timer = setTimeout(function () { turn(0); }, 160);
 }
 
-/* ---------- public ---------- */
-window.openSectionsRing = function (page) { open(page || 0); };
+/* the three-lines button opens this wheel instead of the side drawer (caught before any older handler) */
+window.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('#menu-btn')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    S.open ? close() : open();
+}, true);
+/* tapping the page above the wheel closes it */
+D.addEventListener('pointerdown', function (e) { if (S.open && !S.el.contains(e.target) && !e.target.closest('#menu-btn')) close(); });
+D.addEventListener('keydown', function (e) { if (S.open && e.key === 'Escape') close(); });
+
+window.openSectionsRing = open;
 window.closeSectionsRing = function () { close(); };
-window.toggleSectionsRing = function () { S.open ? close() : open(0); };
-window.sectionsRing = { open: window.openSectionsRing, close: window.closeSectionsRing, toggle: window.toggleSectionsRing, sections: SECTIONS, icon: icon, version: 1 };
+window.toggleSectionsRing = function () { S.open ? close() : open(); };
+window.sectionsRing = { open: open, close: window.closeSectionsRing, toggle: window.toggleSectionsRing, sections: SECTIONS, icon: icon, version: 2 };
 })();

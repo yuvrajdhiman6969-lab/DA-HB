@@ -641,3 +641,20 @@ html.bn-l1 .bn-orb i, html.bn-l1 .bn-wave i { animation-duration: 40s !important
 /* day ring number: the figure is a <span> and was picking up the tiny caption style meant for the word "today" */
 .bn-ring-in b span { font: inherit; letter-spacing: normal; text-transform: none; color: inherit; margin: 0; display: inline; }
 .bn-ring-in b small { vertical-align: baseline; }
+
+/* v4: compact Jarvis card with a layered core */
+.bn-jarvis .bn-jv { display: flex; align-items: center; gap: 16px; flex-wrap: nowrap; }
+.bn-jarvis .jo { width: 104px; height: 104px; flex: none; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; }
+.jo svg { width: 100%; height: 100%; fill: none; stroke: rgb(var(--bn-or)); filter: drop-shadow(0 0 6px rgba(var(--bn-or), .8)); }
+.jo circle { transform-origin: 60px 60px; animation: bnOrbit 30s linear infinite; }
+.jo .r2 { stroke: rgb(var(--bn-amb)); animation-duration: 8s; animation-direction: reverse; }
+.jo .r3 { opacity: .4; animation-duration: 14s; }
+.jo .hx { stroke-width: 1.5; fill: rgba(var(--bn-red), .3); } .jo .hx.in { opacity: .5; stroke-dasharray: 8 4; }
+.jo .eq { stroke: none; fill: rgb(var(--bn-gold)); transform-box: fill-box; transform-origin: center; animation: joEq 1.6s ease-in-out infinite; }
+@keyframes joEq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.bn-jarvis[data-st="listen"] .jo .eq, .bn-jarvis[data-st="speak"] .jo .eq { animation-duration: .5s; }
+.bn-jarvis[data-st="listen"] .jo circle, .bn-jarvis[data-st="think"] .jo circle, .bn-jarvis[data-st="speak"] .jo circle { animation-duration: 4s; }
+.jo:active { scale: .95; }
+@media (max-width: 420px) { .bn-jarvis .jo { width: 88px; height: 88px; } }
+html.fx-lite .jo * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .jo * { animation: none !important; } }
