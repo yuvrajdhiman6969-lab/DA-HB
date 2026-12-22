@@ -1,0 +1,170 @@
+/* bento-m7.css v1 — the Mark VII look of the homepage: blue and white, mechanical.
+   bento.css draws the homepage in the Stay Hard palette (red / black / ember). This file is loaded after it and only does
+   something while the app theme is Mark VII (html[data-theme="mark7"]). Switch the theme back and everything is red again.
+   What changes:
+     - the whole palette (every colour in bento.css is read from variables, so one block swaps them all);
+     - the shape: cards get chamfered steel corners instead of round ones, with rivets and corner marks;
+     - the details: ruler ticks under every card title, hexagon icon tiles, a scanner line sweeping the hero,
+       a planet-horizon glow and a dashed reactor ring around the day ring.
+   Still cheap: clip-path is static, and the only things that move are transforms and opacity. */
+
+/* =====================================================
+   1. PALETTE
+===================================================== */
+html[data-theme="mark7"] {
+    --bn-red: 24, 92, 225;          /* deep blue (replaces the red) */
+    --bn-or: 0, 190, 255;           /* cyan (replaces the ember orange) */
+    --bn-amb: 140, 225, 255;        /* ice */
+    --bn-gold: 238, 249, 255;       /* white */
+    --bn-hot: 90, 170, 255;
+    --bn-ink: #eef6ff;
+    --bn-dim: #9fb7ce;
+    --bn-mute: #6a8398;
+    --bn-card-a: rgba(12, 32, 62, .92);
+    --bn-card-b: rgba(4, 10, 20, .97);
+    --bn-line: rgba(90, 185, 255, .22);
+    --bn-line-hi: rgba(130, 215, 255, .6);
+    --bn-r: 4px;
+    --bn-tint: 110, 190, 255;
+    --bn-tx: 224, 242, 255;
+    --bn-hero-a: #0b2a5e; --bn-hero-b: #040a16; --bn-quote-a: #0a2347; --bn-edge: #040a14;
+    --bn-g0: 225, 246, 255; --bn-g1: 0, 190, 255; --bn-g2: 24, 92, 225;
+    --bn-font: 'Rajdhani', 'Chakra Petch', 'Oswald', ui-monospace, Menlo, Consolas, sans-serif;
+}
+
+/* =====================================================
+   2. STEEL CARDS: chamfered corners, scan lines, inner glow
+===================================================== */
+html[data-theme="mark7"] .bn-card {
+    border-radius: 0;
+    clip-path: polygon(14px 0, calc(100% - 26px) 0, 100% 26px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 26px 100%, 0 calc(100% - 26px), 0 14px);
+    background:
+        radial-gradient(260px circle at var(--mx, 50%) var(--my, -40%), rgba(var(--bn-or), .16), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(var(--bn-tint), .035) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, var(--bn-card-a), var(--bn-card-b) 62%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 46px -24px rgba(var(--bn-or), .6);
+}
+@media (hover: hover) {
+    html[data-theme="mark7"] .bn-card:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 60px -22px rgba(var(--bn-or), .85); }
+}
+/* hairline top edge becomes a bright strip */
+html[data-theme="mark7"] .bn-card::after { left: 26px; right: 40px; height: 2px; opacity: .8; background: linear-gradient(90deg, rgba(var(--bn-or), 0), rgba(var(--bn-amb), .95) 30%, rgba(var(--bn-or), .6) 70%, transparent); }
+
+/* the border layer: instead of a rotating ember light it carries the diagonal corner lines, two rivets and corner marks */
+html[data-theme="mark7"] .bn-bd {
+    -webkit-mask: none; mask: none; padding: 0; border-radius: 0; overflow: visible; opacity: 1;
+    background-repeat: no-repeat;
+    background-size: 14px 14px, 26px 26px, 14px 14px, 26px 26px, 6px 6px, 6px 6px, 2px 16px, 16px 2px;
+    background-position: top left, top right, bottom right, bottom left, 24px 9px, calc(100% - 24px) calc(100% - 9px), left 18px top 7px, left 7px bottom 18px;
+    background-image:
+        linear-gradient(135deg, transparent calc(50% - .8px), rgba(var(--bn-or), .8) calc(50% - .8px), rgba(var(--bn-or), .8) calc(50% + .8px), transparent calc(50% + .8px)),
+        linear-gradient(45deg, transparent calc(50% - .8px), rgba(var(--bn-or), .8) calc(50% - .8px), rgba(var(--bn-or), .8) calc(50% + .8px), transparent calc(50% + .8px)),
+        linear-gradient(135deg, transparent calc(50% - .8px), rgba(var(--bn-or), .8) calc(50% - .8px), rgba(var(--bn-or), .8) calc(50% + .8px), transparent calc(50% + .8px)),
+        linear-gradient(45deg, transparent calc(50% - .8px), rgba(var(--bn-or), .8) calc(50% - .8px), rgba(var(--bn-or), .8) calc(50% + .8px), transparent calc(50% + .8px)),
+        radial-gradient(circle at 35% 30%, #fff, #8fa9c9 50%, #1f2f46),
+        radial-gradient(circle at 35% 30%, #fff, #8fa9c9 50%, #1f2f46),
+        linear-gradient(rgba(var(--bn-amb), .9), rgba(var(--bn-amb), .9)),
+        linear-gradient(rgba(var(--bn-amb), .9), rgba(var(--bn-amb), .9));
+}
+/* the moving part is a scanner line that slides down the hero (and any card you touch), transform only */
+html[data-theme="mark7"] .bn-bd::before {
+    left: 0; top: 0; width: 100%; height: 2px; margin: 0; aspect-ratio: auto; border-radius: 0;
+    background: linear-gradient(90deg, transparent, rgba(var(--bn-amb), .85) 35%, rgba(255, 255, 255, .95) 50%, rgba(var(--bn-amb), .85) 65%, transparent);
+    box-shadow: 0 0 14px 1px rgba(var(--bn-or), .7); opacity: .0; animation: bnScan 5.5s linear infinite; will-change: transform;
+}
+html[data-theme="mark7"] .bn-hero > .bn-bd::before, html[data-theme="mark7"] .bn-card:hover > .bn-bd::before { opacity: .75; }
+html[data-theme="mark7"] .bn-card > .bn-bd { opacity: 1; }
+@keyframes bnScan { 0% { transform: translateY(-6px); } 100% { transform: translateY(420px); } }
+html[data-theme="mark7"] .bn-hero.bn-off > .bn-bd::before { animation: none; }
+
+/* =====================================================
+   3. HEADERS: hexagon icon tile + ruler ticks
+===================================================== */
+html[data-theme="mark7"] .bn-hd { position: relative; padding-bottom: 11px; }
+html[data-theme="mark7"] .bn-hd::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; pointer-events: none;
+    background:
+        repeating-linear-gradient(90deg, rgba(var(--bn-tint), .5) 0 1px, transparent 1px 7px) left bottom / 100% 4px no-repeat,
+        linear-gradient(90deg, rgba(var(--bn-or), .75), rgba(var(--bn-or), 0) 70%) left bottom / 100% 1px no-repeat;
+}
+html[data-theme="mark7"] .bn-ico {
+    width: 30px; height: 32px; border: 0; border-radius: 0; box-shadow: none;
+    clip-path: polygon(50% 0, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+    background: linear-gradient(150deg, rgba(var(--bn-or), .6), rgba(var(--bn-red), .5));
+}
+html[data-theme="mark7"] .bn-lb { letter-spacing: .26em; font-weight: 700; }
+html[data-theme="mark7"] .bn-lb::after { display: none; }
+html[data-theme="mark7"] .bn-nt { letter-spacing: .1em; text-transform: uppercase; font-size: 10.5px; }
+
+/* =====================================================
+   4. HERO: planet horizon, dashed reactor rings, white and cyan date
+===================================================== */
+html[data-theme="mark7"] .bn-hero {
+    background:
+        radial-gradient(130% 70% at 50% 138%, rgba(70, 160, 255, .5), rgba(20, 90, 210, .22) 42%, transparent 68%),
+        radial-gradient(260px circle at var(--mx, 70%) var(--my, 0%), rgba(140, 225, 255, .2), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(var(--bn-tint), .04) 0 1px, transparent 1px 3px),
+        linear-gradient(160deg, var(--bn-hero-a), var(--bn-hero-b) 72%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 70px -26px rgba(var(--bn-or), .75);
+}
+html[data-theme="mark7"] .bn-heat {
+    left: -30%; right: -30%; bottom: -150%; height: 180%; border-radius: 50%; animation: none; opacity: 1;
+    background: radial-gradient(closest-side, rgba(2, 10, 28, .96) 82%, rgba(0, 170, 255, .6) 99%, transparent 100%);
+    box-shadow: 0 -4px 34px -6px rgba(0, 190, 255, .55);
+}
+html[data-theme="mark7"] .bn-wd::before { background: rgb(var(--bn-or)); box-shadow: 0 0 10px rgba(var(--bn-or), .9); }
+html[data-theme="mark7"] .bn-date .m { background: linear-gradient(180deg, #fff 25%, #cfe8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="mark7"] .bn-date .d { filter: drop-shadow(0 0 18px rgba(0, 190, 255, .85)); }
+html[data-theme="mark7"] .bn-pill { border-radius: 3px; background: rgba(2, 10, 24, .6); border-color: rgba(var(--bn-or), .4); text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; }
+html[data-theme="mark7"] .bn-ring::after {
+    content: ""; position: absolute; inset: -10px; border-radius: 50%; pointer-events: none;
+    border: 1.5px dashed rgba(var(--bn-amb), .5); animation: bnOrbit 26s linear infinite;
+}
+html[data-theme="mark7"] .bn-ring-bg { stroke: rgba(2, 8, 20, .7); }
+html[data-theme="mark7"] .bn-ring-fg { filter: drop-shadow(0 0 7px rgba(0, 190, 255, .95)); }
+html[data-theme="mark7"] .bn-ring-head circle { filter: drop-shadow(0 0 6px #bff0ff) drop-shadow(0 0 12px rgba(0, 190, 255, 1)); }
+
+/* =====================================================
+   5. CONTROLS: chamfered buttons, square-ish rows and chips
+===================================================== */
+html[data-theme="mark7"] .bn-btn {
+    border-radius: 0; text-transform: uppercase; letter-spacing: .12em; font-size: 11.5px; padding: 10px 18px;
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    box-shadow: inset 0 0 0 1px rgba(200, 240, 255, .35), inset 0 -10px 18px -10px rgba(0, 40, 120, .8);
+}
+html[data-theme="mark7"] .bn-btn.ghost { box-shadow: inset 0 0 0 1px rgba(var(--bn-or), .5); }
+html[data-theme="mark7"] .bn-btn.sm { padding: 7px 13px; }
+html[data-theme="mark7"] .bn-chip { border-radius: 2px; border-style: solid; border-color: rgba(var(--bn-or), .3); text-transform: uppercase; letter-spacing: .05em; font-size: 10.5px; }
+html[data-theme="mark7"] .bn-hab, html[data-theme="mark7"] .bn-ib, html[data-theme="mark7"] .bn-t3-r { border-radius: 3px; }
+html[data-theme="mark7"] .bn-hab .bn-hs { border-radius: 2px; letter-spacing: .14em; }
+html[data-theme="mark7"] .bn-cap-box textarea, html[data-theme="mark7"] .bn-add input, html[data-theme="mark7"] .bn-line textarea { border-radius: 3px; background: rgba(1, 6, 16, .8); }
+html[data-theme="mark7"] .bn-wk-bar, html[data-theme="mark7"] .bn-wk-bar i { border-radius: 2px; }
+html[data-theme="mark7"] .bn-wk-sum div { border-radius: 2px; background: rgba(0, 6, 18, .5); }
+html[data-theme="mark7"] .bn-seg i, html[data-theme="mark7"] .bn-seg i::after { border-radius: 1px; }
+html[data-theme="mark7"] .bn-bar, html[data-theme="mark7"] .bn-bar i { border-radius: 1px; }
+html[data-theme="mark7"] .bn-glass { border-radius: 4px 4px 14px 14px; }
+html[data-theme="mark7"] .bn-liquid::before, html[data-theme="mark7"] .bn-liquid::after { background: linear-gradient(180deg, #bff0ff, #00bfff 40%, #185ce1); }
+html[data-theme="mark7"] .bn-brief-body > * { border-radius: 2px; }
+html[data-theme="mark7"] .bn-ticker { border-radius: 0; font-family: var(--bn-font); }
+html[data-theme="mark7"] .bn-tk-in span { font-size: 11px; letter-spacing: .3em; }
+html[data-theme="mark7"] .bn-quote .qp { border-radius: 3px; }
+
+/* the Jarvis card in Mark VII: the orb becomes an arc reactor */
+html[data-theme="mark7"] .bn-jarvis { background: radial-gradient(260px circle at var(--mx, 30%) var(--my, -40%), rgba(var(--bn-or), .2), transparent 70%), repeating-linear-gradient(0deg, rgba(var(--bn-tint), .035) 0 1px, transparent 1px 3px), linear-gradient(150deg, rgba(8, 30, 62, .94), var(--bn-card-b) 62%); }
+html[data-theme="mark7"] .bn-orb .o1 { border-style: dotted; }
+html[data-theme="mark7"] .bn-orb .oc { background: radial-gradient(circle at 40% 35%, #fff, #b8efff 26%, #00bfff 58%, #185ce1); }
+html[data-theme="mark7"] .bn-orb svg { fill: rgba(0, 20, 50, .7); }
+
+/* phones: slightly smaller chamfers */
+@media (max-width: 760px) {
+    html[data-theme="mark7"] .bn-card { clip-path: polygon(10px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 18px 100%, 0 calc(100% - 18px), 0 10px); }
+    html[data-theme="mark7"] .bn-bd { background-size: 10px 10px, 18px 18px, 10px 10px, 18px 18px, 5px 5px, 5px 5px, 2px 12px, 12px 2px; background-position: top left, top right, bottom right, bottom left, 18px 8px, calc(100% - 18px) calc(100% - 8px), left 14px top 6px, left 6px bottom 14px; }
+}
+
+/* Lite mode / reduced motion: no scanner, no spinning reactor ring */
+html.fx-lite[data-theme="mark7"] .bn-bd::before, html.fx-lite[data-theme="mark7"] .bn-ring::after,
+html.bn-l1[data-theme="mark7"] .bn-bd::before, html.bn-l1[data-theme="mark7"] .bn-ring::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { html[data-theme="mark7"] .bn-bd::before, html[data-theme="mark7"] .bn-ring::after { animation: none !important; } }
+
+/* the round microphone button stays round */
+html[data-theme="mark7"] .bn-mic { clip-path: none; border-radius: 50%; padding: 0; box-shadow: inset 0 0 0 1px rgba(var(--bn-or), .5); }

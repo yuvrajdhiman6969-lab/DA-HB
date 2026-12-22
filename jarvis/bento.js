@@ -1,4 +1,9 @@
-/* bento.js v2 — "Bento" homepage for Discipline OS (Stay Hard + Mark VII).
+/* bento.js v3 — "Bento" homepage for Discipline OS (Stay Hard + Mark VII).
+   v3 = performance + theme + Jarvis pass: sparks are a cheap sprite pass (about 30 particles at 24 fps), cards that are off screen
+   pause their loops, one card at a time gets a glass sweep, a frame-rate governor steps effects down by itself on slow devices,
+   colours follow the app theme (red for Stay Hard, blue and white for Mark VII), and a Jarvis card sits in the middle of the page.
+   v2 notes follow.
+   v2:
    v2 adds the effects pass: canvas sparks in the hero that react to your finger, a confetti / spark burst when a habit
    locks (and a bigger one when the whole day is perfect), scroll-in card reveals, a decoding date, a glowing ring head,
    a draw-on 14-day sparkline, a live ticker strip, an animated flame, a splashing water glass, a typewriter quote,
@@ -21,7 +26,10 @@ var MARKS = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 300, 365, 500, 1000];
 var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
 var CHIPS = ['plan tomorrow', 'drink 3L water', 'revise 90 min', 'call home sat 10am'];
 var MOTTOS = ['No excuses', 'Do the work', 'Earn the day', 'Discipline over motivation', 'Be uncommon'];
-var PAL = ['#ffd08a', '#ffa854', '#ff6a3d', '#ff4a2e', '#e32b25', '#ffffff'];
+var PAL_HARD = ['#ffd08a', '#ffa854', '#ff6a3d', '#ff4a2e', '#e32b25', '#ffffff'];       // Stay Hard: ember
+var PAL_M7 = ['#dff6ff', '#8ce1ff', '#00bfff', '#46a8ff', '#185ce1', '#ffffff'];          // Mark VII: ice and cyan
+function isM7() { return R.getAttribute('data-theme') === 'mark7'; }
+function pal() { return isM7() ? PAL_M7 : PAL_HARD; }
 var INBOX_KEY = 'bento_inbox', MAX_INBOX = 60, SHOW_INBOX = 6;
 
 var S = {
@@ -342,42 +350,53 @@ function armReveal() {
 /* =====================================================
    4. CANVAS: hero sparks + burst overlay
 ===================================================== */
-var FX = { cv: null, c: null, p: [], run: false, last: 0, w: 0, h: 0, dpr: 1, acc: 0, pct: 0, px: 0, py: 0, pm: 0 };
-function fxOK() { return !calm() && !D.hidden && homeActive() && S.heroVis && !!FX.cv; }
+/* Sparks: one small pre-drawn glow sprite stamped about 30 times per frame at 24 fps. No gradients and no shadows per frame,
+   so it costs a fraction of the old version. Colour follows the theme (ember or ice). */
+var FX = { cv: null, c: null, p: [], run: false, last: 0, w: 0, h: 0, dpr: 1, acc: 0, pct: 0, px: 0, py: 0, pm: 0, spr: null, sprKey: '' };
+var FX_MAX = 34, FX_STEP = 41;                         // particle cap, ms per frame (about 24 fps)
+function fxSprite() {
+    var key = isM7() ? 'm' : 'h';
+    if (FX.spr && FX.sprKey === key) return FX.spr;
+    var sp = D.createElement('canvas'); sp.width = sp.height = 48; var g = sp.getContext('2d');
+    var col = isM7() ? [120, 215, 255] : [255, 170, 90], gr = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.18, 'rgba(' + col.join(',') + ',.95)'); gr.addColorStop(.5, 'rgba(' + col.join(',') + ',.22)'); gr.addColorStop(1, 'rgba(' + col.join(',') + ',0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 48, 48);
+    FX.spr = sp; FX.sprKey = key; return sp;
+}
+function lvl() { return R.classList.contains('bn-l2') ? 2 : R.classList.contains('bn-l1') ? 1 : 0; }
+function fxOK() { return !calm() && lvl() === 0 && !D.hidden && homeActive() && S.heroVis && !!FX.cv; }
 function fxResize() {
     if (!FX.cv) return;
     var r = FX.cv.getBoundingClientRect(); if (!r.width) return;
-    FX.dpr = Math.min(2, window.devicePixelRatio || 1); FX.w = r.width; FX.h = r.height;
-    FX.cv.width = Math.round(r.width * FX.dpr); FX.cv.height = Math.round(r.height * FX.dpr);
-    FX.c.setTransform(FX.dpr, 0, 0, FX.dpr, 0, 0);
+    FX.dpr = 1;                                          // sparks are soft, a 1x canvas looks identical and costs a quarter
+    FX.w = Math.round(r.width); FX.h = Math.round(r.height);
+    if (FX.cv.width !== FX.w || FX.cv.height !== FX.h) { FX.cv.width = FX.w; FX.cv.height = FX.h; }
 }
 function fxSpawn(x, y, up) {
-    if (FX.p.length > 80) return;
-    FX.p.push({ x: x, y: y, vx: rnd(-14, 14), vy: -rnd(up ? 60 : 26, up ? 150 : 84), l: rnd(1.6, 3.4), L: 3, s: rnd(.9, 2.8), ph: rnd(0, 6.28) });
-    var q = FX.p[FX.p.length - 1]; q.L = q.l;
+    if (FX.p.length >= FX_MAX) return;
+    var l = rnd(1.5, 3.1);
+    FX.p.push({ x: x, y: y, vx: rnd(-12, 12), vy: -rnd(up ? 60 : 24, up ? 140 : 78), l: l, L: l, s: rnd(5, 12), ph: rnd(0, 6.28) });
 }
 function fxLoop(t) {
     if (!FX.run) return;
     if (!fxOK()) { FX.run = false; if (FX.c) FX.c.clearRect(0, 0, FX.w, FX.h); return; }
     var dt = t - FX.last;
-    if (dt < 30) { requestAnimationFrame(fxLoop); return; }
-    FX.last = t; dt = Math.min(dt, 66) / 1000;
-    var c = FX.c, i, p;
+    if (dt < FX_STEP) { requestAnimationFrame(fxLoop); return; }
+    FX.last = t; dt = Math.min(dt, 80) / 1000;
+    var c = FX.c, i, p, spr = fxSprite();
     c.clearRect(0, 0, FX.w, FX.h);
-    FX.acc += (11 + FX.pct * .3) * dt;
+    FX.acc += (7 + FX.pct * .16) * dt;
     while (FX.acc >= 1) { FX.acc--; fxSpawn(rnd(0, FX.w), FX.h + 4, false); }
-    if (t - FX.pm < 140) { fxSpawn(FX.px + rnd(-6, 6), FX.py + rnd(-6, 6), true); fxSpawn(FX.px + rnd(-10, 10), FX.py + rnd(-4, 10), true); }
+    if (t - FX.pm < 140) fxSpawn(FX.px + rnd(-8, 8), FX.py + rnd(-6, 8), true);
     c.globalCompositeOperation = 'lighter';
     for (i = FX.p.length - 1; i >= 0; i--) {
         p = FX.p[i]; p.l -= dt;
         if (p.l <= 0) { FX.p.splice(i, 1); continue; }
-        p.x += (p.vx + Math.sin(p.y * .035 + p.ph) * 16) * dt; p.y += p.vy * dt; p.vy *= (1 - .15 * dt);
-        var k = p.l / p.L, a = Math.min(1, k * 1.7) * (.62 + .38 * Math.sin(t * .02 + p.ph));
-        c.fillStyle = 'rgba(255,' + Math.round(110 + 110 * k) + ',' + Math.round(40 + 70 * k * k) + ',' + (a * .13).toFixed(3) + ')';
-        c.beginPath(); c.arc(p.x, p.y, p.s * 2.7, 0, 6.283); c.fill();
-        c.fillStyle = 'rgba(255,' + Math.round(180 + 60 * k) + ',' + Math.round(110 + 90 * k) + ',' + a.toFixed(3) + ')';
-        c.beginPath(); c.arc(p.x, p.y, p.s, 0, 6.283); c.fill();
+        p.x += (p.vx + Math.sin(p.y * .035 + p.ph) * 14) * dt; p.y += p.vy * dt;
+        var k = p.l / p.L, a = Math.min(1, k * 1.8) * (.65 + .35 * Math.sin(t * .012 + p.ph)), z = p.s * (.55 + .45 * k);
+        c.globalAlpha = a; c.drawImage(spr, p.x - z, p.y - z, z * 2, z * 2);
     }
+    c.globalAlpha = 1;
     requestAnimationFrame(fxLoop);
 }
 function fxKick() {
@@ -399,11 +418,12 @@ function burstEnsure() {
 function burst(x, y, n, o) {
     if (calm() || !burstEnsure()) return;
     o = o || {};
+    if (lvl() >= 1) n = Math.ceil(n * .5);
     B.w = innerWidth; B.h = innerHeight; B.cv.width = B.w; B.cv.height = B.h;
     var spread = o.spread == null ? 6.283 : o.spread, base = o.angle == null ? 0 : o.angle, sp = o.speed || 1, i;
     for (i = 0; i < n; i++) {
         var a = base + (Math.random() - .5) * spread, v = rnd(140, 460) * sp;
-        B.p.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: rnd(620, 900), l: rnd(.8, 1.5), L: 1.5, s: rnd(2, 5.2), r: rnd(0, 6.28), vr: rnd(-9, 9), col: PAL[Math.floor(Math.random() * PAL.length)], sq: Math.random() < .55 });
+        B.p.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: rnd(620, 900), l: rnd(.8, 1.5), L: 1.5, s: rnd(2, 5.2), r: rnd(0, 6.28), vr: rnd(-9, 9), col: pal()[Math.floor(Math.random() * 6)], sq: Math.random() < .55 });
         B.p[B.p.length - 1].L = B.p[B.p.length - 1].l;
     }
     if (!B.run) { B.run = true; B.last = performance.now(); requestAnimationFrame(burstLoop); }
@@ -525,7 +545,7 @@ function paintLineHist(soft) {
 function tickClock() {
     var t = $('bn-clock-t');
     fxKick();
-    if (!t || !homeActive() || D.hidden) return;
+    if (!t || !homeActive() || D.hidden || !S.heroVis) return;
     var now = new Date();
     t.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
     if (S.lastDay && S.lastDay !== isoOf(now)) render(false);
@@ -537,13 +557,50 @@ function tickClock() {
 function card(id, cls, ico, label, extra, body) {
     return '<section class="bn-card bn-' + cls + '" id="bn-' + id + '" style="--i:' + (card.n++) + '"><i class="bn-bd" aria-hidden="true"></i><div class="bn-hd"><span class="bn-ico" aria-hidden="true">' + ico + '</span><span class="bn-lb">' + label + '</span><span class="bn-nt">' + (extra || '') + '</span></div>' + body + '</section>';
 }
+/* ---------- Jarvis card: the real Jarvis (jarvis.js) drives it, this only mirrors its state and sends it commands ---------- */
+var JV_CMDS = [['What is left today', 'what is left today'], ['Brief me', 'brief me'], ['How am I doing', 'how am i doing'], ['Next class', 'next class']];
+var JV_STATES = { off: 'Standby', wake: 'Say "Jarvis"', listen: 'Listening', think: 'Thinking', speak: 'Speaking' };
+var MIC_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+var GRID_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c2.5-7 13.5-7 16 0"/><circle cx="6" cy="17" r="1.4"/><circle cx="12" cy="11.5" r="1.4"/><circle cx="18" cy="17" r="1.4"/></svg>';
+function jarvisBody() {
+    var bars = '', i; for (i = 0; i < 11; i++) bars += '<i></i>';
+    return '<div class="bn-jv"><button type="button" class="bn-orb" data-act="jv-talk" aria-label="Talk to Jarvis"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="oc"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 18.6 17H5.4z"/></svg></button>' +
+        '<div style="min-width:0"><div class="bn-jv-state" id="bn-jv-state">Standby</div><div class="bn-jv-reply" id="bn-jv-reply">At your service, sir. Ask me anything, or open the sections.</div><div class="bn-jv-heard" id="bn-jv-heard"></div><div class="bn-wave" aria-hidden="true">' + bars + '</div></div>' +
+        '<div class="bn-jv-act"><button type="button" class="bn-btn" data-act="jv-talk">' + MIC_SVG + 'Talk</button><button type="button" class="bn-btn ghost" data-act="ring">' + GRID_SVG + 'Sections</button></div></div>' +
+        '<div class="bn-jv-chips">' + JV_CMDS.map(function (c) { return '<button type="button" class="bn-chip" data-act="jv-cmd" data-t="' + esc(c[1]) + '">' + esc(c[0]) + '</button>'; }).join('') + '</div>';
+}
+function jvSync() {
+    var root = $('jv-root'), card = $('bn-jarvis'); if (!card) return;
+    var st = root ? (root.getAttribute('data-state') || 'off') : 'off';
+    if (card.getAttribute('data-st') !== st) card.setAttribute('data-st', st);
+    var t = $('bn-jv-state'); if (t) { var label = root ? (JV_STATES[st] || 'Standby') : 'Loading'; if (t.textContent !== label) t.textContent = label; }
+    var n = $('bn-jv-note'); if (n) { var nt = !root ? 'loading' : st === 'off' ? 'standby' : 'online'; if (n.textContent !== nt) n.textContent = nt; }
+}
+function jvText() {
+    var rep = $('jv-reply'), hd = $('jv-heard'), r = $('bn-jv-reply'), h = $('bn-jv-heard');
+    var rt = rep ? rep.textContent.trim() : '', ht = hd ? hd.textContent.trim() : '';
+    if (r && rt && r.textContent !== rt) r.textContent = rt;
+    if (h && h.textContent !== ht) h.textContent = ht ? '“' + ht.replace(/^[“"]|[”"]$/g, '') + '”' : '';
+}
+function jvBind() {
+    var root = $('jv-root');
+    if (!root) { if ((S.jvTries = (S.jvTries || 0) + 1) < 60) setTimeout(jvBind, 700); return; }
+    if (S.jvObs) return;
+    jvSync(); jvText();
+    if (window.MutationObserver) {
+        S.jvObs = new MutationObserver(jvSync); S.jvObs.observe(root, { attributes: true, attributeFilter: ['data-state'] });
+        var rep = $('jv-reply'), hd = $('jv-heard'), mo = new MutationObserver(jvText);
+        if (rep) mo.observe(rep, { childList: true, characterData: true, subtree: true });
+        if (hd) mo.observe(hd, { childList: true, characterData: true, subtree: true });
+    }
+}
 function chipsHTML() { return CHIPS.map(function (c) { return '<button type="button" class="bn-chip" data-act="chip" data-t="' + esc(c) + '">' + esc(c) + '</button>'; }).join(''); }
 var DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
-    '<linearGradient id="bnRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset=".55" stop-color="#ff7a3d"/><stop offset="1" stop-color="#e32b25"/></linearGradient>' +
-    '<linearGradient id="bnSparkLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e32b25"/><stop offset=".6" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>' +
-    '<linearGradient id="bnSparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".42"/><stop offset="1" stop-color="#e32b25" stop-opacity="0"/></linearGradient>' +
-    '<linearGradient id="bnFlameA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e32b25"/><stop offset=".55" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ffb066"/></linearGradient>' +
-    '<linearGradient id="bnFlameB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#fff0b8"/></linearGradient></defs></svg>';
+    '<linearGradient id="bnRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".55"/><stop offset="1"/></linearGradient>' +
+    '<linearGradient id="bnSparkLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0"/><stop offset=".6"/><stop offset="1"/></linearGradient>' +
+    '<linearGradient id="bnSparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".42"/><stop offset="1" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="bnFlameA" x1="0" y1="1" x2="0" y2="0"><stop offset="0"/><stop offset=".55"/><stop offset="1"/></linearGradient>' +
+    '<linearGradient id="bnFlameB" x1="0" y1="1" x2="0" y2="0"><stop offset="0"/><stop offset="1"/></linearGradient></defs></svg>';
 
 function build() {
     var home = $('tab-home');
@@ -559,6 +616,7 @@ function build() {
             '<div class="bn-cap-row">' + (hasMic ? '<button type="button" class="bn-btn ghost bn-mic" data-act="mic" aria-label="Dictate">🎤</button>' : '') +
             '<div class="bn-chips">' + chipsHTML() + '</div><button type="button" class="bn-btn" data-act="sort">Sort it →</button></div><div class="bn-inbox bn-dyn" data-slot="capture"></div>') +
         card('habits', 'habits', '🔁', 'Today console', '', '<div class="bn-dyn"></div>') +
+        card('jarvis', 'jarvis', '🎙', 'Jarvis', '<span id="bn-jv-note">AI assistant</span>', jarvisBody()) +
         card('water', 'water', '💧', 'Water', '', '<div class="bn-dyn"></div>') +
         card('month', 'month', '📈', 'This month', '', '<div class="bn-dyn"></div>') +
         card('week', 'week', '📊', 'The week in numbers', 'Mon → Sun', '<div class="bn-dyn"></div>') +
@@ -639,7 +697,10 @@ function onClick(e) {
     if (!b || !S.grid.contains(b)) return;
     var a = b.getAttribute('data-act'), i = +b.getAttribute('data-i');
     ripple(b, e);
-    if (a === 'habit') { if (typeof todayAct === 'function') todayAct(b.getAttribute('data-hid')); }
+    if (a === 'jv-talk') { var m = $('jv-mic'); if (m) m.click(); else say('Jarvis is still loading.', 'info'); }
+    else if (a === 'jv-cmd') { var cmd = b.getAttribute('data-t'); if (window.__jarvis && typeof __jarvis.run === 'function') __jarvis.run(cmd); else { var m2 = $('jv-mic'); if (m2) m2.click(); } }
+    else if (a === 'ring') { if (typeof window.openSectionsRing === 'function') window.openSectionsRing(); else say('The sections menu is not loaded yet.', 'info'); }
+    else if (a === 'habit') { if (typeof todayAct === 'function') todayAct(b.getAttribute('data-hid')); }
     else if (a === 'water') { if (typeof decWaterAdd === 'function') { var ml = +b.getAttribute('data-ml'); if (ml > 0) S.splash = Date.now(); decWaterAdd(ml); } }
     else if (a === 'q-new') { if (typeof generateHomeQuote === 'function') generateHomeQuote(); }
     else if (a === 'q-day') { if (typeof qotdOpen === 'function') qotdOpen(true); }
@@ -709,6 +770,62 @@ function bind(grid) {
 }
 
 /* =====================================================
+   7b. PERFORMANCE: pause what is off screen, one glass sweep at a time, and a frame-rate governor
+===================================================== */
+/* cards that are not on screen get .bn-off, which pauses their looping animation (see bento.css section 15) */
+function visObserve() {
+    if (!window.IntersectionObserver || !S.grid) return;
+    if (S.visIO) S.visIO.disconnect();
+    S.visIO = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { en.target.classList.toggle('bn-off', !en.isIntersecting); en.target.classList.toggle('bn-vis', en.isIntersecting); });
+    }, { rootMargin: '120px 0px 120px 0px' });
+    var cards = S.grid.querySelectorAll('.bn-card');
+    for (var i = 0; i < cards.length; i++) S.visIO.observe(cards[i]);
+}
+/* instead of eleven cards each running their own endless shine, one visible card shines every few seconds */
+function sweepTick() {
+    if (calm() || lvl() >= 1 || D.hidden || !homeActive() || !S.grid) return;
+    var vis = S.grid.querySelectorAll('.bn-card.bn-vis:not(.sweep):not(.bn-pre)');
+    if (!vis.length) return;
+    var c = vis[Math.floor(Math.random() * vis.length)];
+    c.classList.add('sweep'); setTimeout(function () { c.classList.remove('sweep'); }, 1700);
+}
+/* governor: measures the real frame rate for about two seconds the first time Home is visible in a session.
+   Under 44 fps it switches the heavy effects off (level 1), under 26 fps it stops all looping motion (level 2).
+   The level is remembered, so the next visit starts light straight away. bento.fx(0|1|2) sets it by hand,
+   bento.fx('auto') clears it, and localStorage bn_gov = off disables the measuring. */
+function setLevel(n, persist) {
+    n = Math.max(0, Math.min(2, n | 0));
+    R.classList.toggle('bn-l1', n >= 1); R.classList.toggle('bn-l2', n >= 2);
+    if (persist) lsSetRaw('bn_lvl', n ? String(n) : '');
+    fxKick();
+}
+function govMeasure() {
+    if (S.govDone) return;
+    if (!homeActive() || D.hidden) { setTimeout(govMeasure, 2500); return; }
+    S.govDone = true;
+    var t0 = performance.now(), start = t0 + 900, end = t0 + 3000, n = 0, hid = false;
+    function f(t) {
+        if (D.hidden) hid = true;
+        if (t >= start) n++;
+        if (t < end) requestAnimationFrame(f); else done();
+    }
+    function done() {
+        if (hid || !homeActive()) { S.govDone = false; setTimeout(govMeasure, 5000); return; }
+        var fps = n / ((end - start) / 1000), cur = lvl(), want = fps < 26 ? 2 : fps < 44 ? 1 : 0;
+        S.fps = Math.round(fps);
+        if (want > cur) { setLevel(want, true); S.govDone = false; setTimeout(govMeasure, 3500); }          // measure again at the lighter level
+        else if (fps >= 56 && cur > 0 && !S.govRaised) { S.govRaised = true; setLevel(cur - 1, true); }    // doing great: try one step richer next time
+    }
+    requestAnimationFrame(f);
+}
+function govStart() {
+    if (lsGetRaw('bn_gov') === 'off') return;
+    var saved = +lsGetRaw('bn_lvl') || 0; if (saved) setLevel(saved, false);
+    setTimeout(govMeasure, 1200);
+}
+
+/* =====================================================
    8. HOOKS INTO THE EXISTING APP
 ===================================================== */
 function hook() {
@@ -746,6 +863,9 @@ function init() {
         if (!build()) return;
         hook();
         render(false);
+        visObserve(); jvBind(); govStart();
+        if (!S.sweepT) S.sweepT = setInterval(sweepTick, 3000);
+        if (window.MutationObserver && !S.themeObs) S.themeObs = new MutationObserver(function () { S.cache = {}; FX.spr = null; render(false); }), S.themeObs.observe(R, { attributes: true, attributeFilter: ['data-theme'] });
         if (!S.clock) S.clock = setInterval(tickClock, 1000);
         D.addEventListener('visibilitychange', function () {
             R.classList.toggle('bn-paused', D.hidden);
@@ -757,6 +877,10 @@ function init() {
         R.classList.remove('bento-on');
     }
 }
-window.bento = { version: 2, render: function () { render(false); }, rebuild: rebuild };
+window.bento = {
+    version: 3, render: function () { render(false); }, rebuild: rebuild,
+    fx: function (n) { if (n === 'auto') { lsSetRaw('bn_lvl', ''); S.govDone = false; setLevel(0, false); govMeasure(); } else setLevel(+n || 0, true); return lvl(); },
+    fps: function () { return S.fps; }
+};
 if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -1222,6 +1222,15 @@ function exec(n) {
       return R(out.join(' ') + tail, out.some(x => /ticked|marked done|unticked|level 0|logged at level/i.test(x)) ? 'ok' : 'err');
     }
   }
+  // sections ring (added): "show sections", "open the menu", "navigate", "where can I go" open the big circular sections menu.
+  // A request for one specific section ("open the gym") is NOT caught here, it still goes straight to that section below.
+  if (typeof window.openSectionsRing === 'function' && !TABS.some(t => t[1].test(n)) &&
+      (/\b(sections?|menu|navigation|launcher|modules|pages|screens)\b/.test(n) && /\b(open|show|bring up|display|launch|list|see|all|what|where|view|give|pull up)\b/.test(n) ||
+       /^(navigate|navigation|menu|sections?|where (can|do) i go|take me somewhere|go somewhere)$/.test(n) ||
+       /\b(where|what)\b.*\b(can|could|should)\b.*\b(go|open|see)\b/.test(n))) {
+    setTimeout(() => window.openSectionsRing(), 450);
+    return R('Here are your sections, sir. Pick one.');
+  }
   // navigation
   if ((/\b(open|go to|goto|show|take me to|switch to|navigate|launch|view|visit|bring up|display)\b/.test(n) && !/\b(left|done|streak|how|doing)\b/.test(n)) || (n.split(' ').length <= 3 && TABS.some(t => t[1].test(n)) && !isQ && !/\b(weak\w*|worst|strong\w*|best|left|streak|attendance|doing|punish\w*|penalt\w*)\b/.test(n))) {
     const t = TABS.find(x => x[1].test(n)); if (t) { switchTab(t[0]); return R(`Opening ${TNAME[t[0]]}, sir.`); }

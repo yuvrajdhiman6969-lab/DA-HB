@@ -1,0 +1,225 @@
+/* ring.css v1 — styles for the sections ring (see ring.js).
+   Two looks, switched by the app theme:
+     Stay Hard (David Goggins)  red / black glass cards, ember glow, rounded.
+     Mark VII                    blue / white mechanical cards: chamfered steel frames, bolts, glowing rail, reactor hub.
+   Only transforms and opacity animate (no blur, no filters), so opening it is smooth even on older phones. */
+
+#sx-ring {
+    --sx-spring: cubic-bezier(.34, 1.5, .64, 1);
+    --sx-ease: cubic-bezier(.2, .8, .2, 1);
+    --sx-font: 'Chakra Petch', 'Rajdhani', 'Oswald', system-ui, sans-serif;
+    --cc: 255, 106, 61;                       /* default card accent, overridden per card below */
+    --hc: 255, 106, 61;                       /* hub / rail accent (rgb) */
+    --sx-ra: 255, 106, 61; --sx-rb: 255, 200, 140;
+    position: fixed; inset: 0; z-index: 9400; display: flex; flex-direction: column; justify-content: flex-end;
+    overflow: hidden; color: #fff; font-family: var(--sx-font); touch-action: pan-y; -webkit-user-select: none; user-select: none;
+}
+#sx-ring[hidden] { display: none; }
+body.sx-open { overflow: hidden; }
+
+/* ---------- layers ---------- */
+.sx-bg { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; background: radial-gradient(90% 70% at 50% 100%, rgba(120, 20, 20, .62), rgba(6, 3, 4, .94) 66%); }
+.sx-glow { position: absolute; left: -10%; right: -10%; bottom: -26%; height: 62%; pointer-events: none; opacity: 0; transition: opacity .6s ease .1s; background: radial-gradient(55% 55% at 50% 100%, rgba(var(--hc), .55), rgba(var(--hc), .12) 55%, transparent 75%); }
+.sx-scan { position: absolute; inset: 0; pointer-events: none; opacity: .5; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px); }
+#sx-ring.on .sx-bg, #sx-ring.on .sx-glow { opacity: 1; }
+#sx-ring.out .sx-bg, #sx-ring.out .sx-glow { opacity: 0; transition-duration: .3s; transition-delay: 0s; }
+.sx-top { position: relative; z-index: 2; margin-bottom: auto; padding: max(22px, env(safe-area-inset-top)) 20px 0; text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; cursor: default; }
+.sx-kicker { font-weight: 700; font-size: 11.5px; letter-spacing: .34em; color: rgba(var(--hc), 1); text-shadow: 0 0 14px rgba(var(--hc), .7); }
+.sx-title { font-weight: 600; font-size: clamp(20px, 3.4vw, 34px); letter-spacing: .02em; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
+#sx-ring .sx-top { opacity: 0; transform: translateY(-14px); transition: opacity .5s ease .25s, transform .6s var(--sx-ease) .25s; }
+#sx-ring.on .sx-top { opacity: 1; transform: none; }
+
+/* ---------- stage: cards sit on an arc, the round close button in the middle ---------- */
+.sx-stage { position: relative; z-index: 2; width: 100%; max-width: 1560px; margin: 0 auto; height: 420px; }
+.sx-cards { position: absolute; inset: 0; }
+.sx-rail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#sxRailG stop { stop-color: rgb(var(--sx-ra)); }
+#sxRailG stop.s2 { stop-color: rgb(var(--sx-rb)); }
+.sx-arc-ticks { stroke: rgb(var(--sx-ra)); opacity: .45; }
+#sx-ring.on .sx-arc { stroke-dasharray: 1; animation: sxDraw 1.1s var(--sx-ease) .1s backwards; }
+#sx-ring.on .sx-arc-glow, #sx-ring.on .sx-arc-ticks { animation: sxFadeIn .9s ease .3s backwards; }
+@keyframes sxDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sxFadeIn { from { opacity: 0; } }
+
+#sx-ring .sx-card {
+    --sc: 1; --lift: 0px;
+    position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); margin: 0; padding: 14px 10px 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center;
+    border: 0; background: none; color: #fff; font: inherit; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
+    z-index: var(--z, 50);
+    transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--a)) translateY(var(--lift)) scale(var(--sc));
+    transition: transform .3s var(--sx-spring), opacity .25s ease;
+}
+#sx-ring.on .sx-card { animation: sxIn .75s var(--sx-spring) backwards; animation-delay: var(--d, 0ms); }
+@keyframes sxIn {
+    from { opacity: 0; transform: translate3d(var(--hx), var(--hy), 0) rotate(0deg) scale(.18); }
+    to { opacity: 1; transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--a)) translateY(0px) scale(1); }
+}
+#sx-ring.out .sx-card, #sx-ring.flip .sx-card { opacity: 0; transition: transform .38s cubic-bezier(.5, 0, .9, .4), opacity .3s ease; transform: translate3d(var(--hx), var(--hy), 0) rotate(0deg) scale(.2); }
+#sx-ring.flip .sx-card { transition-duration: .2s; }
+.sx-card.mid { --sc: 1.07; --lift: -10px; z-index: 120; }
+.sx-card:hover, .sx-card:focus-visible { --lift: -16px; --sc: 1.1; z-index: 200; }
+.sx-card:active { --sc: .97; }
+.sx-card.pick { --lift: -22px; --sc: 1.16; z-index: 300; }
+
+/* the card face */
+.sx-frame {
+    position: absolute; inset: 0; border-radius: 26px; z-index: 0; pointer-events: none;
+    background:
+        radial-gradient(150px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--cc), .30), transparent 70%),
+        linear-gradient(160deg, rgba(var(--cc), .30), rgba(14, 7, 9, .94) 62%);
+    border: 1px solid rgba(var(--cc), .55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 38px -16px rgba(var(--cc), .65), 0 16px 34px -14px rgba(0, 0, 0, .95), 0 0 34px -14px rgba(var(--cc), .75);
+}
+.sx-card::before {        /* soft glow behind the card */
+    content: ""; position: absolute; inset: -12px; z-index: -1; border-radius: 40px; pointer-events: none; opacity: .55;
+    background: radial-gradient(closest-side, rgba(var(--cc), .45), transparent 75%);
+}
+.sx-card.mid::before, .sx-card:hover::before, .sx-card:focus-visible::before { opacity: 1; }
+.sx-card:focus-visible .sx-frame { box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), inset 0 0 38px -16px rgba(var(--cc), .65), 0 0 34px -10px rgba(var(--cc), .9); }
+.sx-card > span { position: relative; z-index: 1; }
+.sx-card > .sx-frame { position: absolute; inset: 0; z-index: 0; }
+html[data-theme] #sx-ring .sx-card:focus-visible, html[data-theme] #sx-ring .sx-hub:focus-visible, html[data-theme] #sx-ring .sx-arrow:focus-visible { outline: none; }
+.sx-bolt { display: none; }
+.sx-ico { width: 62px; height: 62px; display: grid; place-items: center; color: rgb(var(--cc)); filter: drop-shadow(0 0 9px rgba(var(--cc), .85)); transition: transform .35s var(--sx-spring); }
+.sx-card:hover .sx-ico, .sx-card:focus-visible .sx-ico, .sx-card.mid .sx-ico { transform: scale(1.14); }
+.sx-ic { width: 40px; height: 40px; display: block; }
+.sx-name { font-weight: 700; font-size: clamp(15px, 1.05vw + 9px, 21px); line-height: 1.12; letter-spacing: .01em; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
+.sx-sub { font-size: 12.5px; line-height: 1.3; color: rgba(255, 255, 255, .72); max-width: 92%; }
+.sx-badge { position: absolute !important; top: 8px; right: 10px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: rgb(227, 43, 37); box-shadow: 0 0 14px rgba(227, 43, 37, .9); }
+.sx-key { position: absolute !important; top: 8px; left: 11px; font-size: 11px; font-weight: 700; opacity: 0; color: rgba(255, 255, 255, .6); transition: opacity .2s; }
+@media (hover: hover) { .sx-card:hover .sx-key { opacity: 1; } }
+.sx-card.cur .sx-frame { border-color: rgba(var(--cc), 1); }
+.sx-card.cur::after { content: "NOW"; position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font-size: 9.5px; font-weight: 700; letter-spacing: .22em; color: rgba(var(--cc), 1); text-shadow: 0 0 10px rgba(var(--cc), .9); }
+
+/* accents: Stay Hard = fire shades */
+html[data-theme="goggins"] .sx-card[data-c="a"] { --cc: 255, 106, 61; }
+html[data-theme="goggins"] .sx-card[data-c="b"] { --cc: 255, 74, 64; }
+html[data-theme="goggins"] .sx-card[data-c="c"] { --cc: 255, 168, 84; }
+html[data-theme="goggins"] .sx-card[data-c="d"] { --cc: 240, 190, 80; }
+html[data-theme="goggins"] .sx-card[data-c="e"] { --cc: 255, 128, 70; }
+html[data-theme="goggins"] .sx-card[data-c="j"] { --cc: 255, 210, 140; }
+html[data-theme="goggins"] .sx-card[data-c="m"] { --cc: 200, 70, 70; }
+
+/* ---------- hub (the round close button) ---------- */
+#sx-ring .sx-hub {
+    position: absolute; z-index: 400; width: 92px; height: 92px; margin: -46px 0 0 -46px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: #fff; outline: none;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .14), rgba(8, 4, 5, .92) 68%);
+    box-shadow: 0 0 0 2px rgba(var(--hc), .9), 0 0 0 7px rgba(0, 0, 0, .55), 0 0 0 8px rgba(var(--hc), .35), 0 0 34px rgba(var(--hc), .65), inset 0 0 22px rgba(var(--hc), .4);
+    display: grid; place-items: center; transition: transform .3s var(--sx-spring);
+}
+#sx-ring.on .sx-hub { animation: sxHub .7s var(--sx-spring) .05s backwards; }
+@keyframes sxHub { from { opacity: 0; transform: scale(.2) rotate(-200deg); } }
+.sx-hub:hover, .sx-hub:focus-visible { transform: scale(1.1) rotate(90deg); }
+.sx-hub:active { transform: scale(.94); }
+.sx-hub-x { position: relative; z-index: 2; display: grid; place-items: center; color: #fff; filter: drop-shadow(0 0 8px rgba(var(--hc), .9)); }
+.sx-hub-x .sx-ic { width: 30px; height: 30px; }
+.sx-hub-r1, .sx-hub-r2 { position: absolute; border-radius: 50%; pointer-events: none; }
+.sx-hub-r1 { inset: -16px; border: 1.5px dashed rgba(var(--hc), .7); animation: sxSpin 18s linear infinite; }
+.sx-hub-r2 { inset: -28px; border: 1px dotted rgba(var(--hc), .45); animation: sxSpin 30s linear infinite reverse; }
+@keyframes sxSpin { to { transform: rotate(360deg); } }
+
+/* ---------- pager ---------- */
+.sx-foot { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 4px 0 max(14px, env(safe-area-inset-bottom)); }
+#sx-ring .sx-arrow { width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid rgba(var(--hc), .5); background: rgba(0, 0, 0, .45); color: #fff; cursor: pointer; display: grid; place-items: center; transition: transform .25s var(--sx-spring), border-color .2s, box-shadow .2s; }
+#sx-ring .sx-arrow:hover { border-color: rgb(var(--hc)); box-shadow: 0 0 18px -2px rgba(var(--hc), .8); }
+.sx-dots { display: flex; gap: 8px; }
+.sx-dots i { width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .25); transition: width .35s var(--sx-ease), background .3s; }
+.sx-dots i.on { width: 26px; background: rgb(var(--hc)); box-shadow: 0 0 12px rgba(var(--hc), .9); }
+#sx-ring .sx-foot { opacity: 0; transition: opacity .4s ease .5s; }
+#sx-ring.on .sx-foot { opacity: 1; }
+
+/* =====================================================
+   MARK VII — blue and white, mechanical
+===================================================== */
+html[data-theme="mark7"] #sx-ring { --hc: 70, 190, 255; --sx-ra: 70, 190, 255; --sx-rb: 220, 245, 255; }
+html[data-theme="mark7"] .sx-bg { background: radial-gradient(90% 70% at 50% 100%, rgba(20, 90, 200, .6), rgba(2, 6, 14, .95) 66%); }
+html[data-theme="mark7"] .sx-scan { opacity: .7; background: repeating-linear-gradient(0deg, rgba(120, 190, 255, .04) 0 1px, transparent 1px 3px); }
+html[data-theme="mark7"] .sx-kicker { color: rgb(120, 215, 255); }
+html[data-theme="mark7"] .sx-title { text-transform: uppercase; letter-spacing: .14em; font-weight: 600; font-size: clamp(18px, 2.6vw, 28px); }
+html[data-theme="mark7"] .sx-card[data-c="a"] { --cc: 60, 150, 255; }
+html[data-theme="mark7"] .sx-card[data-c="b"] { --cc: 150, 110, 255; }
+html[data-theme="mark7"] .sx-card[data-c="c"] { --cc: 40, 210, 255; }
+html[data-theme="mark7"] .sx-card[data-c="d"] { --cc: 255, 160, 50; }
+html[data-theme="mark7"] .sx-card[data-c="e"] { --cc: 50, 225, 150; }
+html[data-theme="mark7"] .sx-card[data-c="j"] { --cc: 60, 210, 255; }
+html[data-theme="mark7"] .sx-card[data-c="m"] { --cc: 140, 125, 255; }
+
+/* the steel frame: two stacked chamfered layers (outer metal edge + inner dark glass) */
+html[data-theme="mark7"] .sx-frame {
+    border: 0; border-radius: 0; box-shadow: none;
+    clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 26px), calc(100% - 26px) 100%, 26px 100%, 0 calc(100% - 26px), 0 20px);
+    background: linear-gradient(155deg, #c9dcf5 0%, #6d86ad 14%, #26364f 38%, #101b2e 62%, #5c7399 86%, #b8cde8 100%);
+}
+html[data-theme="mark7"] .sx-frame::before {
+    content: ""; position: absolute; inset: 3px;
+    clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 23px), calc(100% - 23px) 100%, 23px 100%, 0 calc(100% - 23px), 0 18px);
+    background:
+        radial-gradient(150px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--cc), .30), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(150, 200, 255, .035) 0 1px, transparent 1px 3px),
+        linear-gradient(170deg, rgba(var(--cc), .30) 0%, rgba(10, 22, 42, .96) 46%, rgba(4, 9, 18, .98) 100%);
+}
+html[data-theme="mark7"] .sx-frame::after {       /* glowing edge strip along the bottom, like a lit tray */
+    content: ""; position: absolute; left: 30px; right: 30px; bottom: 5px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgb(var(--cc)), transparent); box-shadow: 0 0 12px rgba(var(--cc), .95);
+}
+html[data-theme="mark7"] .sx-card::before { inset: -6px; border-radius: 30px; opacity: .45; }
+html[data-theme="mark7"] .sx-card.mid::before, html[data-theme="mark7"] .sx-card:hover::before { opacity: .95; }
+html[data-theme="mark7"] .sx-bolt { display: block; position: absolute !important; top: 8px; width: 8px; height: 8px; border-radius: 50%; z-index: 2; background: radial-gradient(circle at 35% 30%, #fff, #8ea6c9 45%, #243248 100%); box-shadow: 0 0 0 1px rgba(0, 0, 0, .55); }
+html[data-theme="mark7"] .sx-bolt.b1 { left: 24px; }
+html[data-theme="mark7"] .sx-bolt.b2 { right: 24px; }
+html[data-theme="mark7"] .sx-name { text-transform: uppercase; letter-spacing: .06em; font-size: clamp(13px, .9vw + 8px, 18px); }
+html[data-theme="mark7"] .sx-ico { filter: drop-shadow(0 0 9px rgba(var(--cc), .95)); color: rgb(190, 235, 255); }
+html[data-theme="mark7"] .sx-card.cur .sx-frame::after { height: 3px; }
+html[data-theme="mark7"] .sx-badge { background: rgb(255, 150, 40); box-shadow: 0 0 14px rgba(255, 150, 40, .9); color: #1a0e00; top: 14px; right: 22px; }
+html[data-theme="mark7"] .sx-key { top: 14px; left: 22px; }
+
+/* hex reactor hub */
+html[data-theme="mark7"] .sx-hub {
+    width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 0;
+    clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    background: radial-gradient(circle at 50% 38%, #4aa8ff 0%, #12408a 38%, #050c1c 74%);
+    box-shadow: none;
+}
+html[data-theme="mark7"] .sx-hub::before { content: ""; position: absolute; inset: 5px; clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .18), rgba(2, 8, 20, .92) 70%); }
+html[data-theme="mark7"] .sx-hub-r1 { border-color: rgba(120, 215, 255, .8); inset: -14px; }
+html[data-theme="mark7"] .sx-hub-r2 { border-color: rgba(120, 215, 255, .5); inset: -26px; }
+
+/* =====================================================
+   SMALL SCREENS (cards get narrower, descriptions hide)
+===================================================== */
+@media (max-width: 640px) {
+    #sx-ring .sx-card { padding: 8px 2px 8px; gap: 3px; }
+    .sx-sub { display: none; }
+    .sx-name { font-size: 11.5px; line-height: 1.15; overflow-wrap: anywhere; letter-spacing: 0; }
+    .sx-ico { width: 40px; height: 40px; }
+    .sx-ic { width: 28px; height: 28px; }
+    .sx-badge { top: 4px; right: 4px; min-width: 18px; height: 18px; font-size: 10.5px; }
+    .sx-key { display: none; }
+    .sx-frame { border-radius: 20px; }
+    .sx-hub { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+    .sx-hub-x .sx-ic { width: 24px; height: 24px; }
+    .sx-hub-r1 { inset: -12px; } .sx-hub-r2 { inset: -22px; }
+    html[data-theme="mark7"] .sx-hub { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+    html[data-theme="mark7"] .sx-frame { clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 14px); }
+    html[data-theme="mark7"] .sx-frame::before { clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 12px); }
+    html[data-theme="mark7"] .sx-bolt { top: 6px; width: 6px; height: 6px; } html[data-theme="mark7"] .sx-bolt.b1 { left: 14px; } html[data-theme="mark7"] .sx-bolt.b2 { right: 14px; }
+    html[data-theme="mark7"] .sx-name { font-size: 12px; letter-spacing: .03em; }
+    .sx-card.cur::after { bottom: 4px; font-size: 8px; }
+}
+@media (max-height: 520px) and (orientation: landscape) { .sx-top { display: none; } }
+
+/* =====================================================
+   LITE MODE / REDUCED MOTION / PHONE BATTERY
+===================================================== */
+html.fx-lite #sx-ring .sx-card, html.fx-lite #sx-ring.on .sx-card, html.fx-lite #sx-ring.on .sx-hub, html.fx-lite .sx-hub-r1, html.fx-lite .sx-hub-r2, html.fx-lite #sx-ring.on .sx-arc { animation: none !important; }
+html.fx-lite #sx-ring .sx-top, html.fx-lite #sx-ring .sx-foot { transition: none; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    #sx-ring .sx-card, #sx-ring.on .sx-card, #sx-ring.on .sx-hub, .sx-hub-r1, .sx-hub-r2, #sx-ring.on .sx-arc { animation: none !important; }
+    #sx-ring .sx-card, .sx-hub, .sx-ico { transition: none !important; }
+    #sx-ring .sx-top, #sx-ring .sx-foot { transition: none; opacity: 1; transform: none; }
+}
+body.sx-open .hamburger, body.sx-open #jv-dock { pointer-events: none; }
+
+/* keep the pager clear of the app's own bottom status bar on Mark VII */
+html[data-theme="mark7"] .sx-foot { padding-bottom: max(52px, env(safe-area-inset-bottom)); }
