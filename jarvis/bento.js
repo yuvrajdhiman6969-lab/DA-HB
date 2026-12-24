@@ -622,6 +622,7 @@ function build() {
             '<div class="bn-chips">' + chipsHTML() + '</div><button type="button" class="bn-btn" data-act="sort">Sort it →</button></div><div class="bn-inbox bn-dyn" data-slot="capture"></div>') +
         card('habits', 'habits', '🔁', 'Today console', '', '<div class="bn-dyn"></div>') +
         card('jarvis', 'jarvis', '🎙', 'Jarvis', '<span id="bn-jv-note">AI assistant</span>', jarvisBody()) +
+        card('reading', 'reading', '📖', 'Reading', '', '<div class="v31-read v31-home"></div>') +
         card('water', 'water', '💧', 'Water', '', '<div class="bn-dyn"></div>') +
         card('month', 'month', '📈', 'This month', '', '<div class="bn-dyn"></div>') +
         card('week', 'week', '📊', 'The week in numbers', 'Mon → Sun', '<div class="bn-dyn"></div>') +

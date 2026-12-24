@@ -57,3 +57,79 @@ html[data-theme] :is(input, select, textarea) { transition: border-color .25s ea
     html[data-theme] :is(.dash-card, .wd-card, .detailed-breakdown-card, .home-stat-box):hover, html[data-theme] .nav-btn:hover { translate: none; }
 }
 html.fx-lite[data-theme] :is(.dash-card, .wd-card, .detailed-breakdown-card, .home-stat-box):hover { translate: none; box-shadow: none; }
+
+/* Mark VII: blue accents instead of the ember ones */
+html[data-theme="mark7"] { --pl-ember: 50, 170, 255; }
+html[data-theme="mark7"] :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline-color: rgb(110, 210, 255); }
+html[data-theme="mark7"] :is(.toast, .toast.win) { box-shadow: 0 18px 44px -18px #000, 0 0 28px -10px rgba(50, 170, 255, .6), 0 0 0 1px rgba(110, 210, 255, .25); }
+
+.sx-card.front .sx-in::after{opacity:1;animation:sxSweep 2.6s ease-in-out infinite}
+.sx-card.front .sx-ico::after{opacity:1;animation:sxTurn 9s linear infinite}
+.v31-home{align-self:start;padding:14px}
+.v31-full{max-width:760px;margin:auto}
+.v31-read .bk{animation:v31in .5s both}
+.v31-read input.rd{-webkit-appearance:none;appearance:none;display:block;width:100%;height:10px;margin:10px 0;padding:0;
+ background:linear-gradient(90deg,#ff6a2b var(--f),rgba(255,255,255,.14) 0)}
+.v31-read input.rd::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 12px #ff6a2b}
+html[data-theme="mark7"] .v31-read{background:linear-gradient(160deg,#0c203e,#040a14);border-color:rgba(90,185,255,.4)}
+html[data-theme="mark7"] .v31-read input.rd{background:linear-gradient(90deg,#00beff var(--f),rgba(255,255,255,.14) 0)}
+#login-screen .tx-run{display:none}
+#login-screen .rx-r{backface-visibility:hidden;will-change:transform}
+@media (prefers-reduced-motion:reduce){.sx-card.front .sx-in::after,.sx-card.front .sx-ico::after,.v31-read .bk{animation:none}}
+/* small target-lock box: name and status only */
+.lk-call .g,.lk-tag .n,.lk-tag .w{display:none!important}
+.lk-call{width:132px!important;height:auto!important;min-height:0!important;padding:5px 8px!important}
+/* reading card */
+@media(min-width:1000px){html body #bento>.v31-home{grid-column:span 3}}
+.v31-home hr{border:0;border-top:1px solid rgba(255,255,255,.16)}
+.v31-home .n{font-size:52px}
+.v31-home button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:inherit;margin-right:8px;cursor:pointer}
+.v31-home button[data-d="1"]{background:#ff6a2b;box-shadow:0 0 18px #ff6a2b}
+html[data-theme="mark7"] .v31-home button[data-d="1"]{background:#00a8ff;box-shadow:0 0 18px #00a8ff}
+/* gym: day cards side by side, exercises as a full visible list */
+html[data-theme] body #gym-grid-cols{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))!important;gap:16px;align-items:start}
+html[data-theme] body #gym-grid-cols :has(>.gym-ex-boxes){display:grid!important;grid-template:"t" "m" "x" "a"/minmax(0,1fr)!important;gap:8px}
+html[data-theme] body #gym-grid-cols .gym-ex-boxes{flex-direction:column!important;overflow:visible}
+html[data-theme] body #gym-grid-cols .gym-ex-chip{flex:0 0 auto!important;width:100%;box-sizing:border-box;min-height:0!important;flex-direction:row!important;align-items:center!important;gap:12px;padding:9px 12px!important}
+html[data-theme] body #gym-grid-cols .gym-ex-chip:hover{transform:translateX(5px)}
+/* wheel hub: two counter-turning rings */
+#sx-ring .sx-hub::before,#sx-ring .sx-hub::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dashed rgba(var(--cc),.85);animation:sxTurn 9s linear infinite}
+#sx-ring .sx-hub::after{inset:-22px;border:1px solid transparent;border-top-color:rgb(var(--cc));border-bottom-color:rgb(var(--cc));animation:sxTurn 3s linear infinite reverse}
+/* reactor: soft sweep, blue halo instead of white */
+#login-screen .rx-sweep{background:conic-gradient(transparent,rgba(90,200,255,.35) 90deg,transparent 180deg,rgba(90,200,255,.35) 270deg,transparent)}
+#login-screen .tx-halo{stroke:#2aa8ff;stroke-width:2}
+/* motion: tab entry, running title line; hidden tabs pause to save frames */
+.section.active{animation:plTab .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes plTab{from{opacity:0;translate:0 14px}}
+.section.active .dash-card-title{background:linear-gradient(90deg,transparent,rgb(var(--pl-ember)),transparent) -100% 100%/50% 2px no-repeat;animation:plLine 3.5s linear infinite}
+@keyframes plLine{to{background-position:200% 100%}}
+.section:not(.active) *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.section.active,.section.active .dash-card-title,#sx-ring .sx-hub::before,#sx-ring .sx-hub::after{animation:none}}
+
+#sx-ring .sx-floor{position:absolute;inset:0;pointer-events:none}
+.sx-floor svg{fill:none;stroke:rgb(var(--cc))}
+.sx-floor .seg{fill:rgba(var(--cc),.07);stroke-opacity:.55;stroke-width:1.5}
+.sx-floor .hi{fill:rgba(var(--cc),.2);stroke-opacity:1;stroke-width:3}
+.sx-floor .spk{stroke-opacity:.5}.sx-floor .nd{fill:#fff;stroke-width:3}
+.sx-floor .teeth{stroke-width:10;stroke-opacity:.4}.sx-floor .tick{stroke-width:8;stroke-opacity:.8}
+.sx-floor .run{stroke-width:5;stroke-opacity:.6;animation:sxRun 9s linear infinite}
+.sx-floor .thin{stroke-opacity:.35}.sx-floor .rim{stroke-width:3}
+@keyframes sxRun{to{stroke-dashoffset:-600}}
+.sx-id{font-size:10px;letter-spacing:.3em;color:rgb(var(--cc))}
+.sx-eq{display:flex;gap:3px;height:12px;align-items:flex-end}
+.sx-eq i{width:4px;height:100%;background:rgb(var(--cc));transform-origin:bottom;transform:scaleY(.3)}
+.front .sx-eq i{animation:sxEq .7s ease-in-out infinite alternate}
+.front .sx-eq i:nth-child(2n){animation-delay:-.45s}.front .sx-eq i:nth-child(3n){animation-delay:-.2s}
+@keyframes sxEq{to{transform:scaleY(1)}}
+.front .sx-ico{animation:sxFloat 2.4s ease-in-out infinite}
+@keyframes sxFloat{50%{translate:0 -6px}}
+.bn-reading{grid-column:1/-1}@media(min-width:1101px){.bn-reading{grid-column:span 3}}
+.v31-read.v31-home{padding:0;background:none!important;border:0!important}
+.rs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.rs div{padding:10px 4px;border:1px solid rgba(255,255,255,.18);border-radius:12px}.rs b{display:block;font-size:26px}
+.rw{display:flex;gap:6px;height:70px;align-items:flex-end;margin:10px 0}.rw i{flex:1;background:rgb(var(--pl-ember));border-radius:4px 4px 0 0}
+.v31-full textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0}
+.v31-full select{background:#0c203e;color:#fff;border-radius:9px;padding:6px}
+/* Jarvis history button in the theme colour */
+html[data-theme] .dr-hist{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;padding:11px 14px;border-radius:12px;cursor:pointer;color:#fff;border:1px solid rgba(var(--pl-ember),.55);background:linear-gradient(135deg,rgba(var(--pl-ember),.22),rgba(var(--pl-ember),.05))}
+.dr-hist span{display:flex;flex-direction:column}.dr-hist small{opacity:.7}
+@media(prefers-reduced-motion:reduce){.sx-floor .run,.front .sx-eq i,.front .sx-ico{animation:none}}
