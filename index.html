@@ -10557,7 +10557,7 @@ html.fx-lite .section.m7w-enter, html.fx-lite .section.m7w-enter * { animation: 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
-<script src="jarvis/jarvis.js?v=25" defer></script>
+<script src="jarvis/jarvis.js?v=26" defer></script>
 <script src="jarvis/holo.js?v=4" defer></script>
 <script src="jarvis/holobody.js?v=1" defer></script>
 <script src="jarvis/musclemap.js?v=5" defer></script>
@@ -10566,7 +10566,7 @@ html.fx-lite .section.m7w-enter, html.fx-lite .section.m7w-enter * { animation: 
 <script src="jarvis/mk7hud.js?v=1" defer></script>
 <script src="jarvis/bento.js?v=5" defer></script>
 <script src="jarvis/drawer.js?v=1" defer></script>
-<script src="jarvis/ring.js?v=12" defer></script>
+<script src="jarvis/ring.js?v=13" defer></script>
 
 <script id="login3-script">
 /* LOGIN v3 driver: compass tape, reactor ticks, live clock, boot log, HUD canvas, sound, WELCOME BACK SIR sequence.
@@ -13419,6 +13419,111 @@ html.y7-still *{animation:none!important;transition:none!important}
   new MutationObserver(function () { requestAnimationFrame(apply); }).observe(st, { childList: true, subtree: true });
   look(); apply();
   window.addEventListener('load', function () { var s = get('y7_start', 'home'); if (s !== 'home') setTimeout(function () { try { switchTab(s); } catch (e) { } }, 600); });
+})();
+</script>
+<style id="y7-v44">
+html[data-theme] #sx-ring{background:none!important;height:86vh;height:86dvh}
+html.sx-open body{padding-bottom:80vh}
+html.sx-open body>*:not(#sx-ring) *{animation-play-state:paused!important;backdrop-filter:none!important}
+html[data-theme] #sx-ring .sx-card,html[data-theme] #sx-ring .sx-card .sx-in{filter:none!important}
+#sx-ring .sx-card::before{content:"";position:absolute;inset:-14px;z-index:-1;opacity:0;background:radial-gradient(closest-side,rgba(var(--cc),.65) 60%,transparent)}
+#sx-ring .sx-card:is(.front,:hover)::before{opacity:1}
+#sx-ring .sx-card:not(.front):not(:hover) *,#sx-ring .sx-card:not(.front):not(:hover) *::after{animation-play-state:paused!important}
+@media(min-width:900px){
+html.bento-on #bento>.y7-cols{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.y7-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+html[data-theme] .y7-col>.bn-card{margin:0;order:0;flex:none}
+html[data-theme] .y7-col>.bn-card:last-child{flex:1}}
+#m7x-pal .pl-box{width:min(760px,94vw)!important;border:1px solid #22d5ff!important;border-radius:14px!important;background:linear-gradient(0deg,#0a2f5c,#030a17 45%)!important;box-shadow:0 0 50px rgba(0,190,255,.45),inset 0 -3px 0 #22d5ff!important}
+#m7x-pal.open .pl-box{animation:palIn .28s cubic-bezier(.2,1.3,.5,1)}
+#m7x-pal #pl-in{font-size:21px!important}
+#m7x-pal .pl-item{display:flex!important;align-items:center;gap:10px;font-size:16px!important;border-radius:8px;margin:3px 0;animation:palRow .25s both;transition:transform .15s,background .15s}
+#m7x-pal .pl-item:nth-child(n+4){animation-delay:.06s}#m7x-pal .pl-item:nth-child(n+8){animation-delay:.12s}
+#m7x-pal .pl-item.sel{transform:translateX(8px);background:linear-gradient(90deg,#0877d8,transparent)!important;box-shadow:inset 3px 0 0 #c7f4ff}
+#m7x-pal .pl-item small{margin-left:auto}#m7x-pal .pl-item svg{width:20px;height:20px;flex:none;color:#78e4ff}
+.pl-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+.pl-chips button{padding:5px 12px;border-radius:99px;border:1px solid #064b82;background:#041426;color:#d6eeff;cursor:pointer}
+.pl-keys{padding:6px 14px;font-size:12px;color:#9ab5cc}
+@keyframes palIn{from{opacity:0;transform:translateY(-20px) scale(.94)}}@keyframes palRow{from{opacity:0;transform:translateX(-14px)}}
+html[data-y7a="red"]{--y7c:255,60,70}html[data-y7a="cyan"]{--y7c:0,225,255}html[data-y7a="ice"]{--y7c:190,225,255}
+html[data-y7a] #sx-ring{--cc:var(--y7c)!important}html[data-y7a][data-theme] .bn-card{--bn-or:var(--y7c);--bn-line:rgba(var(--y7c),.3)}
+html[data-y7w="m"][data-theme] #sx-ring{height:76dvh}
+#y7-gym{margin-bottom:14px}#y7-gym label{display:block;padding:5px 0}
+</style>
+<script id="y7-v44-js">
+(function () {
+  var D = document, R = D.documentElement, $ = function (i) { return D.getElementById(i); };
+  var get = function (k, d) { return localStorage.getItem(k) || d; };
+  var CARDS = ['quote', 'jarvis', 'water', 'reading', 'week', 'capture', 'hero', 'habits', 'month', 'streaks', 'top3', 'brief', 'line'];
+  function arrange() {
+    var g = $('bento'); if (!g || innerWidth < 900 || !g.querySelector(':scope>.bn-hero')) return;
+    var w = D.createElement('div'); w.className = 'y7-cols';
+    [['hero', 'habits', 'week', 'capture', 'streaks', 'brief'], ['quote', 'jarvis', 'water', 'reading', 'month', 'top3', 'line']].forEach(function (ids) {
+      var c = D.createElement('div'); c.className = 'y7-col';
+      ids.forEach(function (i) { var e = $('bn-' + i); if (e) c.appendChild(e); }); w.appendChild(c);
+    });
+    g.appendChild(w);
+  }
+  function look() {
+    var a = get('y7_acc', ''); if (a) R.setAttribute('data-y7a', a); else R.removeAttribute('data-y7a');
+    R.setAttribute('data-y7w', get('y7_wh', 't'));
+    var css = CARDS.filter(function (c) { return get('y7_h_' + c, '') === '0'; }).map(function (c) { return '#bn-' + c + '{display:none!important}'; }).join('');
+    css += '#jv-mic{zoom:' + get('y7_orb', '1') + (get('y7_orbon', '1') === '0' ? ';display:none!important' : '') + '}';
+    var s = $('y7-dyn') || D.head.appendChild(Object.assign(D.createElement('style'), { id: 'y7-dyn' })); s.textContent = css;
+  }
+  function opts(k, d, list) { return '<select data-s="' + k + '">' + list.map(function (o) { return '<option value="' + o[0] + '"' + (get(k, d) == o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; }
+  function row(t, c) { return '<div class="y7-row"><b>' + t + '</b>' + c + '</div>'; }
+  function card(t, b) { return '<div class="dash-card"><div class="dash-card-title"><span>' + t + '</span></div>' + b + '</div>'; }
+  function settings() {
+    var m = $('y7-more'); if (!m || $('y7-x')) return;
+    var voices = [['', 'Automatic']].concat((window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/.test(v.lang); }).map(function (v) { return [v.name, v.name]; }));
+    var sp = [['0.75', 'Low'], ['0.85', 'Deep'], ['0.95', 'Normal'], ['1.15', 'High']], on = [['1', 'Show'], ['0', 'Hide']];
+    var x = D.createElement('div'); x.id = 'y7-x';
+    x.innerHTML = card('Jarvis welcome voice and orb', row('Voice', opts('y7_vname', '', voices)) + row('Speed', opts('y7_rate', '0.95', sp)) + row('Pitch', opts('y7_pitch', '0.85', sp)) +
+        row('Greeting, {name} is you', '<input data-s="y7_msg" placeholder="Welcome back, {name}.">') + row('Orb size', opts('y7_orb', '1', [['0.8', 'Small'], ['1', 'Normal'], ['1.3', 'Large']])) + row('Orb', opts('y7_orbon', '1', on)) + row('Hear it', '<button type="button" class="btn-exception muted" data-test>Test voice</button>')) +
+      card('Display: colour and wheel', row('Accent colour', opts('y7_acc', '', [['', 'Blue'], ['cyan', 'Cyan'], ['ice', 'Ice'], ['red', 'Red']])) + row('Wheel height', opts('y7_wh', 't', [['t', 'Tall'], ['m', 'Medium']])) + row('Wheel turn speed', opts('y7_spin', '0.16', [['0.1', 'Smooth'], ['0.16', 'Normal'], ['0.3', 'Snappy']]))) +
+      card('Home screen boxes', CARDS.map(function (c) { return row(c === 'capture' ? 'Clear your head' : c === 'quote' ? 'Fuel' : c.charAt(0).toUpperCase() + c.slice(1), opts('y7_h_' + c, '1', on)); }).join('')) +
+      card('Gym tools', row('Rest timer', opts('y7_rest', '90', [['45', '45 s'], ['60', '60 s'], ['90', '90 s'], ['120', '2 min'], ['180', '3 min']])) + row('Beep when rest ends', opts('y7_beep', '1', [['1', 'On'], ['0', 'Off']])) + row('My checklist, comma separated', '<input data-s="y7_gymlist" placeholder="Stretch, Plank, Protein">'));
+    m.appendChild(x);
+    x.querySelectorAll('input[data-s]').forEach(function (i) { i.value = get(i.dataset.s, ''); });
+    x.onchange = function (e) { var k = e.target.dataset.s; if (!k) return; localStorage.setItem(k, e.target.value); look(); gym(); };
+    x.onclick = function (e) { if (!e.target.hasAttribute('data-test')) return; var u = new SpeechSynthesisUtterance(get('y7_msg', 'Welcome back, {name}.').replace('{name}', get('y7_name', 'sir'))); u.rate = +get('y7_rate', .95); u.pitch = +get('y7_pitch', .85); u.voice = speechSynthesis.getVoices().filter(function (v) { return v.name === get('y7_vname', ''); })[0] || null; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+  }
+  var timer = 0;
+  function gym() {
+    var t = $('tab-gym'); if (!t) return;
+    var b = $('y7-gym'); if (!b) { b = D.createElement('div'); b.id = 'y7-gym'; b.className = 'dash-card'; t.prepend(b); }
+    var day = new Date().toDateString(), done = JSON.parse(get('y7_gymdone_' + day, '[]'));
+    b.innerHTML = '<div class="dash-card-title"><span>Gym tools</span></div><button type="button" class="btn-exception">Start rest timer</button>' + get('y7_gymlist', '').split(',').map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) { var n = s.replace(/[<>&"]/g, ''); return '<label><input type="checkbox" value="' + n + '"' + (done.indexOf(n) > -1 ? ' checked' : '') + '> ' + n + '</label>'; }).join('');
+    b.onchange = function () { localStorage.setItem('y7_gymdone_' + day, JSON.stringify([].map.call(b.querySelectorAll(':checked'), function (i) { return i.value; }))); };
+    var btn = b.querySelector('button');
+    btn.onclick = function () {
+      clearInterval(timer); var end = Date.now() + get('y7_rest', 90) * 1000, ac = new (window.AudioContext || window.webkitAudioContext)();
+      timer = setInterval(function () {
+        var s = Math.ceil((end - Date.now()) / 1000); btn.textContent = s > 0 ? 'Rest ' + s + ' s (tap to restart)' : 'Go! Start rest timer';
+        if (s > 0) return; clearInterval(timer);
+        if (get('y7_beep', '1') === '1') { var o = ac.createOscillator(); o.frequency.value = 880; o.connect(ac.destination); o.start(); o.stop(ac.currentTime + .4); }
+      }, 250);
+    };
+  }
+  function palette(p) {
+    var inp = p.querySelector('#pl-in'), list = p.querySelector('#pl-list'); if (!inp || p.querySelector('.pl-chips')) return;
+    var c = D.createElement('div'); c.className = 'pl-chips';
+    c.innerHTML = ['Home', 'Timetable', 'Gym', 'Wardrobe', 'Reading', 'Settings'].map(function (n) { return '<button type="button">' + n + '</button>'; }).join('');
+    list.before(c); p.querySelector('.pl-box').insertAdjacentHTML('beforeend', '<div class="pl-keys">↑ ↓ move · Enter open · Esc close · ⌘K toggle</div>');
+    c.onclick = function (e) { if (e.target.tagName !== 'BUTTON') return; inp.value = e.target.textContent; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); };
+    new MutationObserver(function () {
+      var r = window.sectionsRing; if (!r) return;
+      list.querySelectorAll('.pl-item').forEach(function (it) {
+        if (it.querySelector('svg')) return;
+        var s = r.sections.filter(function (q) { return it.textContent.toLowerCase().indexOf(q.name.toLowerCase()) > -1; })[0];
+        it.insertAdjacentHTML('afterbegin', r.icon(s ? s.id : '@more', 20));
+      });
+    }).observe(list, { childList: true });
+  }
+  new MutationObserver(function () { var p = $('m7x-pal'); if (p) palette(p); }).observe(D.body, { childList: true });
+  setInterval(function () { arrange(); settings(); }, 500);
+  look(); gym();
 })();
 </script>
 </body>
