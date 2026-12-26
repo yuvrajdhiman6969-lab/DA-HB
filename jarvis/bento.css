@@ -658,3 +658,17 @@ html.bn-l1 .bn-orb i, html.bn-l1 .bn-wave i { animation-duration: 40s !important
 @media (max-width: 420px) { .bn-jarvis .jo { width: 88px; height: 88px; } }
 html.fx-lite .jo * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .jo * { animation: none !important; } }
+
+/* compact home */
+@media(min-width:1024px){
+html[data-theme] :has(>.bn-hero){grid-auto-flow:row dense;gap:12px}
+html[data-theme] .bn-hero{grid-column:span 6;grid-row:span 2;order:1}
+html[data-theme] .bn-quote{grid-column:span 6;order:2}
+html[data-theme] .bn-jarvis{grid-column:span 6;order:3}
+html[data-theme] :is(.bn-water,.bn-read,.bn-reading){grid-column:span 3;grid-row:auto;order:4;align-self:start;min-height:0}
+html[data-theme] .bn-habits{grid-column:span 6;grid-row:span 2;order:5}
+html[data-theme] :is(.bn-capture,.bn-month,.bn-week,.bn-streaks,.bn-top3,.bn-brief,.bn-line){grid-column:span 6;grid-row:auto;order:6}
+html[data-theme] .bn-card{padding:12px}
+html[data-theme] .bn-hab{min-height:0;padding-block:6px}}
+/* light touch of the graph-panel header */
+html[data-theme] :is(.bn-water,.bn-read,.bn-reading) .bn-hd{background:linear-gradient(90deg,rgba(190,55,45,.75),transparent);padding:6px 8px}

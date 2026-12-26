@@ -58,3 +58,29 @@ html[data-theme="goggins"] #sx-ring { --cc: 255, 92, 56; }
 .sx-card:hover .sx-open-pill { background: rgb(var(--cc)); color: #021024; box-shadow: 0 0 16px rgb(var(--cc)); }
 .sx-cards:has(.sx-card:hover) .sx-card:not(:hover) .sx-in { filter: brightness(.6); }
 @media (prefers-reduced-motion: reduce) { .sx-in { transition: none; } .sx-card:hover .sx-in::after, .sx-card:hover .sx-ico::after { animation: none; } }
+
+/* wheel: on top, nothing bleeding through, cheaper to draw */
+html[data-theme] #sx-ring{z-index:10050;background:linear-gradient(180deg,rgba(2,8,18,.6),#02060e 20%);contain:layout paint}
+body:has(#sx-ring.on) :is(#jv-root,#m7x-ret){visibility:hidden}
+body:has(#sx-ring.on) .bn-card *,body:has(#sx-ring.on) .bn-bd::before{animation-play-state:paused!important}
+#sx-ring .sx-card{filter:none;will-change:transform}
+#sx-ring .sx-card:is(.front,:hover){filter:drop-shadow(0 0 12px rgb(var(--cc)))}
+#sx-ring .sx-frame::before{box-shadow:inset 0 0 24px rgba(var(--cc),.45)}
+#sx-ring.on .sx-cards{animation:fxOn .6s ease-out}
+@keyframes fxOn{0%{opacity:0;transform:scale(.92)}45%{opacity:1}60%{opacity:.55}100%{transform:none}}
+#sx-ring .sx-hub::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:4px dashed rgb(var(--cc));animation:fxSpin 12s linear infinite}
+@keyframes fxSpin{to{rotate:360deg}}
+
+/* reference wheel cards */
+html[data-theme] #sx-ring .sx-in>.sx-frame,html[data-theme] #sx-ring .sx-frame::before,html[data-theme] #sx-ring .sx-frame::after{--k:calc(var(--cw)*.09)}
+html[data-theme] #sx-ring .sx-in>.sx-frame{background:linear-gradient(160deg,#cfeaff,#1f7bff 14%,#0b2a5c 50%,#1f7bff 86%,#cfeaff)}
+html[data-theme] #sx-ring .sx-frame::before{inset:3px;background:radial-gradient(80% 45% at 50% 100%,rgba(var(--cc),.35),transparent),linear-gradient(#0a1a36,#040a16)}
+html[data-theme] #sx-ring .sx-frame::after{inset:8px;background:none;border:1.5px solid rgba(var(--cc),.85);box-shadow:inset 0 0 14px rgba(var(--cc),.5)}
+html[data-theme] #sx-ring .front .sx-frame::before{background:linear-gradient(#0e2b5e,#061330 55%,#0f3d86)}
+html[data-theme] #sx-ring .sx-eq{display:none}
+html[data-theme] #sx-ring .sx-ico i{border-color:rgba(var(--cc),.8) transparent!important}
+html[data-theme] #sx-ring .sx-id{color:#63d4ff;font-weight:700;letter-spacing:.14em;font-size:max(10px,calc(var(--cw)*.075))}
+html[data-theme] #sx-ring .sx-open-pill{border:2px solid #bfe6ff;background:#0b3170;box-shadow:0 0 10px rgb(var(--cc))}
+#sx-ring .sx-hub{background:radial-gradient(circle,#0d2448,#030914)}
+#sx-ring .sx-prev{transform:translateX(-104px)}#sx-ring .sx-next{transform:translateX(104px) scaleX(-1)}
+#sx-ring .sx-cards{transition:transform .3s,opacity .3s}#sx-ring:not(.on) .sx-cards{transform:scale(.85);opacity:0}

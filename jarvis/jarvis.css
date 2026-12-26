@@ -490,3 +490,11 @@ html.jv-lowfx #fx-canvas{visibility:hidden}
 html.jv-lowfx #jv-root *,html.jv-lowfx #jv-root *::before,html.jv-lowfx #jv-root *::after{animation-play-state:running!important}
 @media (prefers-reduced-motion:reduce){#jv-glow,#jv-rips,.jv-sw{display:none!important}}
 html.aud-bal #jv-root *,html.aud-bal #jv-root *::before,html.aud-bal #jv-root *::after,html.aud-max #jv-root *,html.aud-max #jv-root *::before,html.aud-max #jv-root *::after{animation-play-state:running!important}
+
+/* Jarvis orb */
+body:not(.jv-show) #jv-panel{display:none!important}
+.fx-core{position:absolute;inset:22%;border-radius:50%;border:2px dashed rgba(190,240,255,.8);pointer-events:none;animation:fxSpin 7s linear infinite}
+.fx-core::after{content:"";position:absolute;inset:22%;border-radius:50%;border:2px solid transparent;border-top-color:#fff;border-bottom-color:#fff;animation:fxSpin 2.4s linear infinite reverse}
+#jv-mic.fx-busy{animation:fxBeat .8s ease-in-out infinite}
+@keyframes fxBeat{50%{scale:1.09}}
+@media(prefers-reduced-motion:reduce){.fx-core,.fx-core::after,#jv-mic.fx-busy,#sx-ring *{animation:none!important}}

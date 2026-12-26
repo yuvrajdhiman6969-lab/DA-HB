@@ -3870,3 +3870,36 @@ window.__jarvis = { audioHold, prefs: () => PREF, setPref: prefSet, brain: { sma
 })();
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* orb: answer by voice without opening the panel; right-click the orb to show or hide the panel */
+(function () {
+  var t = setInterval(function () {
+    var m = document.getElementById('jv-mic'), r = document.getElementById('jv-root');
+    if (!m) return;
+    if (!m.querySelector('.fx-core')) {
+      var c = document.createElement('i'); c.className = 'fx-core'; m.appendChild(c);
+      m.addEventListener('contextmenu', function (e) { e.preventDefault(); document.body.classList.toggle('jv-show'); });
+    }
+    var busy = !/^(off|idle|standby)$/.test(r.dataset.state || 'off') || !!(window.speechSynthesis && speechSynthesis.speaking);
+    m.classList.toggle('fx-busy', busy);
+  }, 250);
+})();
+
+/* welcome voice: plays once when the lock screen goes away */
+(function () {
+  var was = false;
+  setInterval(function () {
+    var l = document.getElementById('login-screen');
+    var on = !!(l && l.getClientRects().length && getComputedStyle(l).visibility !== 'hidden');
+    if (was && !on && window.speechSynthesis && localStorage.getItem('y7_voice') !== '0') {
+      try {
+        var ac = new (window.AudioContext || window.webkitAudioContext)();
+        [330, 495, 660].forEach(function (f, i) { var o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + i * .11; o.frequency.value = f; g.gain.setValueAtTime(.08, at); g.gain.exponentialRampToValueAtTime(.001, at + .35); o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at + .36); });
+      } catch (e) { }
+      var u = new SpeechSynthesisUtterance('Welcome back, ' + (localStorage.getItem('y7_name') || 'sir') + '.'), v = speechSynthesis.getVoices();
+      u.voice = v.filter(function (q) { return /Daniel|UK English Male/i.test(q.name); })[0] || v.filter(function (q) { return q.lang === 'en-GB'; })[0] || null;
+      u.rate = .95; u.pitch = .85; setTimeout(function () { speechSynthesis.speak(u); }, 350);
+    }
+    was = on;
+  }, 250);
+})();

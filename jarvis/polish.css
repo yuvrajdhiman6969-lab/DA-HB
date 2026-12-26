@@ -235,3 +235,9 @@ html body #login-screen .lg-slot.f::after{background:#e8f8ff!important;box-shado
 html body #login-screen .lg-slots{margin-top:9px!important}
 html body #login-screen .lg-slot.f{background:rgba(60,170,255,.3)!important}
 html body #login-screen .lg-slot.f::after{border-radius:50%!important}
+
+/* red target lock */
+#m7x-ret.lock{--m7x-or:255,45,60}
+#ib-tag2{border-color:#ff3b47!important;color:#ff8a90!important;background:rgba(80,0,8,.45)!important}
+/* login: remove the shiny wedge */
+html #login-screen .rx-sweep{display:none!important}
