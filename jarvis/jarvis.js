@@ -3898,7 +3898,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       } catch (e) { }
       var u = new SpeechSynthesisUtterance('Welcome back, ' + (localStorage.getItem('y7_name') || 'sir') + '.'), v = speechSynthesis.getVoices();
       u.voice = v.filter(function (q) { return /Daniel|UK English Male/i.test(q.name); })[0] || v.filter(function (q) { return q.lang === 'en-GB'; })[0] || null;
-      u.rate = .95; u.pitch = .85; setTimeout(function () { speechSynthesis.speak(u); }, 350);
+      var g = function (k, d) { return localStorage.getItem(k) || d; };
+      u.rate = +g('y7_rate', .95); u.pitch = +g('y7_pitch', .85);
+      u.voice = v.filter(function (q) { return q.name === g('y7_vname', ''); })[0] || u.voice;
+      if (g('y7_msg', '')) u.text = g('y7_msg', '').replace('{name}', g('y7_name', 'sir')); setTimeout(function () { speechSynthesis.speak(u); }, 350);
     }
     was = on;
   }, 250);

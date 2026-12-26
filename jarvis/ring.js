@@ -101,11 +101,13 @@ function layout() {
     var ch = Math.min(310, (H - foot) * .62, (narrow ? W * .46 : W * .19) * 1.38);
     var cw = ch / 1.38, r = Math.max(W * .78, 460), span = cw * (narrow ? 1.02 : 1.14);
     var vis = Math.min(narrow ? 2 : 3, N / 2 - 1), sag = r * (1 - Math.cos(vis * span / r));
-    var top = Math.max(ch * .1, (H - foot - ch - sag) * .7 + ch * .1);
+    var top = Math.max(ch * .34, (H - foot - ch - sag) * .7 + ch * .1);
     S.g = { W: W, cw: cw, ch: ch, r: r, da: span / r, span: span, vis: vis, top: top };
     S.el.style.setProperty('--cw', cw + 'px'); S.el.style.setProperty('--ch', ch + 'px');
     wheel(W, H, r, ch, span / r, top);
     S.el.style.setProperty('--hub', Math.min(H - 92, top + ch * 1.08 + 56) + 'px');
+    var R2 = r + ch * .82, ey = top + ch / 2 + r - Math.sqrt(Math.max(0, R2 * R2 - W * W / 4));
+    S.el.style.clipPath = "path('M0 " + ey + "A" + R2 + " " + R2 + " 0 0 1 " + W + " " + ey + "V" + H + "H0Z')";
 }
 /* mechanical wheel engine: one canvas, animates only while the wheel is open */
 function wheel(W, H, r, h, a, top) {
@@ -200,7 +202,7 @@ function metal(m) {
     function arc(R, w, s, g, d) { path(cx, cy, R, w, s, g === undefined ? -2.75 : g - d - 1.5708, g === undefined ? -.39 : g + d - 1.5708); }
     function steel(R, w) { var g = x.createRadialGradient(cx, cy, R - w / 2, cx, cy, R + w / 2); ['#050b16', '#e8f2ff', '#4b648c', '#17263f', '#9fb6d8', '#050b16'].forEach(function (q, j) { g.addColorStop(j / 5, q); }); arc(R, w, g); }
     function disc(px, R) { x.beginPath(); x.arc(px, hy, R, 0, 7); x.fillStyle = '#040b18'; x.fill(); }
-    arc(r, h * 1.18, 'rgba(5,14,32,.94)'); steel(r + h * .69, h * .13); steel(r - h * .68, h * .1); steel(r - h * .88, h * .12);
+    x.beginPath(); x.arc(cx, cy, r + h * .75, 0, 7); x.fillStyle = 'rgba(3,9,20,.97)'; x.fill(); arc(r, h * 1.18, 'rgba(5,14,32,.94)'); steel(r + h * .69, h * .13); steel(r - h * .68, h * .1); steel(r - h * .88, h * .12);
     x.shadowColor = blue; x.shadowBlur = 16;
     [r + h * .78, r + h * .6, r - h * .61, r - h * .96].forEach(function (R) { arc(R, 3, blue); });
     [175, 215].forEach(function (R) { path(cx, hy + 40, R, 12, '#2b4266', 3.14, 6.28); path(cx, hy + 40, R + 9, 2, blue, 3.14, 6.28); });
@@ -211,13 +213,13 @@ function metal(m) {
 }
 function drawRef(t) {
     var m = S.m; if (!m) return;
-    if (!m.bg) { m.bg = metal(m); m.t0 = t; }
+    if (!m.bg) { m.bg = metal(m); m.t0 = t; var st = 'position:absolute;left:0;top:0;width:' + m.W + 'px;height:' + m.H + 'px'; m.bg.style.cssText = st; m.x.canvas.style.cssText = st; m.x.canvas.before(m.bg); }
     var x = m.x, r = m.r, h = m.h, a = m.a, cx = m.cx, cy = m.cy, hy = m.hy, i, g;
     var k = calm() ? 1 : Math.min(1, (t - m.t0) / 800), moving = Math.abs(S.target - S.pos) > .002 || !!S.drag;
     function ink(o) { return 'rgba(' + m.col + ',' + o + ')'; }
     function stroke(w, s) { x.lineWidth = w; x.strokeStyle = s; x.stroke(); }
     function P(R, q) { return [cx + R * Math.sin(q), cy - R * Math.cos(q)]; }
-    x.clearRect(0, 0, m.W, m.H); x.globalAlpha = k; x.drawImage(m.bg, 0, 0, m.W, m.H); x.globalAlpha = 1;
+    x.clearRect(0, 0, m.W, m.H); /* the metal is its own canvas now, so it is never redrawn */
     for (i = -5; i <= 5; i++) { g = (i + .5 - (S.pos - Math.floor(S.pos))) * a; var p = P(r - h * .6, g), q = P(r + h * .59, g); x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(q[0], q[1]); stroke(6, ink(.18)); stroke(2, ink(.9)); }
     [[r + h * .69, 1], [r - h * .88, -1], [r + h * .78, -1]].forEach(function (v) {
         x.setLineDash([90, 280]); x.lineDashOffset = -t * .16 * v[1] - S.pos * a * r;
@@ -251,12 +253,14 @@ function paint() {
 }
 function spin() {
     cancelAnimationFrame(S.raf);
-    (function step() {
+    var last = 0;
+    S.raf = requestAnimationFrame(function step(t) {
+        var dt = last ? Math.min(50, t - last) : 16.7; last = t; S.raf = 0;
         var diff = S.target - S.pos;
-        S.pos = calm() || Math.abs(diff) < .002 ? S.target : S.pos + diff * .16;
+        S.pos = calm() || Math.abs(diff) < .002 ? S.target : S.pos + diff * (1 - Math.pow(1 - (+localStorage.getItem('y7_spin') || .16), dt / 16.7));
         paint();
         if (S.pos !== S.target) S.raf = requestAnimationFrame(step);
-    })();
+    });
 }
 function turn(n) { S.target = Math.round(S.target) + n; spin(); }
 
@@ -268,12 +272,12 @@ function open() {
     try { closeDrawer(); } catch (e) { }
     clearTimeout(S.closeT); S.open = true; S.target = 0; S.pos = calm() ? 0 : -4;
     S.el.hidden = false; render(); layout(); paint(); menuState(true); spin(); S.mr = requestAnimationFrame(run);
-    void S.el.offsetWidth; S.el.classList.add('on');
+    void S.el.offsetWidth; S.el.classList.add('on'); R.classList.add('sx-open');
 }
 function close(cb) {
     if (!S.open) return;
-    S.open = false; S.drag = null; cancelAnimationFrame(S.raf); menuState(false);
-    S.el.classList.remove('on');
+    S.open = false; S.drag = null; cancelAnimationFrame(S.raf); S.raf = 0; menuState(false);
+    S.el.classList.remove('on'); R.classList.remove('sx-open');
     S.closeT = setTimeout(function () { S.el.hidden = true; if (typeof cb === 'function') cb(); }, calm() ? 20 : 340);
 }
 function pick(s) {
@@ -297,7 +301,7 @@ function onKey(e) {
         var c = S.cards[mod(S.target)]; c.style.visibility = 'visible'; c.focus({ preventScroll: true });
     }
 }
-function down(e) { S.moved = false; if (e.button) return; cancelAnimationFrame(S.raf); S.drag = { x: e.clientX, p: S.pos, lx: e.clientX, t: e.timeStamp, v: 0 }; }
+function down(e) { S.moved = false; if (e.button) return; cancelAnimationFrame(S.raf); S.raf = 0; S.drag = { x: e.clientX, p: S.pos, lx: e.clientX, t: e.timeStamp, v: 0 }; }
 function move(e) {
     var c = e.pointerType !== 'touch' && e.target.closest('.sx-card');
     if (c) { var b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
@@ -307,7 +311,7 @@ function move(e) {
     if (!S.moved && Math.abs(e.clientX - d.x) > 8) { S.moved = true; try { S.el.setPointerCapture(e.pointerId); } catch (x) { } }
     if (!S.moved) return;
     d.v = (e.clientX - d.lx) / Math.max(1, e.timeStamp - d.t); d.lx = e.clientX; d.t = e.timeStamp;
-    S.pos = S.target = d.p - (e.clientX - d.x) / S.g.span; paint();
+    S.pos = S.target = d.p - (e.clientX - d.x) / S.g.span; if (!S.pq) S.pq = requestAnimationFrame(function () { S.pq = 0; paint(); });
 }
 function up(e) {
     var d = S.drag; if (!d) return; S.drag = null;
@@ -328,7 +332,7 @@ window.addEventListener('click', function (e) {
     S.open ? close() : open();
 }, true);
 /* tapping the page above the wheel closes it */
-D.addEventListener('pointerdown', function (e) { if (S.open && !S.el.contains(e.target) && !e.target.closest('#menu-btn')) close(); });
+/* page stays usable while the wheel is open: D.addEventListener('pointerdown', function (e) { if (S.open && !S.el.contains(e.target) && !e.target.closest('#menu-btn')) close(); }); */
 D.addEventListener('keydown', function (e) { if (S.open && e.key === 'Escape') close(); });
 
 /* frame saver: cards that are off screen stop animating until they scroll back */
